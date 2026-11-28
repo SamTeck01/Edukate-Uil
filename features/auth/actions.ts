@@ -2,7 +2,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { firstErrors, loginSchema, registerSchema } from "./schemas";
+import { firstErrors, forgotSchema, loginSchema, registerSchema, resetSchema } from "./schemas";
 import { safeNext } from "@/lib/supabase/routes";
 
 export type RegisterState =
@@ -76,4 +76,46 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
     return { status: "error", formError: "Email or password is incorrect.", email: parsed.data.email };
   }
   redirect(safeNext(raw.next));
+}
+
+export type ForgotState =
+  | { status: "idle" }
+  | { status: "error"; fieldErrors?: Record<string, string>; formError?: string; email?: string }
+  | { status: "sent"; email: string };
+
+/** Always reports "sent" for a well-formed email, so the page never reveals whether an account exists. */
+export async function forgotAction(_prev: ForgotState, formData: FormData): Promise<ForgotState> {
+  const raw = Object.fromEntries(formData) as Record<string, string>;
+  const parsed = forgotSchema.safeParse(raw);
+  if (!parsed.success) return { status: "error", fieldErrors: firstErrors(parsed.error), email: raw.email };
+  const { email } = parsed.data;
+
+  const h = await headers();
+  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/callback?next=/reset-password` });
+  if (error?.status === 429) return { status: "error", formError: "Too many requests. Please wait a minute and try again.", email };
+  // Any other outcome (sent, unknown address, undeliverable) looks the same to the user.
+  return { status: "sent", email };
+}
+
+export type ResetState = { status: "idle" } | { status: "error"; fieldErrors?: Record<string, string>; formError?: string };
+
+export async function resetAction(_prev: ResetState, formData: FormData): Promise<ResetState> {
+  const parsed = resetSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { status: "error", fieldErrors: firstErrors(parsed.error) };
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { status: "error", formError: "Your reset link has expired. Request a new one." };
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) {
+    if (error.code === "same_password") return { status: "error", fieldErrors: { password: "Choose a password you haven’t used here before" } };
+    if (error.code === "weak_password") return { status: "error", fieldErrors: { password: "Choose a stronger password" } };
+    return { status: "error", formError: "We couldn’t update your password. Please try again." };
+  }
+  // End the recovery session so the student proves the new password works.
+  await supabase.auth.signOut();
+  redirect("/login?reset=1");
 }
