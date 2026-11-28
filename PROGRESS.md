@@ -27,7 +27,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] Sprint 1 founder walkthrough on phone
 
 ## Sprint 2 — Academic library (Priority 2)
-- [ ] T2.1 S07 Library + search + filters
+- [~] T2.1 S07 Library + search + filters
 - [ ] T2.2 S08 Course page
 - [ ] T2.3 S09 Material details + PDF viewer
 - [ ] T2.4 S10 Upload + duplicate detection
@@ -79,3 +79,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T1.6 — dashboard shows only real data. Left out until their features exist: exam countdown, focus timer, flashcards-due card, scan + voice buttons, weekly-goal gauge (gauge instead shows % of started materials completed). Course URLs use the code without spaces (/courses/CHM101). Placeholder course/material pages until T2.2/T2.3.
 - 2026-11-28: T0.4 — motion tokens + shared Button/Toggle/Tabs/Chip/CountUp/Skeleton shimmer/LogoLoader; nav pill slides (layoutId); retrofitted motion to S01–S06 (hero entrance, phone chat plays, FAQ height + rotating +, field focus glow, error slide + shake, tick draws, step bar fill, course stagger, dashboard gauge sweep + count-ups, card lift). Not done yet: "Create account → ✓ morph", logo-bar fill on auth success, pull-to-refresh, toast motion is sonner’s built-in (slide+fade, 3 s). Dep: motion (Framer Motion, required by docs/MOTION.md).
 - 2026-11-28: T1.7 — migration 0001b adds the public `avatars` bucket (JPEG/PNG/WebP ≤2 MB enforced by the bucket; writes only to own folder). Profile rows "Weekly goal", "Exam dates" and the "Focus time" stat left out until A5/A6/A9 exist; third stat shows real course count. Fixed: React 19 resets uncontrolled fields after a server action — password fields that must survive an error are now controlled.
+- 2026-11-28: T2.1 BLOCKED — Supabase connector started returning "You do not have permission" for every call (even reads) after the session restart. Migration 0001c_library_search.sql is written but NOT applied. Re-authorise the Supabase connector (or apply 0001c in the SQL editor), then continue T2.1.
