@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edukate — Quiz history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D211A;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 30px -20px rgba(29,33,26,0.2)}
+.circ{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 6px 4px}
+.field{height:54px;border-radius:18px;background:#fff;border:1.5px solid #fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 10px 30px -22px rgba(29,33,26,0.25)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#1D211A}
+.lime{background:linear-gradient(180deg,#A6F56E,#88EF44);border:1px solid #7FD94A;box-shadow:0 12px 24px -14px rgba(107,209,42,0.9),inset 0 1px 0 rgba(255,255,255,0.6)}
+.btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:720px;box-sizing:border-box;background:#E7EEF2;color:#1D211A;font-family:'Urbanist',system-ui,sans-serif;font-size:15px;line-height:1.45;overflow:hidden">
+<div style="position:relative;padding:52px 18px 40px">
+<header style="display:flex;align-items:center;justify-content:space-between">
+<a href="MyLearning.dc.html" aria-label="Back" class="circ card" style="width:42px;height:42px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<a href="#" class="card" style="height:40px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600">All courses<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></header>
+<h1 style="margin:18px 0 0;font-size:34px;letter-spacing:-0.035em;font-weight:500">Quiz history</h1>
+
+<div class="card" style="margin-top:14px;padding:16px;border-radius:24px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><p style="margin:0;font-weight:600">Score trend</p><p style="margin:0;font-size:13px;color:#2F7A47;font-weight:600">Up 18% this month</p></div>
+<div style="display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:14px">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:100%;height:50px;border-radius:8px;background:#E2E8EB"></span><span style="font-size:11px;color:#8D958F">55%</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:100%;height:55px;border-radius:8px;background:#E2E8EB"></span><span style="font-size:11px;color:#8D958F">60%</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:100%;height:63px;border-radius:8px;background:#C9F0A6"></span><span style="font-size:11px;color:#8D958F">70%</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:100%;height:68px;border-radius:8px;background:#C9F0A6"></span><span style="font-size:11px;color:#8D958F">75%</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:100%;height:72px;border-radius:8px;background:#88EF44"></span><span style="font-size:11px;font-weight:700">80%</span></div>
+</div></div>
+
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+<a href="QuizResult.dc.html" class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px"><span class="circ" style="width:48px;height:48px;background:conic-gradient(#88EF44 0 80%,#E7EEF2 80% 100%)"><span class="circ" style="width:38px;height:38px;background:#fff;font-size:12px;font-weight:700">8/10</span></span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:600">Reaction Mechanisms</p><p style="margin:0;font-size:12px;color:#8D958F">CHM 301 · attempt 2 · today</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="#8D958F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<a href="#" class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px"><span class="circ" style="width:48px;height:48px;background:conic-gradient(#E07A3F 0 50%,#E7EEF2 50% 100%)"><span class="circ" style="width:38px;height:38px;background:#fff;font-size:12px;font-weight:700">5/10</span></span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:600">Reaction Mechanisms</p><p style="margin:0;font-size:12px;color:#8D958F">CHM 301 · attempt 1 · 3 days ago</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="#8D958F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<a href="#" class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px"><span class="circ" style="width:48px;height:48px;background:conic-gradient(#88EF44 0 70%,#E7EEF2 70% 100%)"><span class="circ" style="width:38px;height:38px;background:#fff;font-size:12px;font-weight:700">7/10</span></span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:600">Thermodynamics I</p><p style="margin:0;font-size:12px;color:#8D958F">CHM 305 · attempt 1 · last week</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="#8D958F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<a href="#" class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px"><span class="circ" style="width:48px;height:48px;background:conic-gradient(#88EF44 0 60%,#E7EEF2 60% 100%)"><span class="circ" style="width:38px;height:38px;background:#fff;font-size:12px;font-weight:700">3/5</span></span><div style="flex:1;min-width:0"><p style="margin:0;font-weight:600">Distillation basics</p><p style="margin:0;font-size:12px;color:#8D958F">ICH 303 · short · last week</p></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="#8D958F" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":720}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

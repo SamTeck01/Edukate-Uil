@@ -128,21 +128,42 @@
     @apply font-sans;
   }
 }
-/* Edukate design tokens (docs/DESIGN-STUDY.md) — override shadcn defaults. */
+/* Edukate design tokens — taken from the approved artboards (docs/design/*.dc.html). */
 :root {
-  --mist: #e7eef2;
-  --ink: #1d211a;
-  --lime: #88ef44;
-  --grey-text: #8d958f;
+  --mist: #e7eef2;        /* app background */
+  --ink: #1d211a;         /* text, dark buttons, active nav */
+  --lime: #88ef44;        /* Buhari + primary only */
+  --lime-top: #a6f56e;    /* lime button gradient top */
+  --lime-edge: #7fd94a;   /* lime button border */
+  --lime-deep: #6bd12a;   /* logo middle bar, orb shade */
+  --lime-soft: #e3f7d3;   /* success/selected tint */
+  --grey-text: #8d958f;   /* two-tone headline filler, captions */
+  --text-2: #6e766f;      /* secondary body text */
+  --text-3: #5e665f;
+  --text-4: #4b524c;
+  --success: #2f7a47;     /* green links/text */
+  --danger: #c2453f;
+  --danger-soft: #fdecec;
+  --line: #dce3e6;        /* outlined circle buttons */
+  --track: #d4dce0;       /* progress tracks */
+  --surface-2: #f1f4f6;   /* key chips, inactive dots */
   --sage-1: #bfcdb8;
   --sage-3: #95b472;
+  /* pastel icon tiles: bg / fg */
+  --lavender: #eee8fb; --lavender-fg: #7c5cd6;
+  --mint: #dff3e3;     --mint-fg: #3e9a5c;
+  --teal: #ddefef;     --teal-fg: #3d8c93;
+  --peach: #fce9dd;    --peach-fg: #e07a3f;
+
   --background: var(--mist);
   --foreground: var(--ink);
   --card: #ffffff;
   --card-foreground: var(--ink);
   --primary: var(--lime);
   --primary-foreground: var(--ink);
-  --muted-foreground: var(--grey-text);
+  --muted-foreground: var(--text-2);
+  --destructive: var(--danger);
+  --border: var(--line);
   --ring: var(--sage-3);
   --radius: 0.875rem;
 }
@@ -151,5 +172,31 @@
   --color-mist: var(--mist);
   --color-ink: var(--ink);
   --color-lime: var(--lime);
+  --color-lime-soft: var(--lime-soft);
   --color-grey-text: var(--grey-text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-text-4: var(--text-4);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-surface-2: var(--surface-2);
+  --color-lavender: var(--lavender); --color-lavender-fg: var(--lavender-fg);
+  --color-mint: var(--mint);         --color-mint-fg: var(--mint-fg);
+  --color-teal: var(--teal);         --color-teal-fg: var(--teal-fg);
+  --color-peach: var(--peach);       --color-peach-fg: var(--peach-fg);
+  --shadow-card: 0 10px 30px -20px rgba(29, 33, 26, 0.2);
+  --shadow-field: 0 10px 30px -22px rgba(29, 33, 26, 0.25);
+  --shadow-lime: 0 12px 24px -14px rgba(107, 209, 42, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@layer components {
+  /* Primary lime pill (artboards: .lime + .btn) */
+  .btn-lime {
+    background: linear-gradient(180deg, var(--lime-top), var(--lime));
+    border: 1px solid var(--lime-edge);
+    box-shadow: var(--shadow-lime);
+  }
 }

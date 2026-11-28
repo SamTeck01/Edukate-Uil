@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edukate — Report a problem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D211A;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 30px -20px rgba(29,33,26,0.2)}
+.circ{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 6px 4px}
+.field{height:54px;border-radius:18px;background:#fff;border:1.5px solid #fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 10px 30px -22px rgba(29,33,26,0.25)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#1D211A}
+.lime{background:linear-gradient(180deg,#A6F56E,#88EF44);border:1px solid #7FD94A;box-shadow:0 12px 24px -14px rgba(107,209,42,0.9),inset 0 1px 0 rgba(255,255,255,0.6)}
+.btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:900px;box-sizing:border-box;background:#E7EEF2;color:#1D211A;font-family:'Urbanist',system-ui,sans-serif;font-size:15px;line-height:1.45;overflow:hidden">
+<div style="position:relative;padding:52px 20px 0">
+<header style="display:flex;align-items:center;gap:10px"><a href="Material.dc.html" aria-label="Close" class="circ card" style="width:42px;height:42px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a><p style="margin:0;font-size:17px;font-weight:600">Report a problem</p></header>
+<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px"><span style="width:32px;height:38px;flex-shrink:0;border-radius:8px;background:#F1F4F6;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13V10.6569C20 9.83935 20 9.4306 19.8478 9.06306C19.6955 8.69552 19.4065 8.40649 18.8284 7.82843L14.0919 3.09188C13.593 2.593 13.3436 2.34355 13.0345 2.19575C12.9702 2.165 12.9044 2.13772 12.8372 2.11401C12.5141 2 12.1614 2 11.4558 2C8.21082 2 6.58831 2 5.48933 2.88607C5.26731 3.06508 5.06508 3.26731 4.88607 3.48933C4 4.58831 4 6.21082 4 9.45584V13M13 2.5V3C13 5.82843 13 7.24264 13.8787 8.12132C14.7574 9 16.1716 9 19 9H19.5" stroke="#D0454B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19.75 16H17.25C16.6977 16 16.25 16.4477 16.25 17V19M16.25 19V22M16.25 19H19.25M4.25 22V19.5M4.25 19.5V16H6C6.9665 16 7.75 16.7835 7.75 17.75C7.75 18.7165 6.9665 19.5 6 19.5H4.25ZM10.25 16H11.75C12.8546 16 13.75 16.8954 13.75 18V20C13.75 21.1046 12.8546 22 11.75 22H10.25V16Z" stroke="#D0454B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span><div><p style="margin:0;font-size:11px;color:#8D958F">About</p><p style="margin:0;font-size:14px;font-weight:600">Lecture 4: Reaction Mechanisms</p></div></div>
+<p style="margin:20px 0 10px;font-size:14px;font-weight:600">What’s wrong?</p>
+<div style="display:flex;flex-direction:column;gap:8px" role="radiogroup">
+<label class="card" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #C9D2D6"></span>Wrong course or details</label>
+<label style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#fff;border:1.5px solid #1D211A"><span class="circ" style="width:20px;height:20px;border:6px solid #1D211A;box-sizing:border-box"></span>Pages missing or unreadable</label>
+<label class="card" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #C9D2D6"></span>Duplicate of another material</label>
+<label class="card" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #C9D2D6"></span>Buhari gave a wrong answer</label>
+<label class="card" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #C9D2D6"></span>Something else</label>
+</div>
+<p style="margin:18px 0 8px;font-size:14px;font-weight:600"><label for="t">Details <span style="font-weight:400;color:#8D958F">(optional)</span></label></p>
+<div class="card" style="border-radius:18px;padding:14px;height:84px;font-size:15px;color:#4B524C" id="t">Pages 18 to 20 are blank in the PDF.</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 28px"><a href="#" class="btn" style="background:#1D211A;color:#fff">Send report</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

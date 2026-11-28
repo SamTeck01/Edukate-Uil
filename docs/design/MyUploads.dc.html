@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edukate — My uploads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D211A;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 30px -20px rgba(29,33,26,0.2)}
+.circ{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 6px 4px}
+.field{height:54px;border-radius:18px;background:#fff;border:1.5px solid #fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 10px 30px -22px rgba(29,33,26,0.25)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#1D211A}
+.lime{background:linear-gradient(180deg,#A6F56E,#88EF44);border:1px solid #7FD94A;box-shadow:0 12px 24px -14px rgba(107,209,42,0.9),inset 0 1px 0 rgba(255,255,255,0.6)}
+.btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:880px;box-sizing:border-box;background:#E7EEF2;color:#1D211A;font-family:'Urbanist',system-ui,sans-serif;font-size:15px;line-height:1.45;overflow:hidden">
+<div style="position:relative;padding:52px 18px 40px">
+<header style="display:flex;align-items:center;justify-content:space-between">
+<a href="Profile.dc.html" aria-label="Back" class="circ card" style="width:42px;height:42px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<a href="Upload.dc.html" class="card" style="height:42px;padding:0 14px 0 8px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600"><span class="circ" style="width:28px;height:28px;background:#88EF44"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.001 4.00101V20.001" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M20.001 12.001L4.00098 12.001" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>New upload</a></header>
+<h1 style="margin:18px 0 0;font-size:34px;letter-spacing:-0.035em;font-weight:500">My uploads</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#6E766F">Only you can see uploads until they’re approved.</p>
+
+<div style="display:flex;padding:4px;margin-top:16px;border-radius:999px;background:#DCE4E8;font-size:13px;font-weight:600;text-align:center">
+<span style="flex:1;padding:8px 0;border-radius:999px;background:#fff">All 4</span><span style="flex:1;padding:8px 0;color:#5E665F">Pending 1</span><span style="flex:1;padding:8px 0;color:#5E665F">Approved 2</span><span style="flex:1;padding:8px 0;color:#5E665F">Fix 1</span></div>
+
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+<div class="card" style="padding:14px;border-radius:22px;border:1.5px solid #F3D3B5">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FCE9DD;color:#B25A26">Needs correction</span><span style="font-size:12px;color:#8D958F">25 Nov</span></div>
+<p style="margin:10px 0 0;font-weight:600;font-size:16px">PHY 305 Lecture 3 notes</p><p style="margin:0;font-size:12px;color:#8D958F">PHY 305 · Lecture note</p>
+<p style="margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#FFF8EC;font-size:13px;color:#6B5A3E"><b style="font-weight:600">Reviewer:</b> Wrong course selected. This looks like CHM 305.</p>
+<div style="display:flex;gap:8px;margin-top:10px"><a href="#" style="flex:1;height:42px;border-radius:999px;background:#1D211A;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.0737 3.88545C14.8189 3.07808 15.1915 2.6744 15.5874 2.43893C16.5427 1.87076 17.7191 1.85309 18.6904 2.39232C19.0929 2.6158 19.4769 3.00812 20.245 3.79276C21.0131 4.5774 21.3972 4.96972 21.6159 5.38093C22.1438 6.37312 22.1265 7.57479 21.5703 8.5507C21.3398 8.95516 20.9446 9.33578 20.1543 10.097L10.7506 19.1543C9.25288 20.5969 8.504 21.3182 7.56806 21.6837C6.63212 22.0493 5.6032 22.0224 3.54536 21.9686L3.26538 21.9613C2.63891 21.9449 2.32567 21.9367 2.14359 21.73C1.9615 21.5234 1.98636 21.2043 2.03608 20.5662L2.06308 20.2197C2.20301 18.4235 2.27297 17.5255 2.62371 16.7182C2.97444 15.9109 3.57944 15.2555 4.78943 13.9445L14.0737 3.88545Z" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="1.5"/><path d="M13 4L20 11" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="1.5"/><path d="M14 22L22 22" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Edit and resubmit</a></div>
+</div>
+<div class="card" style="padding:14px;border-radius:22px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EEF2F4;color:#4B524C;display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 2H10" stroke="#4B524C" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 13.5C4 8.80558 7.80558 5 12.5 5C14.8472 5 16.9722 5.95139 18.5104 7.48959M18.5104 7.48959C20.0486 9.02779 21 11.1528 21 13.5C21 18.1944 17.1944 22 12.5 22H3M18.5104 7.48959L20 6" stroke="#4B524C" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M8 19H3" stroke="#4B524C" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M6 16H3" stroke="#4B524C" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M12.5 13.5L16 10" stroke="#4B524C" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Pending review</span><span style="font-size:12px;color:#8D958F">Today</span></div>
+<p style="margin:10px 0 0;font-weight:600;font-size:16px">Lecture 5: Aromatics</p><p style="margin:0;font-size:12px;color:#8D958F">CHM 301 · not visible in the library yet</p></div>
+<a href="Material.dc.html" class="card" style="padding:14px;border-radius:22px;display:block">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#DFF3E3;color:#2F7A47;display:flex;align-items:center;gap:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#2F7A47" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#2F7A47" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>Approved</span><span style="font-size:12px;color:#8D958F">12 Nov</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><p style="margin:10px 0 0;font-weight:600;font-size:16px">ICH 303 Tutorial set 2</p><p style="margin:0;font-size:12px;color:#8D958F">ICH 303 · 23 found useful</p></div><span class="circ" style="width:32px;height:32px;border:1px solid #DCE3E6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></div></a>
+<div class="card" style="padding:14px;border-radius:22px;opacity:0.85">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FDECEC;color:#B4433F">Rejected</span><span style="font-size:12px;color:#8D958F">2 Nov</span></div>
+<p style="margin:10px 0 0;font-weight:600;font-size:16px">CHM 305 slides (photos)</p>
+<p style="margin:6px 0 0;font-size:13px;color:#6E766F">Reason: pages are too blurry to read.</p></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":880}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -66,3 +66,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: Founder added features A1–A9 (Guide me, voice, chat chips, spaced repetition, focus timer, goals/reminders, scan, activity feed, exam countdown).
 - 2026-11-28: Stack = Next.js + Supabase + pgvector; built in Claude cloud sessions, one ticket per build session, fresh session for QA.
 - 2026-11-28: T0.1 uses Hugeicons (per CLAUDE.md/design) instead of lucide-react named in the ticket; shadcn init still lists lucide as its icon library for generated components.
+- 2026-11-28: Approved design copied into docs/design/ (26 artboards); full token set from the artboards added to app/globals.css.

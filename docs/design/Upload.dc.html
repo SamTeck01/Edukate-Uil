@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edukate — Upload</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D211A;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 30px -20px rgba(29,33,26,0.2)}
+.circ{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 6px 4px}
+.field{height:54px;border-radius:18px;background:#fff;border:1.5px solid #fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 10px 30px -22px rgba(29,33,26,0.25)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#1D211A}
+.lime{background:linear-gradient(180deg,#A6F56E,#88EF44);border:1px solid #7FD94A;box-shadow:0 12px 24px -14px rgba(107,209,42,0.9),inset 0 1px 0 rgba(255,255,255,0.6)}
+.btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:1000px;box-sizing:border-box;background:#E7EEF2;color:#1D211A;font-family:'Urbanist',system-ui,sans-serif;font-size:15px;line-height:1.45;overflow:hidden">
+<div style="position:relative;padding:52px 18px 0">
+<header style="display:flex;align-items:center;gap:10px">
+<a href="Library.dc.html" aria-label="Cancel upload" class="circ card" style="width:42px;height:42px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<p style="margin:0;flex:1;font-size:17px;font-weight:600">Upload a material</p></header>
+<div style="display:flex;gap:5px;margin-top:18px"><span style="flex:1;height:5px;border-radius:5px;background:#1D211A"></span><span style="flex:1;height:5px;border-radius:5px;background:#1D211A"></span><span style="flex:1;height:5px;border-radius:5px;background:#1D211A"></span><span style="flex:1;height:5px;border-radius:5px;background:#D4DCE0"></span><span style="flex:1;height:5px;border-radius:5px;background:#D4DCE0"></span></div>
+<p style="margin:8px 0 0;font-size:13px;font-weight:600;color:#6E766F">Step 3 of 5 · duplicate check</p>
+
+<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px">
+<span style="width:38px;height:46px;flex-shrink:0;border-radius:10px;background:#F1F4F6;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13V10.6569C20 9.83935 20 9.4306 19.8478 9.06306C19.6955 8.69552 19.4065 8.40649 18.8284 7.82843L14.0919 3.09188C13.593 2.593 13.3436 2.34355 13.0345 2.19575C12.9702 2.165 12.9044 2.13772 12.8372 2.11401C12.5141 2 12.1614 2 11.4558 2C8.21082 2 6.58831 2 5.48933 2.88607C5.26731 3.06508 5.06508 3.26731 4.88607 3.48933C4 4.58831 4 6.21082 4 9.45584V13M13 2.5V3C13 5.82843 13 7.24264 13.8787 8.12132C14.7574 9 16.1716 9 19 9H19.5" stroke="#D0454B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19.75 16H17.25C16.6977 16 16.25 16.4477 16.25 17V19M16.25 19V22M16.25 19H19.25M4.25 22V19.5M4.25 19.5V16H6C6.9665 16 7.75 16.7835 7.75 17.75C7.75 18.7165 6.9665 19.5 6 19.5H4.25ZM10.25 16H11.75C12.8546 16 13.75 16.8954 13.75 18V20C13.75 21.1046 12.8546 22 11.75 22H10.25V16Z" stroke="#D0454B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+<div style="flex:1;min-width:0"><p style="margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">CHM301_lecture5_aromatics.pdf</p><p style="margin:0;font-size:12px;color:#8D958F">4.2 MB · uploaded</p></div>
+<span class="circ" style="width:30px;height:30px;background:#DFF3E3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#2F7A47" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#2F7A47" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></div>
+
+<div style="margin-top:14px;padding:18px;border-radius:24px;background:#FFF8EC;border:1px solid #F3E1BE">
+<div style="display:flex;gap:12px;align-items:flex-start"><span class="circ" style="width:42px;height:42px;background:#FCE9DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z" stroke="#B25A26" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5" stroke="#B25A26" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+<div><p style="margin:0;font-size:17px;font-weight:600">We found a similar material</p><p style="margin:4px 0 0;font-size:14px;color:#6B5A3E">Please check whether it’s already available before uploading.</p></div></div>
+<a href="#" class="card" style="margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px">
+<span style="width:36px;height:44px;flex-shrink:0;border-radius:10px;background:#F1F4F6;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13V10.6569C20 9.83935 20 9.4306 19.8478 9.06306C19.6955 8.69552 19.4065 8.40649 18.8284 7.82843L14.0919 3.09188C13.593 2.593 13.3436 2.34355 13.0345 2.19575C12.9702 2.165 12.9044 2.13772 12.8372 2.11401C12.5141 2 12.1614 2 11.4558 2C8.21082 2 6.58831 2 5.48933 2.88607C5.26731 3.06508 5.06508 3.26731 4.88607 3.48933C4 4.58831 4 6.21082 4 9.45584V13M13 2.5V3C13 5.82843 13 7.24264 13.8787 8.12132C14.7574 9 16.1716 9 19 9H19.5" stroke="#D0454B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19.75 16H17.25C16.6977 16 16.25 16.4477 16.25 17V19M16.25 19V22M16.25 19H19.25M4.25 22V19.5M4.25 19.5V16H6C6.9665 16 7.75 16.7835 7.75 17.75C7.75 18.7165 6.9665 19.5 6 19.5H4.25ZM10.25 16H11.75C12.8546 16 13.75 16.8954 13.75 18V20C13.75 21.1046 12.8546 22 11.75 22H10.25V16Z" stroke="#D0454B" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+<div style="flex:1;min-width:0"><p style="margin:0;font-weight:600">Lecture 5: Aromatic Compounds</p><p style="margin:0;font-size:12px;color:#8D958F">CHM 301 · added 19 Nov · 87% match</p></div>
+<span class="circ" style="width:32px;height:32px;border:1px solid #DCE3E6"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></a>
+</div>
+
+<h2 style="margin:20px 0 10px;font-size:16px;font-weight:600">Details you entered</h2>
+<div class="card" style="border-radius:22px;padding:6px 16px;font-size:14px">
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EDF1F3"><span style="color:#8D958F">Title</span><span style="font-weight:600">Lecture 5: Aromatics</span></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EDF1F3"><span style="color:#8D958F">Course</span><span style="font-weight:600">CHM 301</span></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EDF1F3"><span style="color:#8D958F">Type</span><span style="font-weight:600">Lecture note</span></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:#8D958F">Level · semester</span><span style="font-weight:600">300 · First</span></div>
+</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 18px 28px;display:flex;flex-direction:column;gap:8px;background:#E7EEF2">
+<a href="#" class="btn" style="background:#1D211A;color:#fff">It’s a different version, continue</a>
+<a href="Library.dc.html" class="btn card">Use the existing one</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

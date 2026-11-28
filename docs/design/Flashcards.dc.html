@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edukate — Flashcards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D211A;text-decoration:none}
+.card{background:#FFFFFF;border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 30px -20px rgba(29,33,26,0.2)}
+.circ{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 6px 4px}
+.field{height:54px;border-radius:18px;background:#fff;border:1.5px solid #fff;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 10px 30px -22px rgba(29,33,26,0.25)}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#1D211A}
+.lime{background:linear-gradient(180deg,#A6F56E,#88EF44);border:1px solid #7FD94A;box-shadow:0 12px 24px -14px rgba(107,209,42,0.9),inset 0 1px 0 rgba(255,255,255,0.6)}
+.btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;background:#E7EEF2;color:#1D211A;font-family:'Urbanist',system-ui,sans-serif;font-size:15px;line-height:1.45;overflow:hidden">
+<div style="position:relative;padding:52px 18px 0">
+<header style="display:flex;align-items:center;gap:10px">
+<a href="#" aria-label="Exit" class="circ card" style="width:42px;height:42px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.9991 19L5 5.00098" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="#1D211A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+<div style="flex:1"><p style="margin:0;font-size:12px;color:#6E766F">CHM 301 · due today</p><p style="margin:0;font-size:16px;font-weight:600">Card 7 of 18</p></div>
+<span class="card" style="height:36px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11C3 8.17157 3 6.75736 3.87868 5.87868C4.75736 5 6.17157 5 9 5H11C13.8284 5 15.2426 5 16.1213 5.87868C17 6.75736 17 8.17157 17 11V16C17 18.8284 17 20.2426 16.1213 21.1213C15.2426 22 13.8284 22 11 22H9C6.17157 22 4.75736 22 3.87868 21.1213C3 20.2426 3 18.8284 3 16V11Z" stroke="#E07A3F" stroke-width="1.5"/><path d="M8.04435 11.762L8.42742 11.3048C9.15621 10.4349 9.52061 10 10 10C10.4794 10 10.8438 10.4349 11.5726 11.3048L11.9556 11.762C12.6519 12.593 13 13.0086 13 13.5C13 13.9914 12.6519 14.407 11.9556 15.238L11.5726 15.6952C10.8438 16.5651 10.4794 17 10 17C9.52061 17 9.15621 16.5651 8.42742 15.6952L8.04435 15.238C7.34812 14.407 7 13.9914 7 13.5C7 13.0086 7.34812 12.593 8.04435 11.762Z" stroke="#E07A3F" stroke-width="1.5"/><path d="M16.9244 19C18.0202 18.3874 18.3929 17.0406 19.1383 14.3469L20.1925 10.5375C20.938 7.84378 21.3107 6.49694 20.678 5.4359C20.0453 4.37485 18.6543 4.01397 15.8724 3.2922L13.9052 2.78183C11.1232 2.06006 9.73225 1.69918 8.63642 2.31177C7.85623 2.74792 7.44258 3.55626 7 4.95786" stroke="#E07A3F" stroke-width="1.5"/></svg>11 left</span></header>
+<div style="height:6px;border-radius:6px;background:#D4DCE0;margin-top:16px"><div style="width:39%;height:6px;border-radius:6px;background:#88EF44"></div></div>
+
+<div style="position:relative;margin-top:30px;height:420px">
+<div style="position:absolute;left:24px;right:24px;top:20px;bottom:-14px;border-radius:30px;background:#D9E3D2"></div>
+<div style="position:absolute;left:12px;right:12px;top:10px;bottom:-6px;border-radius:30px;background:#EEF3EA"></div>
+<div class="card" style="position:absolute;inset:0;border-radius:30px;padding:24px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#F1F4F6">Answer</span><span style="font-size:12px;font-weight:600;color:#3E9A5C">Lecture 4 · p. 21</span></div>
+<p style="margin:22px 0 0;font-size:15px;color:#8D958F">Which carbocation is most stable, and why?</p>
+<p style="margin:12px 0 0;font-size:26px;line-height:1.2;letter-spacing:-0.02em;font-weight:500">Tertiary. More alkyl groups donate electron density and spread out the positive charge.</p>
+<span style="flex:1"></span>
+<p style="margin:0;font-size:13px;color:#8D958F;text-align:center">How well did you know this?</p></div>
+</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:0 18px 30px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+<a href="#" style="padding:12px 0;border-radius:20px;background:#FDECEC;color:#B4433F"><p style="margin:0;font-weight:700">Again</p><p style="margin:2px 0 0;font-size:11px;opacity:.8">&lt;1 min</p></a>
+<a href="#" style="padding:12px 0;border-radius:20px;background:#FCE9DD;color:#B25A26"><p style="margin:0;font-weight:700">Hard</p><p style="margin:2px 0 0;font-size:11px;opacity:.8">1 day</p></a>
+<a href="#" style="padding:12px 0;border-radius:20px;background:#DFF3E3;color:#2F7A47"><p style="margin:0;font-weight:700">Good</p><p style="margin:2px 0 0;font-size:11px;opacity:.8">3 days</p></a>
+<a href="#" style="padding:12px 0;border-radius:20px;background:#DDEFEF;color:#2E6F75"><p style="margin:0;font-weight:700">Easy</p><p style="margin:2px 0 0;font-size:11px;opacity:.8">7 days</p></a>
+</div>
+<p style="margin:12px 0 0;text-align:center;font-size:13px"><a href="AskBuhari.dc.html" style="font-weight:600;color:#2F7A47;display:inline-flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 2L15.5387 4.39157C15.9957 6.42015 17.5798 8.00431 19.6084 8.46127L22 9L19.6084 9.53873C17.5798 9.99569 15.9957 11.5798 15.5387 13.6084L15 16L14.4613 13.6084C14.0043 11.5798 12.4202 9.99569 10.3916 9.53873L8 9L10.3916 8.46127C12.4201 8.00431 14.0043 6.42015 14.4613 4.39158L15 2Z" stroke="#2F7A47" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 12L7.38481 13.7083C7.71121 15.1572 8.84275 16.2888 10.2917 16.6152L12 17L10.2917 17.3848C8.84275 17.7112 7.71121 18.8427 7.38481 20.2917L7 22L6.61519 20.2917C6.28879 18.8427 5.15725 17.7112 3.70827 17.3848L2 17L3.70827 16.6152C5.15725 16.2888 6.28879 15.1573 6.61519 13.7083L7 12Z" stroke="#2F7A47" stroke-linejoin="round" stroke-width="1.5"/></svg>Ask Buhari about this card</a></p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
