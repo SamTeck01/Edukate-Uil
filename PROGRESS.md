@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T1.2 (T0.1–T1.1 built, awaiting QA)
+**Current ticket:** T1.3 (T0.1–T1.2 built, awaiting QA)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -15,7 +15,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 
 ## Sprint 1 — Core foundation (Priority 1)
 - [B] T1.1 S01 Landing page — `docs/spec/s01-landing-page.md`
-- [ ] T1.2 S02 Registration — `s02-registration.md`
+- [B] T1.2 S02 Registration — `s02-registration.md`
 - [ ] T1.3 S03 Login — `s03-login.md`
 - [ ] T1.4 S04 Password recovery — `s04-password-recovery.md`
 - [ ] T1.5 S05 Onboarding — `s05-student-onboarding.md`
@@ -70,3 +70,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: Supabase project `edukate-uil` (ref dmfgewlrvvjekvlqhlpw, eu-west-2) created. Applied 0001_core + 0001a_hardening, seeded placeholder departments/courses. RLS isolation test: `supabase/tests/rls_isolation.sql` (run in SQL editor; rolls back, raises on failure) — 7/7 pass. Seed data is still PLACEHOLDER (open question 1). Advisor: is_staff() left executable and pg_trgm left in public, on purpose (see 0001a).
 - 2026-11-28: T0.3 — test account e2e-student@edukate.test created for Playwright signed-in flows (password in .env.local only). Added sonner (toasts, shadcn's toast) and @next/env (load .env.local in Playwright).
 - 2026-11-28: T1.1 — headline uses the spec's wording with full stops ("Your materials. Your learning. Your progress."), styled two-tone as in the artboard. FAQ "Is Edukate free?" left out until the client confirms pricing (no unsupported claims). About/Privacy/Terms pages added with honest draft text marked "to be confirmed". Lighthouse ≥90 NOT yet measured — Lighthouse couldn't be downloaded in this session; QA must run it.
+- 2026-11-28: T1.2 — email confirmation is ON in Supabase, so sign-up shows "Check your email"; the link lands on /auth/callback → /onboarding. BEFORE LAUNCH: (1) set up custom SMTP in Supabase (built-in email is rate-limited and may only reach team members); (2) in Supabase Auth → URL Configuration, set Site URL + redirect URLs to the Vercel domain. Successful sign-up is not covered by automated tests (it would send real emails) — QA must test it with a real inbox.
