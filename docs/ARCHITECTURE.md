@@ -7,12 +7,12 @@
 | UI | Tailwind + shadcn/ui, lucide icons | Accessible primitives, consistent design |
 | Auth | Supabase Auth (email + password, email verification, password reset) | Covers screens 02–04 out of the box |
 | DB | Supabase Postgres + Row Level Security | Per-student data isolation (global security criteria) |
-| Files | Supabase Storage, private bucket `materials`, signed URLs | Download only where permitted |
+| Files | **Cloudflare R2** (decided 2026-11-28): materials + avatars, uploaded/downloaded via short-lived signed URLs issued by our server after a Supabase permission check | No egress fees for large PDFs; access rules stay in Postgres/RLS |
 | Search | Postgres full-text (`tsvector`) + `pg_trgm` | Case-insensitive + spelling-tolerant library search |
 | AI | Vercel AI SDK + LLM provider (set via env), embeddings in `pgvector` | Buhari summaries, chat, flashcards, quizzes grounded in material chunks |
 | Viewer | react-pdf (pdf.js), lazy page rendering | Large PDFs must not freeze the UI |
 | Tests | Vitest (unit), Playwright (e2e at mobile viewport) | |
-| Hosting | Vercel + Supabase | |
+| Hosting | Vercel (app) + Supabase (auth/DB) + Cloudflare (DNS for edukate-uil.com, R2 storage) | |
 
 ## Folder structure
 ```

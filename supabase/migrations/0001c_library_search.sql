@@ -16,13 +16,7 @@ language sql stable security invoker set search_path = public as $$
   with params as (
     select nullif(trim(p_q), '') as q, replace(lower(coalesce(trim(p_q), '')), ' ', '') as qn
   ), hits as (
-    select m.*, c.code, c.title as ctitle, c.level as clevel, c.semester as csem,
-      case when (select q from params) is null then 0 else greatest(
-        ts_rank(m.search, websearch_to_tsquery('english', (select q from params))),
-        word_similarity((select q from params), m.title),
-        case when replace(lower(c.code), ' ', '') like '%' || (select qn from params) || '%' then 1 else 0 end,
-        word_similarity((select q from params), c.title)
-      ) end as score
+    select m.*, c.code, c.title as ctitle, c.level as clevel, c.semester as csem
     from materials m join courses c on c.id = m.course_id
     where m.status = 'approved'
       and (p_department is null or c.department_id = p_department)

@@ -35,8 +35,8 @@ test.describe("S06 dashboard", () => {
 
   test("with real activity: course card count, continue learning, new materials, stats", async ({ page, context, baseURL }) => {
     const { sb, userId, dept, course } = await chem();
-    const { data: mat } = await sb.from("materials").select("id, title").eq("course_id", course).eq("status", "approved").limit(1).maybeSingle();
-    test.skip(!mat, "needs an approved material in CHM 101 (test fixture)");
+    const { data: mat } = await sb.from("materials").select("id, title").eq("course_id", course).eq("status", "approved").not("page_count", "is", null).limit(1).maybeSingle();
+    test.skip(!mat, "needs an approved CHM 101 material with a page count (test fixture)");
     await setStudentState({ onboarded: true, departmentId: dept, level: 100, courseIds: [course] });
     await sb.from("material_progress").upsert({ student_id: userId, material_id: mat!.id, status: "in_progress", last_page: 5, last_accessed_at: new Date().toISOString() });
     await signIn(context, baseURL!);

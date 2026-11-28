@@ -391,6 +391,36 @@ export type Database = {
         }[]
       }
       is_staff: { Args: never; Returns: boolean }
+      library_sessions: { Args: never; Returns: { academic_session: string }[] }
+      search_materials: {
+        Args: {
+          p_q?: string | null
+          p_department?: string | null
+          p_level?: number | null
+          p_semester?: Database["public"]["Enums"]["semester_t"] | null
+          p_course?: string | null
+          p_type?: Database["public"]["Enums"]["material_type"] | null
+          p_session?: string | null
+          p_sort?: string
+          p_limit?: number
+          p_offset?: number
+        }
+        Returns: {
+          id: string
+          title: string
+          material_type: Database["public"]["Enums"]["material_type"]
+          academic_session: string | null
+          created_at: string
+          is_verified: boolean
+          useful_count: number
+          course_id: string
+          course_code: string
+          course_title: string
+          level: number
+          semester: Database["public"]["Enums"]["semester_t"]
+          total_count: number
+        }[]
+      }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }

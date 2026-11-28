@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T2.1 (Sprint 0–1 built, awaiting QA + founder walkthrough)
+**Current ticket:** T2.2 (Sprint 0–1 + T2.1 built, awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -28,7 +28,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] Sprint 1 founder walkthrough on phone
 
 ## Sprint 2 — Academic library (Priority 2)
-- [~] T2.1 S07 Library + search + filters
+- [B] T2.1 S07 Library + search + filters
 - [ ] T2.2 S08 Course page
 - [ ] T2.3 S09 Material details + PDF viewer
 - [ ] T2.4 S10 Upload + duplicate detection
@@ -87,3 +87,6 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T1.7 — migration 0001b adds the public `avatars` bucket (JPEG/PNG/WebP ≤2 MB enforced by the bucket; writes only to own folder). Profile rows "Weekly goal", "Exam dates" and the "Focus time" stat left out until A5/A6/A9 exist; third stat shows real course count. Fixed: React 19 resets uncontrolled fields after a server action — password fields that must survive an error are now controlled.
 - 2026-11-28: T2.1 BLOCKED — Supabase connector started returning "You do not have permission" for every call (even reads) after the session restart. Migration 0001c_library_search.sql is written but NOT applied. Re-authorise the Supabase connector (or apply 0001c in the SQL editor), then continue T2.1.
 - 2026-11-28: Starter v4 merged — admin panel spec (docs/spec/s26-admin-panel.md) and tickets T2.6–T2.9, T5.6, T5.7. Canvas re-synced: 8 admin artboards + Motion board added to docs/design; the 26 student-app artboards are unchanged.
+- 2026-11-28: Supabase project moved to the client's organisation (same ref, URL and keys); connector re-authorised. T2.1 unblocked.
+- 2026-11-28: T2.1 — search via Postgres function `search_materials` (migrations 0001c + 0001d): full-text + course-code without spaces + strict trigram similarity (typos OK, multi-word queries must mostly match). All state in the URL (q, dept, level, sem, course, type, session, sort, n) so Back restores it. Load more in steps of 20, capped at 100. No `loading.tsx` for /library: it made same-page navigations hang in Next 15.5 — results dim while loading instead.
+- 2026-11-28: FOUNDER DECISIONS — Cloudflare: keep old resources (Workers edukate-uil, physci-hub-api; R2 physci-materials; D1 physci-db) untouched for now. File storage moves to **Cloudflare R2** for materials AND avatars (new bucket, signed URLs from our server; Supabase keeps auth/DB/RLS). Do this in T2.4 Upload, and move the T1.7 avatar upload from Supabase Storage to R2 then. Hosting: **Vercel**, with edukate-uil.com DNS on Cloudflare. Needs an R2 API token (S3 access key) — ask via secure form when starting T2.4.
