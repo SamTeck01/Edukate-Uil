@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T0.2 built (awaiting QA); T0.1 built (awaiting QA); next T0.3
+**Current ticket:** T1.1 (T0.1–T0.3 built, awaiting QA)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -11,7 +11,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 0 — Setup
 - [B] T0.1 Scaffold Next.js + Tailwind + shadcn + Supabase clients + middleware, lint/typecheck/test scripts
 - [B] T0.2 Run migration `0001_core.sql`, seed departments/courses (`seed.sql`)
-- [ ] T0.3 App shell: student layout, bottom nav (mobile) / sidebar (desktop), shared Skeleton/EmptyState/ErrorState/Toast
+- [B] T0.3 App shell: student layout, bottom nav (mobile) / sidebar (desktop), shared Skeleton/EmptyState/ErrorState/Toast
 
 ## Sprint 1 — Core foundation (Priority 1)
 - [ ] T1.1 S01 Landing page — `docs/spec/s01-landing-page.md`
@@ -68,3 +68,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T0.1 uses Hugeicons (per CLAUDE.md/design) instead of lucide-react named in the ticket; shadcn init still lists lucide as its icon library for generated components.
 - 2026-11-28: Approved design copied into docs/design/ (26 artboards); full token set from the artboards added to app/globals.css.
 - 2026-11-28: Supabase project `edukate-uil` (ref dmfgewlrvvjekvlqhlpw, eu-west-2) created. Applied 0001_core + 0001a_hardening, seeded placeholder departments/courses. RLS isolation test: `supabase/tests/rls_isolation.sql` (run in SQL editor; rolls back, raises on failure) — 7/7 pass. Seed data is still PLACEHOLDER (open question 1). Advisor: is_staff() left executable and pg_trgm left in public, on purpose (see 0001a).
+- 2026-11-28: T0.3 — test account e2e-student@edukate.test created for Playwright signed-in flows (password in .env.local only). Added sonner (toasts, shadcn's toast) and @next/env (load .env.local in Playwright).
