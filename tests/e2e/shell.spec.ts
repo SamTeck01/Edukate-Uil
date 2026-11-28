@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signIn } from "./auth";
+import { setStudentState, signIn } from "./auth";
 
 const SECTIONS = [
   { label: "Home", path: "/dashboard" },
@@ -9,7 +9,7 @@ const SECTIONS = [
   { label: "Profile", path: "/profile" },
 ];
 
-test.beforeEach(async ({ context, baseURL }) => { await signIn(context, baseURL!); });
+test.beforeEach(async ({ context, baseURL }) => { await setStudentState({ onboarded: true }); await signIn(context, baseURL!); });
 
 test.describe("mobile 360px", () => {
   test.use({ viewport: { width: 360, height: 740 } });

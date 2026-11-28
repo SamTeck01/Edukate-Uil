@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T1.5 (T0.1–T1.4 built, awaiting QA)
+**Current ticket:** T1.6 (T0.1–T1.5 built, awaiting QA)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -18,7 +18,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T1.2 S02 Registration — `s02-registration.md`
 - [B] T1.3 S03 Login — `s03-login.md`
 - [B] T1.4 S04 Password recovery — `s04-password-recovery.md`
-- [ ] T1.5 S05 Onboarding — `s05-student-onboarding.md`
+- [B] T1.5 S05 Onboarding — `s05-student-onboarding.md`
 - [ ] T1.6 S06 Dashboard — `s06-student-dashboard.md` (sections may show empty states until Sprint 2/3 data exists)
 - [ ] T1.7 S19 Profile — `s19-profile.md`
 - [ ] Sprint 1 founder walkthrough on phone
@@ -72,3 +72,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T1.1 — headline uses the spec's wording with full stops ("Your materials. Your learning. Your progress."), styled two-tone as in the artboard. FAQ "Is Edukate free?" left out until the client confirms pricing (no unsupported claims). About/Privacy/Terms pages added with honest draft text marked "to be confirmed". Lighthouse ≥90 NOT yet measured — Lighthouse couldn't be downloaded in this session; QA must run it.
 - 2026-11-28: T1.2 — email confirmation is ON in Supabase, so sign-up shows "Check your email"; the link lands on /auth/callback → /onboarding. BEFORE LAUNCH: (1) set up custom SMTP in Supabase (built-in email is rate-limited and may only reach team members); (2) in Supabase Auth → URL Configuration, set Site URL + redirect URLs to the Vercel domain. Successful sign-up is not covered by automated tests (it would send real emails) — QA must test it with a real inbox.
 - 2026-11-28: T1.4 — "Open email app" button from the artboard left out (the web cannot open a mail inbox reliably); replaced by a 60s resend cooldown. Reset ends the recovery session and sends the student to log in with the new password. Link expiry/one-time use is enforced by Supabase (default 1h); the recovery-email arrival itself needs a real inbox in QA.
+- 2026-11-28: T1.5 — onboarding moved to its own route group (no bottom nav, as in the artboard); still auth-protected. Steps 1 and 3 built from shared parts (not designed). "Skip for now" also marks onboarded so students are never bounced back. E2E now runs with workers=1 (shared test account).

@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { signIn } from "./auth";
+import { setStudentState, signIn } from "./auth";
 
 test.use({ viewport: { width: 360, height: 800 } });
+test.beforeEach(async () => { await setStudentState({ onboarded: true }); });
 
 test.describe("S04 password recovery", () => {
   test("request shows the same confirmation whether or not the account exists", async ({ page }) => {

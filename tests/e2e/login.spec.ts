@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { setStudentState } from "./auth";
 
 test.use({ viewport: { width: 360, height: 800 } });
+test.beforeEach(async () => { await setStudentState({ onboarded: true }); });
 
 test.describe("S03 login", () => {
   test("wrong password shows a generic error and keeps the email", async ({ page }) => {

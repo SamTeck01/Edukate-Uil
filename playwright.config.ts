@@ -5,6 +5,8 @@ loadEnvConfig(process.cwd());
 
 export default defineConfig({
   testDir: "tests/e2e",
+  // One shared test account → run serially so specs can't change each other's state.
+  workers: 1,
   use: { baseURL: "http://localhost:3000", ...devices["Pixel 5"], trace: "off",
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
