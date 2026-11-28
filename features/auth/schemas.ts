@@ -40,3 +40,8 @@ export function firstErrors(error: z.ZodError): Record<string, string> {
   }
   return out;
 }
+
+export const loginSchema = z.object({
+  email: z.string("Enter your email address").trim().toLowerCase().min(1, "Enter your email address").email("Enter a full email address, like name@gmail.com"),
+  password: z.string("Enter your password").min(1, "Enter your password"),
+});

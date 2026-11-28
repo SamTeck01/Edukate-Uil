@@ -2,7 +2,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { firstErrors, registerSchema } from "./schemas";
+import { firstErrors, loginSchema, registerSchema } from "./schemas";
+import { safeNext } from "@/lib/supabase/routes";
 
 export type RegisterState =
   | { status: "idle" }
@@ -52,4 +53,27 @@ export async function registerAction(_prev: RegisterState, formData: FormData): 
 
   if (data.session) redirect("/onboarding"); // confirmation off → signed in now
   return { status: "verify", email };
+}
+
+export type LoginState =
+  | { status: "idle" }
+  | { status: "error"; fieldErrors?: Record<string, string>; formError?: string; email?: string };
+
+export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const raw = Object.fromEntries(formData) as Record<string, string>;
+  const parsed = loginSchema.safeParse(raw);
+  if (!parsed.success) return { status: "error", fieldErrors: firstErrors(parsed.error), email: raw.email };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) {
+    // Only reachable with the right password, so it doesn't reveal whether an email is registered.
+    if (error.code === "email_not_confirmed") {
+      return { status: "error", formError: "Verify your email first — open the link we sent you, then log in.", email: parsed.data.email };
+    }
+    if (error.status === 429) return { status: "error", formError: "Too many attempts. Please wait a minute and try again.", email: parsed.data.email };
+    if (error.status && error.status >= 500) return { status: "error", formError: "We couldn’t log you in right now. Please try again.", email: parsed.data.email };
+    return { status: "error", formError: "Email or password is incorrect.", email: parsed.data.email };
+  }
+  redirect(safeNext(raw.next));
 }

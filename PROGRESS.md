@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T1.3 (T0.1–T1.2 built, awaiting QA)
+**Current ticket:** T1.4 (T0.1–T1.3 built, awaiting QA)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -16,7 +16,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 1 — Core foundation (Priority 1)
 - [B] T1.1 S01 Landing page — `docs/spec/s01-landing-page.md`
 - [B] T1.2 S02 Registration — `s02-registration.md`
-- [ ] T1.3 S03 Login — `s03-login.md`
+- [B] T1.3 S03 Login — `s03-login.md`
 - [ ] T1.4 S04 Password recovery — `s04-password-recovery.md`
 - [ ] T1.5 S05 Onboarding — `s05-student-onboarding.md`
 - [ ] T1.6 S06 Dashboard — `s06-student-dashboard.md` (sections may show empty states until Sprint 2/3 data exists)
