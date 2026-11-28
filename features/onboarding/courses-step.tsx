@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { Book02Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -11,7 +10,7 @@ import { saveCourses } from "./actions";
 type Course = { id: string; code: string; title: string };
 const TONES = ["bg-lavender text-lavender-fg", "bg-teal text-teal-fg", "bg-peach text-peach-fg", "bg-mint text-mint-fg"];
 
-export function CoursesStep({ courses, initial }: { courses: Course[]; initial: string[] }) {
+export function CoursesStep({ courses, initial, from = "onboarding" }: { courses: Course[]; initial: string[]; from?: "onboarding" | "profile" }) {
   const [selected, setSelected] = useState<Set<string>>(new Set(initial));
   const [query, setQuery] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +25,7 @@ export function CoursesStep({ courses, initial }: { courses: Course[]; initial: 
   const toggle = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const submit = () => start(async () => {
     setError(null);
-    const res = await saveCourses([...selected]);
+    const res = await saveCourses([...selected], from);
     if (res?.status === "error") setError(res.formError);
   });
 
@@ -47,7 +46,7 @@ export function CoursesStep({ courses, initial }: { courses: Course[]; initial: 
         <input type="search" aria-label="Search courses" placeholder="Search course code or title" value={query} onChange={(e) => setQuery(e.target.value)}
           className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-grey-text" />
       </div>
-      <fieldset className="mt-3.5 pb-32">
+      <fieldset className={from === "profile" ? "mt-3.5" : "mt-3.5 pb-32"}>
         <legend className="sr-only">Courses</legend>
         <div className="flex flex-col gap-2">
           {shown.map((c, i) => {
@@ -68,14 +67,14 @@ export function CoursesStep({ courses, initial }: { courses: Course[]; initial: 
           )}
         </div>
       </fieldset>
-      <div className="fixed inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(231,238,242,0),var(--mist)_35%)] px-5 pb-[max(30px,env(safe-area-inset-bottom))] pt-10">
+      <div className={from === "profile" ? "sticky bottom-[96px] z-10 -mx-[18px] bg-[linear-gradient(180deg,rgba(231,238,242,0),var(--mist)_35%)] px-[18px] pb-4 pt-8 lg:bottom-0" : "fixed inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(231,238,242,0),var(--mist)_35%)] px-5 pb-[max(30px,env(safe-area-inset-bottom))] pt-10"}>
         <div className="mx-auto max-w-[440px]">
           {error && <p role="alert" className="mb-2 rounded-2xl bg-danger-soft px-3.5 py-3 text-sm text-[#8E2F2B]">{error}</p>}
           <Button type="button" onClick={submit} loading={pending} loadingLabel="Saving" className="w-full">
-            {n === 0 ? "Continue without courses" : `Continue with ${n} course${n === 1 ? "" : "s"}`}
+            {from === "profile" ? `Save ${n} course${n === 1 ? "" : "s"}` : n === 0 ? "Continue without courses" : `Continue with ${n} course${n === 1 ? "" : "s"}`}
           </Button>
           <p className="sr-only" aria-live="polite">{n} selected</p>
-          <Link href="/onboarding?step=1" className="sr-only">Back to your details</Link>
+          
         </div>
       </div>
     </>

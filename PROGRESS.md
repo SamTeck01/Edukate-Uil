@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T1.7 (T0.1–T1.6 + T0.4 built, awaiting QA)
+**Current ticket:** T2.1 (Sprint 0–1 built, awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -23,7 +23,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T1.4 S04 Password recovery — `s04-password-recovery.md`
 - [B] T1.5 S05 Onboarding — `s05-student-onboarding.md`
 - [B] T1.6 S06 Dashboard — `s06-student-dashboard.md` (sections may show empty states until Sprint 2/3 data exists)
-- [ ] T1.7 S19 Profile — `s19-profile.md`
+- [B] T1.7 S19 Profile — `s19-profile.md`
 - [ ] Sprint 1 founder walkthrough on phone
 
 ## Sprint 2 — Academic library (Priority 2)
@@ -78,3 +78,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T1.5 — onboarding moved to its own route group (no bottom nav, as in the artboard); still auth-protected. Steps 1 and 3 built from shared parts (not designed). "Skip for now" also marks onboarded so students are never bounced back. E2E now runs with workers=1 (shared test account).
 - 2026-11-28: T1.6 — dashboard shows only real data. Left out until their features exist: exam countdown, focus timer, flashcards-due card, scan + voice buttons, weekly-goal gauge (gauge instead shows % of started materials completed). Course URLs use the code without spaces (/courses/CHM101). Placeholder course/material pages until T2.2/T2.3.
 - 2026-11-28: T0.4 — motion tokens + shared Button/Toggle/Tabs/Chip/CountUp/Skeleton shimmer/LogoLoader; nav pill slides (layoutId); retrofitted motion to S01–S06 (hero entrance, phone chat plays, FAQ height + rotating +, field focus glow, error slide + shake, tick draws, step bar fill, course stagger, dashboard gauge sweep + count-ups, card lift). Not done yet: "Create account → ✓ morph", logo-bar fill on auth success, pull-to-refresh, toast motion is sonner’s built-in (slide+fade, 3 s). Dep: motion (Framer Motion, required by docs/MOTION.md).
+- 2026-11-28: T1.7 — migration 0001b adds the public `avatars` bucket (JPEG/PNG/WebP ≤2 MB enforced by the bucket; writes only to own folder). Profile rows "Weekly goal", "Exam dates" and the "Focus time" stat left out until A5/A6/A9 exist; third stat shows real course count. Fixed: React 19 resets uncontrolled fields after a server action — password fields that must survive an error are now controlled.

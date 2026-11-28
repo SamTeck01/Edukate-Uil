@@ -80,9 +80,9 @@ export default async function DashboardPage() {
       </Section>
 
       {/* My courses */}
-      <Section title="My courses" more={{ href: "/onboarding?step=2", label: d.courses.length ? "Edit" : "Add" }}>
+      <Section title="My courses" more={{ href: "/profile/courses", label: d.courses.length ? "Edit" : "Add" }}>
         {d.courses.length === 0 ? (
-          <Empty icon={Book02Icon} text="Add your courses to see their materials here." action={{ href: "/onboarding?step=2", label: "Add courses" }} />
+          <Empty icon={Book02Icon} text="Add your courses to see their materials here." action={{ href: "/profile/courses", label: "Add courses" }} />
         ) : (
           <ul className="-mr-[18px] flex gap-2.5 overflow-x-auto pb-2 pr-[18px] [scrollbar-width:none]">
             {d.courses.map((c, i) => (

@@ -14,6 +14,7 @@ export function ResetForm() {
   const [clientErrors, setClientErrors] = useState<Record<string, string> | null>(null);
   const [shake, setShake] = useState(0);
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
   const errors = clientErrors ?? (state.status === "error" ? state.fieldErrors ?? {} : {});
 
   function validate(e: React.FormEvent<HTMLFormElement>) {
@@ -40,7 +41,7 @@ export function ResetForm() {
         </ul>
       </div>
       <Field shake={shake} id="confirmPassword" label="Confirm new password" icon={LockPasswordIcon} error={errors.confirmPassword}>
-        <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" aria-invalid={!!errors.confirmPassword} aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined} />
+        <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} aria-invalid={!!errors.confirmPassword} aria-describedby={errors.confirmPassword ? "confirmPassword-error" : undefined} />
       </Field>
       <Button type="submit" loading={pending} loadingLabel="Saving" className="mt-1.5">Set new password</Button>
     </form>

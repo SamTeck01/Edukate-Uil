@@ -27,7 +27,7 @@ export async function saveProfileStep(_prev: ProfileStepState, formData: FormDat
 export type CoursesStepState = { status: "idle" } | { status: "error"; formError: string };
 
 /** Replaces the student's course selection with exactly the given ids. */
-export async function saveCourses(courseIds: string[]): Promise<CoursesStepState | void> {
+export async function saveCourses(courseIds: string[], from: "onboarding" | "profile" = "onboarding"): Promise<CoursesStepState | void> {
   const parsed = coursesStepSchema.safeParse(courseIds);
   if (!parsed.success) return { status: "error", formError: "Your course selection couldn’t be saved." };
   const { supabase, user } = await requireUser();
@@ -42,7 +42,8 @@ export async function saveCourses(courseIds: string[]): Promise<CoursesStepState
     if (error) return { status: "error", formError: "We couldn’t save your courses. Please try again." };
   }
   revalidatePath("/dashboard");
-  redirect("/onboarding?step=3");
+  revalidatePath("/profile");
+  redirect(from === "profile" ? "/profile?saved=courses" : "/onboarding?step=3");
 }
 
 /** Finish or skip: either way the student is never sent back to onboarding. */

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Notification01Icon, SparklesIcon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
+import { Avatar } from "@/features/profile/avatar";
 
 const circle = "flex size-11 items-center justify-center rounded-full bg-white shadow-card";
 
@@ -11,13 +12,13 @@ const circle = "flex size-11 items-center justify-center rounded-full bg-white s
  * Shared top bar. On Home it shows the "Hello, <name>" pill + Ask Buhari (artboard "06 Dashboard");
  * elsewhere the logo (mobile) + community link. The bell is a placeholder until S20 (T5.1).
  */
-export function AppHeader({ firstName }: { firstName: string }) {
+export function AppHeader({ firstName, avatarUrl }: { firstName: string; avatarUrl: string | null }) {
   const home = usePathname() === "/dashboard";
   return (
     <header className="flex items-center justify-between gap-3">
       {home ? (
         <Link href="/profile" className="flex min-h-11 items-center gap-2 rounded-full bg-white py-[5px] pl-[5px] pr-3 text-sm shadow-card">
-          <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-[#D6E6CC] text-[13px] font-bold text-[#2F5A20]">{firstName[0]?.toUpperCase()}</span>
+          <Avatar name={firstName} url={avatarUrl} size={32} />
           Hello, <b className="font-semibold">{firstName}</b>
         </Link>
       ) : (
