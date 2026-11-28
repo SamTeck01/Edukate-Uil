@@ -1,0 +1,68 @@
+# PROGRESS — Edukate-UIl
+
+Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
+**Current ticket:** T0.1 (built — awaiting QA session), next T0.2
+
+## Design — DONE 2026-11-28
+- [x] Research (docs/DESIGN-STUDY.md) and visual direction
+- [x] Landing (web, responsive) + all 24 student screens on the design canvas (link in CLAUDE.md)
+- [ ] Not yet designed: onboarding steps 1 and 3, upload steps 1, 2, 4 and 5, voice-mode screen, desktop layouts of app screens (build them from the same components)
+
+## Sprint 0 — Setup
+- [B] T0.1 Scaffold Next.js + Tailwind + shadcn + Supabase clients + middleware, lint/typecheck/test scripts
+- [ ] T0.2 Run migration `0001_core.sql`, seed departments/courses (`seed.sql`)
+- [ ] T0.3 App shell: student layout, bottom nav (mobile) / sidebar (desktop), shared Skeleton/EmptyState/ErrorState/Toast
+
+## Sprint 1 — Core foundation (Priority 1)
+- [ ] T1.1 S01 Landing page — `docs/spec/s01-landing-page.md`
+- [ ] T1.2 S02 Registration — `s02-registration.md`
+- [ ] T1.3 S03 Login — `s03-login.md`
+- [ ] T1.4 S04 Password recovery — `s04-password-recovery.md`
+- [ ] T1.5 S05 Onboarding — `s05-student-onboarding.md`
+- [ ] T1.6 S06 Dashboard — `s06-student-dashboard.md` (sections may show empty states until Sprint 2/3 data exists)
+- [ ] T1.7 S19 Profile — `s19-profile.md`
+- [ ] Sprint 1 founder walkthrough on phone
+
+## Sprint 2 — Academic library (Priority 2)
+- [ ] T2.1 S07 Library + search + filters
+- [ ] T2.2 S08 Course page
+- [ ] T2.3 S09 Material details + PDF viewer
+- [ ] T2.4 S10 Upload + duplicate detection
+- [ ] T2.5 S11 My Uploads
+- [ ] T2.6 Minimal moderator approve/reject page (pending client answer)
+- [ ] Sprint 2 founder walkthrough
+
+## Sprint 3 — Buhari AI (Priority 3)
+- [ ] T3.0 Ingestion pipeline: PDF text → page-tagged chunks → embeddings (migration 0002)
+- [ ] T3.1 S12 Buhari home
+- [ ] T3.2 S13 AI summary (+ simplified explanations)
+- [ ] T3.3 S14 Ask Buhari about a material
+- [ ] T3.4 S15 Flashcards
+- [ ] T3.5 S16 Quiz + results
+- [ ] Sprint 3 founder walkthrough
+
+## Sprint 4 — Learning system (Priority 4)
+- [ ] T4.1 S17 My Learning + progress tracking + revision list
+- [ ] T4.2 S18 Quiz history
+
+## Sprint 5 — Supporting features (Priority 5)
+- [ ] T5.1 S20 Notifications
+- [ ] T5.2 S21 Community
+- [ ] T5.3 S22 Feedback and reporting
+- [ ] T5.4 S23 Settings
+- [ ] T5.5 S24 Access denied + error pages
+- [ ] Final: full core-journey test on mobile + global acceptance criteria audit
+
+## Added features (spec: docs/spec/s25-added-features.md)
+- [ ] A4 Spaced-repetition flashcards (with S15) — Sprint 3
+- [ ] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
+- [ ] A2 Voice mode — Sprint 3
+- [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
+- [ ] A6 Study goals & reminders — Sprint 4/5
+- [ ] A8 Activity feed (with S17) — Sprint 4
+- [ ] A7 Scan a page (OCR) — Release 1.1 unless budget approved
+
+## Decisions log
+- 2026-11-28: Founder added features A1–A9 (Guide me, voice, chat chips, spaced repetition, focus timer, goals/reminders, scan, activity feed, exam countdown).
+- 2026-11-28: Stack = Next.js + Supabase + pgvector; built in Claude cloud sessions, one ticket per build session, fresh session for QA.
+- 2026-11-28: T0.1 uses Hugeicons (per CLAUDE.md/design) instead of lucide-react named in the ticket; shadcn init still lists lucide as its icon library for generated components.
