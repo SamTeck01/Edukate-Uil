@@ -1,0 +1,433 @@
+// Generated from the Supabase schema (project edukate-uil). Regenerate after every migration.
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      courses: {
+        Row: {
+          code: string
+          created_at: string
+          department_id: string
+          description: string | null
+          id: string
+          level: number
+          semester: Database["public"]["Enums"]["semester_t"]
+          title: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          department_id: string
+          description?: string | null
+          id?: string
+          level: number
+          semester: Database["public"]["Enums"]["semester_t"]
+          title: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          department_id?: string
+          description?: string | null
+          id?: string
+          level?: number
+          semester?: Database["public"]["Enums"]["semester_t"]
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "courses_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      departments: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      material_progress: {
+        Row: {
+          completed_at: string | null
+          first_opened_at: string
+          last_accessed_at: string
+          last_page: number | null
+          material_id: string
+          status: Database["public"]["Enums"]["progress_status"]
+          student_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          first_opened_at?: string
+          last_accessed_at?: string
+          last_page?: number | null
+          material_id: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          student_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          first_opened_at?: string
+          last_accessed_at?: string
+          last_page?: number | null
+          material_id?: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_progress_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "material_progress_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      material_reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          material_id: string
+          reason: string
+          reporter_id: string
+          resolved: boolean
+        }
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          material_id: string
+          reason: string
+          reporter_id: string
+          resolved?: boolean
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          material_id?: string
+          reason?: string
+          reporter_id?: string
+          resolved?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_reports_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "material_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      material_votes: {
+        Row: {
+          created_at: string
+          material_id: string
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          material_id: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          material_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_votes_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "material_votes_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      materials: {
+        Row: {
+          academic_session: string | null
+          course_id: string
+          created_at: string
+          description: string | null
+          download_allowed: boolean
+          file_hash: string
+          file_name: string
+          file_path: string
+          file_size: number
+          id: string
+          is_verified: boolean
+          material_type: Database["public"]["Enums"]["material_type"]
+          mime_type: string
+          page_count: number | null
+          review_feedback: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          search: unknown
+          status: Database["public"]["Enums"]["material_status"]
+          title: string
+          updated_at: string
+          uploader_id: string | null
+          useful_count: number
+        }
+        Insert: {
+          academic_session?: string | null
+          course_id: string
+          created_at?: string
+          description?: string | null
+          download_allowed?: boolean
+          file_hash: string
+          file_name: string
+          file_path: string
+          file_size: number
+          id?: string
+          is_verified?: boolean
+          material_type: Database["public"]["Enums"]["material_type"]
+          mime_type: string
+          page_count?: number | null
+          review_feedback?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          search?: unknown
+          status?: Database["public"]["Enums"]["material_status"]
+          title: string
+          updated_at?: string
+          uploader_id?: string | null
+          useful_count?: number
+        }
+        Update: {
+          academic_session?: string | null
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          download_allowed?: boolean
+          file_hash?: string
+          file_name?: string
+          file_path?: string
+          file_size?: number
+          id?: string
+          is_verified?: boolean
+          material_type?: Database["public"]["Enums"]["material_type"]
+          mime_type?: string
+          page_count?: number | null
+          review_feedback?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          search?: unknown
+          status?: Database["public"]["Enums"]["material_status"]
+          title?: string
+          updated_at?: string
+          uploader_id?: string | null
+          useful_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "materials_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "materials_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "materials_uploader_id_fkey"
+            columns: ["uploader_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          department_id: string | null
+          full_name: string
+          id: string
+          level: number | null
+          onboarded: boolean
+          role: Database["public"]["Enums"]["user_role"]
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          department_id?: string | null
+          full_name: string
+          id: string
+          level?: number | null
+          onboarded?: boolean
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          department_id?: string | null
+          full_name?: string
+          id?: string
+          level?: number | null
+          onboarded?: boolean
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profiles_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_courses: {
+        Row: {
+          added_at: string
+          course_id: string
+          student_id: string
+        }
+        Insert: {
+          added_at?: string
+          course_id: string
+          student_id: string
+        }
+        Update: {
+          added_at?: string
+          course_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_courses_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_courses_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      find_similar_materials: {
+        Args: {
+          p_course: string
+          p_title: string
+          p_type: Database["public"]["Enums"]["material_type"]
+        }
+        Returns: {
+          id: string
+          similarity: number
+          status: Database["public"]["Enums"]["material_status"]
+          title: string
+        }[]
+      }
+      is_staff: { Args: never; Returns: boolean }
+      show_limit: { Args: never; Returns: number }
+      show_trgm: { Args: { "": string }; Returns: string[] }
+    }
+    Enums: {
+      material_status: "pending" | "approved" | "rejected" | "needs_correction"
+      material_type:
+        | "lecture_note"
+        | "slides"
+        | "past_question"
+        | "handout"
+        | "practical"
+        | "other"
+      progress_status: "opened" | "in_progress" | "completed"
+      semester_t: "first" | "second"
+      user_role: "student" | "moderator" | "admin"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type PublicSchema = Database["public"]
+
+export type Tables<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Row"]
+export type TablesInsert<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Insert"]
+export type TablesUpdate<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Update"]
+export type Enums<T extends keyof PublicSchema["Enums"]> = PublicSchema["Enums"][T]
+
+export const Constants = {
+  public: {
+    Enums: {
+      material_status: ["pending", "approved", "rejected", "needs_correction"],
+      material_type: ["lecture_note", "slides", "past_question", "handout", "practical", "other"],
+      progress_status: ["opened", "in_progress", "completed"],
+      semester_t: ["first", "second"],
+      user_role: ["student", "moderator", "admin"],
+    },
+  },
+} as const
