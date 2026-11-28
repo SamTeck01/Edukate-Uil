@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edukate — Motion system</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@property --p{syntax:'<integer>';initial-value:0;inherits:true}
+.t{background:#fff;border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:250px;box-sizing:border-box}
+.stage{flex:1;border-radius:20px;background:#E7EEF2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.lab{margin:0;font-size:17px;font-weight:600}.sub{margin:2px 0 0;font-size:13px;color:#6E766F}
+.ring{position:absolute;border-radius:50%;background:rgba(136,239,68,.18);animation:breathe 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.orb{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#D9FDB9,#88EF44 62%,#6BD12A);box-shadow:0 12px 26px -10px rgba(107,209,42,.8);position:relative;display:flex;align-items:center;justify-content:center}
+.spark{animation:spin 3.2s cubic-bezier(.65,0,.35,1) infinite}
+.dots span{width:7px;height:7px;border-radius:50%;background:#1D211A;display:inline-block;margin:0 2px;animation:dot 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+.word{opacity:0;animation:word 4s infinite}
+.navpill{position:absolute;top:6px;left:6px;width:96px;height:44px;border-radius:999px;background:#1D211A;animation:navslide 4s cubic-bezier(.65,0,.35,1) infinite}
+.press{animation:press 2.4s infinite}
+.knob{animation:knob 2.4s cubic-bezier(.16,1,.3,1) infinite}.track{animation:track 2.4s infinite}
+.gauge{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(#88EF44 calc(var(--p)*1%),#D4DCE0 0);animation:fill 3.2s cubic-bezier(.16,1,.3,1) infinite;display:flex;align-items:center;justify-content:center}
+.gauge i{width:94px;height:94px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px;font-weight:600;counter-reset:n var(--p)}
+.gauge i::after{content:counter(n) "%"}
+.flip{width:150px;height:100px;position:relative;transform-style:preserve-3d;animation:flip 3.6s cubic-bezier(.65,0,.35,1) infinite}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:10px;text-align:center;box-shadow:0 10px 20px -14px rgba(0,0,0,.3)}
+.opt{animation:optsel 3s infinite}.tick{stroke-dasharray:24;stroke-dashoffset:24;animation:draw 3s infinite}
+.chip{animation:chip 2.8s infinite}
+.shim{background:linear-gradient(90deg,#E2E8EB 0%,#F4F7F8 50%,#E2E8EB 100%);background-size:200% 100%;animation:shim 1.4s linear infinite;border-radius:8px}
+.toast{animation:toast 3.4s cubic-bezier(.16,1,.3,1) infinite}
+.bar{transform-origin:left;transform:scaleX(0);animation:bar 2.8s cubic-bezier(.16,1,.3,1) infinite}
+.bar.b2{animation-delay:.12s}.bar.b3{animation-delay:.24s}
+.seg{position:absolute;top:4px;left:4px;width:calc(33.33% - 2.67px);height:calc(100% - 8px);border-radius:999px;background:#fff;animation:seg 4.2s cubic-bezier(.65,0,.35,1) infinite}
+.slide{animation:qslide 3.2s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:.5}}
+@keyframes spin{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@keyframes dot{0%,80%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes word{0%,10%{opacity:0;transform:translateY(4px)}20%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes navslide{0%,20%{transform:translateX(0)}30%,55%{transform:translateX(150px)}65%,90%{transform:translateX(54px)}100%{transform:translateX(0)}}
+@keyframes press{0%,30%{transform:scale(1)}36%{transform:scale(.97)}46%,100%{transform:scale(1)}}
+@keyframes knob{0%,40%{transform:translateX(0)}50%,90%{transform:translateX(18px)}100%{transform:translateX(0)}}
+@keyframes track{0%,40%{background:#D4DCE0}50%,90%{background:#88EF44}100%{background:#D4DCE0}}
+@keyframes fill{0%{--p:0}45%,85%{--p:80}100%{--p:0}}
+@keyframes flip{0%,30%{transform:rotateY(0)}45%,80%{transform:rotateY(180deg)}95%,100%{transform:rotateY(0)}}
+@keyframes optsel{0%,30%{border-color:#fff;box-shadow:none}40%,90%{border-color:#1D211A;box-shadow:0 0 0 3px rgba(136,239,68,.35)}100%{border-color:#fff}}
+@keyframes draw{0%,38%{stroke-dashoffset:24}50%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:24}}
+@keyframes chip{0%,35%{background:#fff;color:#1D211A}45%,90%{background:#1D211A;color:#fff}100%{background:#fff;color:#1D211A}}
+@keyframes shim{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes toast{0%,15%{transform:translateY(70px);opacity:0}25%,75%{transform:none;opacity:1}85%,100%{transform:translateY(12px);opacity:0}}
+@keyframes bar{0%,10%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes seg{0%,25%{transform:translateX(0)}35%,60%{transform:translateX(100%)}70%,95%{transform:translateX(200%)}100%{transform:translateX(0)}}
+@keyframes qslide{0%,30%{transform:translateX(0);opacity:1}40%{transform:translateX(-40px);opacity:0}41%{transform:translateX(40px);opacity:0}55%,100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;padding:72px 80px 80px;background:#E7EEF2;color:#1D211A;font-family:'Urbanist',system-ui,sans-serif">
+<h1 style="margin:0;font-size:56px;letter-spacing:-0.04em;font-weight:500">Motion <span style="color:#8D958F;font-weight:400">system</span></h1>
+<p style="margin:10px 0 0;font-size:18px;color:#5E665F;max-width:820px">Live loops of Edukate’s micro-interactions. Full spec with timings, easings and per-screen behaviour: docs/MOTION.md. Arrivals ease out over 180–420 ms; exits are faster; everything turns off with reduced motion.</p>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px">
+
+<div class="t" style="grid-column:span 2;background:#1D211A;color:#fff"><div class="stage" style="background:#252B26;gap:28px">
+<div style="position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center"><span class="ring" style="inset:0"></span><span class="ring" style="inset:16px;animation-delay:.2s"></span><div class="orb"><svg class="spark" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z" stroke="#1D211A" stroke-width="1.7" stroke-linejoin="round"/></svg></div></div>
+<div style="width:300px;padding:14px;border-radius:16px;background:#fff;color:#1D211A;font-size:14px;line-height:1.5"><div class="dots" style="margin-bottom:8px"><span></span><span></span><span></span></div>
+<span class="word" style="animation-delay:.2s">The</span> <span class="word" style="animation-delay:.3s">nucleophile</span> <span class="word" style="animation-delay:.4s">attacks</span> <span class="word" style="animation-delay:.5s">from</span> <span class="word" style="animation-delay:.6s">the</span> <span class="word" style="animation-delay:.7s">back,</span> <span class="word" style="animation-delay:.8s">in</span> <span class="word" style="animation-delay:.9s">one</span> <span class="word" style="animation-delay:1s">step.</span>
+<span class="word" style="animation-delay:1.3s;display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:#EEF2F4;font-size:12px;font-weight:600">p. 15</span></div></div>
+<div><p class="lab">Signature: Buhari thinking</p><p class="sub" style="color:#B9C1BB">Orb breathes 1.6 s, spark turns 90°, answer streams by word, citation chip lands last</p></div></div>
+
+<div class="t"><div class="stage"><div style="position:relative;display:flex;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 12px 24px -14px rgba(0,0,0,.3)"><span class="navpill"></span>
+<span style="position:relative;width:96px;height:44px;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:#8D958F"></span></span><span style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:#8D958F"></span></span><span style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:#6BD12A"></span></span><span style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:#8D958F"></span></span></div></div>
+<div><p class="lab">Nav pill slides</p><p class="sub">Shared layout, 300 ms in-out</p></div></div>
+
+<div class="t"><div class="stage"><div class="seg-wrap" style="position:relative;width:220px;display:flex;padding:4px;border-radius:999px;background:#D4DCE0;font-size:13px;font-weight:600;text-align:center"><span class="seg"></span><span style="position:relative;flex:1;padding:8px 0">Standard</span><span style="position:relative;flex:1;padding:8px 0">Simpler</span><span style="position:relative;flex:1;padding:8px 0">Exam</span></div></div>
+<div><p class="lab">Tabs and sort toggles</p><p class="sub">White pill glides under label, 220 ms</p></div></div>
+
+<div class="t"><div class="stage"><span class="press" style="height:52px;padding:0 30px;border-radius:999px;background:linear-gradient(180deg,#A6F56E,#88EF44);border:1px solid #7FD94A;display:flex;align-items:center;font-weight:600">Get started</span></div>
+<div><p class="lab">Button press</p><p class="sub">Scale 0.97 in 100 ms, back in 180 ms</p></div></div>
+
+<div class="t"><div class="stage"><span class="track" style="width:46px;height:28px;border-radius:999px;position:relative;display:block"><span class="knob" style="position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;display:block;box-shadow:0 2px 4px rgba(0,0,0,.15)"></span></span></div>
+<div><p class="lab">Toggle</p><p class="sub">Knob slides 180 ms, track crossfades</p></div></div>
+
+<div class="t"><div class="stage"><div class="gauge"><i></i></div></div>
+<div><p class="lab">Score ring and count-up</p><p class="sub">Fill and number rise together, 700–900 ms</p></div></div>
+
+<div class="t"><div class="stage" style="perspective:900px"><div class="flip"><div class="face" style="background:#fff">Most stable carbocation?</div><div class="face" style="background:#E3F7D3;transform:rotateY(180deg)">Tertiary</div></div></div>
+<div><p class="lab">Flashcard flip</p><p class="sub">3D Y-flip 420 ms; crossfade with reduced motion</p></div></div>
+
+<div class="t"><div class="stage"><div class="opt" style="width:220px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid #fff;font-size:14px;font-weight:500"><span style="flex:1">Bulky groups block it</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1D211A" stroke-width="1.5"/><path class="tick" d="M7.5 12.5l3 3 6-6.5" stroke="#1D211A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div><p class="lab">Answer select</p><p class="sub">Border and glow in, tick draws 220 ms</p></div></div>
+
+<div class="t"><div class="stage" style="gap:6px"><span class="chip" style="height:36px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font-size:13px;font-weight:600">300 level</span><span style="height:36px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font-size:13px;font-weight:600;background:#fff">Notes</span></div>
+<div><p class="lab">Filter chip</p><p class="sub">White to ink crossfade, 160 ms</p></div></div>
+
+<div class="t"><div class="stage"><div style="width:220px;padding:14px;border-radius:16px;background:#fff;display:flex;gap:10px"><span class="shim" style="width:40px;height:48px;border-radius:10px"></span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="shim" style="height:12px;width:90%"></span><span class="shim" style="height:10px;width:60%"></span><span class="shim" style="height:10px;width:40%"></span></div></div></div>
+<div><p class="lab">Loading skeleton</p><p class="sub">Shimmer 1.4 s; real content crossfades in</p></div></div>
+
+<div class="t"><div class="stage" style="align-items:flex-end;padding-bottom:18px"><div class="toast" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#1D211A;color:#fff;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#88EF44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Marked as completed</div></div>
+<div><p class="lab">Toast</p><p class="sub">Rises 260 ms, sits 3 s, exits faster</p></div></div>
+
+<div class="t" style="grid-column:span 2"><div class="stage"><svg width="96" height="96" viewBox="0 0 100 100"><rect x="16" y="16" width="68" height="18" rx="9" fill="#D4DCE0"/><rect x="16" y="41" width="46" height="18" rx="9" fill="#D4DCE0"/><rect x="16" y="66" width="68" height="18" rx="9" fill="#D4DCE0"/><rect class="bar" x="16" y="16" width="68" height="18" rx="9" fill="#1D211A" style="transform-box:fill-box"/><rect class="bar b2" x="16" y="41" width="46" height="18" rx="9" fill="#88EF44" style="transform-box:fill-box"/><rect class="bar b3" x="16" y="66" width="68" height="18" rx="9" fill="#1D211A" style="transform-box:fill-box"/></svg></div>
+<div><p class="lab">Logo loader</p><p class="sub">Progress-E bars fill in turn: pull-to-refresh and splash</p></div></div>
+
+<div class="t" style="grid-column:span 2"><div class="stage"><div class="slide" style="width:220px;padding:14px;border-radius:16px;background:#fff"><p style="margin:0;font-size:12px;font-weight:600;color:#3E9A5C">Question 5 of 10</p><p style="margin:4px 0 0;font-size:15px;font-weight:500">Which solvent favours SN1?</p></div></div>
+<div><p class="lab">Next question</p><p class="sub">Old card leaves left fast; new one arrives, 260 ms</p></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1390}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

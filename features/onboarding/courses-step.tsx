@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
-import { Book02Icon, Loading03Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { Book02Icon, Search01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/utils";
 import { saveCourses } from "./actions";
@@ -33,7 +34,7 @@ export function CoursesStep({ courses, initial }: { courses: Course[]; initial: 
     return (
       <div className="mt-6">
         <EmptyState icon={Book02Icon} title="No courses listed yet" description="There are no courses for your department and level yet. You can add courses later from your profile." />
-        <button type="button" onClick={submit} disabled={pending} className="btn-lime mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-full font-semibold">Continue</button>
+        <Button type="button" onClick={submit} loading={pending} loadingLabel="Saving" className="mt-6 w-full">Continue</Button>
       </div>
     );
   }
@@ -52,12 +53,12 @@ export function CoursesStep({ courses, initial }: { courses: Course[]; initial: 
           {shown.map((c, i) => {
             const on = selected.has(c.id);
             return (
-              <label key={c.id} className={cn("flex cursor-pointer items-center gap-3 rounded-[20px] border-[1.5px] bg-white px-3.5 py-3 shadow-card", on ? "border-ink" : "border-white")}>
+              <label key={c.id} style={{ "--i": i } as React.CSSProperties} className={cn("rise flex cursor-pointer items-center gap-3 rounded-[20px] border-[1.5px] bg-white px-3.5 py-3 shadow-card", on ? "border-ink" : "border-white")}>
                 <input type="checkbox" className="sr-only" checked={on} onChange={() => toggle(c.id)} />
                 <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full", TONES[i % TONES.length])}><Icon icon={Book02Icon} /></span>
                 <span className="flex-1"><span className="block font-bold">{c.code}</span><span className="block text-[13px] text-text-2">{c.title}</span></span>
-                <span aria-hidden="true" className={cn("flex size-[26px] items-center justify-center rounded-lg border-[1.5px]", on ? "border-ink bg-ink text-lime" : "border-[#C9D2D6]")}>
-                  {on && <Icon icon={Tick02Icon} size={16} strokeWidth={2} />}
+                <span aria-hidden="true" className={cn("flex size-[26px] items-center justify-center rounded-lg border-[1.5px] transition-colors duration-[220ms]", on ? "border-ink bg-ink text-lime" : "border-[#C9D2D6]")}>
+                  {on && <Icon icon={Tick02Icon} size={16} strokeWidth={2} className="draw" />}
                 </span>
               </label>
             );
@@ -70,10 +71,9 @@ export function CoursesStep({ courses, initial }: { courses: Course[]; initial: 
       <div className="fixed inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(231,238,242,0),var(--mist)_35%)] px-5 pb-[max(30px,env(safe-area-inset-bottom))] pt-10">
         <div className="mx-auto max-w-[440px]">
           {error && <p role="alert" className="mb-2 rounded-2xl bg-danger-soft px-3.5 py-3 text-sm text-[#8E2F2B]">{error}</p>}
-          <button type="button" onClick={submit} disabled={pending} aria-busy={pending} className="btn-lime flex h-14 w-full items-center justify-center gap-2 rounded-full font-semibold disabled:opacity-70">
-            {pending && <Icon icon={Loading03Icon} size={18} className="animate-spin" />}
-            {pending ? "Saving…" : n === 0 ? "Continue without courses" : `Continue with ${n} course${n === 1 ? "" : "s"}`}
-          </button>
+          <Button type="button" onClick={submit} loading={pending} loadingLabel="Saving" className="w-full">
+            {n === 0 ? "Continue without courses" : `Continue with ${n} course${n === 1 ? "" : "s"}`}
+          </Button>
           <p className="sr-only" aria-live="polite">{n} selected</p>
           <Link href="/onboarding?step=1" className="sr-only">Back to your details</Link>
         </div>

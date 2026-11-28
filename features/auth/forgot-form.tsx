@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
-import { Loading03Icon, Mail01Icon, MailOpen01Icon, Shield01Icon } from "@hugeicons/core-free-icons";
+import { Mail01Icon, MailOpen01Icon, Shield01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { Button } from "@/components/ui/button";
 import { forgotAction, type ForgotState } from "./actions";
 import { Field, inputClass } from "./field";
 import { firstErrors, forgotSchema } from "./schemas";
@@ -13,13 +14,14 @@ const COOLDOWN = 60;
 export function ForgotForm({ notice }: { notice?: string }) {
   const [state, formAction, pending] = useActionState<ForgotState, FormData>(forgotAction, { status: "idle" });
   const [clientErrors, setClientErrors] = useState<Record<string, string> | null>(null);
+  const [shake, setShake] = useState(0);
   const errors = clientErrors ?? (state.status === "error" ? state.fieldErrors ?? {} : {});
 
   if (state.status === "sent") return <Sent email={state.email} resend={formAction} pending={pending} />;
 
   function validate(e: React.FormEvent<HTMLFormElement>) {
     const parsed = forgotSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
-    if (!parsed.success) { e.preventDefault(); setClientErrors(firstErrors(parsed.error)); document.getElementById("email")?.focus(); }
+    if (!parsed.success) { e.preventDefault(); setClientErrors(firstErrors(parsed.error)); setShake((n) => n + 1); document.getElementById("email")?.focus(); }
     else setClientErrors(null);
   }
   const formError = state.status === "error" ? state.formError : notice;
@@ -29,15 +31,13 @@ export function ForgotForm({ notice }: { notice?: string }) {
       <Steps step={1} label="enter your email" />
       <h1 className="mt-8 text-[34px] font-medium leading-[1.05] tracking-[-0.035em]">Reset your<br /><span className="font-normal text-grey-text">password</span></h1>
       <p className="mt-2 text-text-2">Enter the email you registered with and we’ll send you a link to set a new password.</p>
-      {formError && <p role="alert" className="mt-5 rounded-2xl border border-[#F6CFCD] bg-danger-soft px-3.5 py-3 text-sm text-[#8E2F2B]">{formError}</p>}
+      {formError && <p role="alert" className="banner-in mt-5 rounded-2xl border border-[#F6CFCD] bg-danger-soft px-3.5 py-3 text-sm text-[#8E2F2B]">{formError}</p>}
       <form action={formAction} onSubmit={validate} noValidate className="mt-5 flex flex-col gap-3.5">
-        <Field id="email" label="Email address" icon={Mail01Icon} error={errors.email}>
+        <Field shake={shake} id="email" label="Email address" icon={Mail01Icon} error={errors.email}>
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" defaultValue={state.status === "error" ? state.email : ""}
             aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} className={inputClass} />
         </Field>
-        <button type="submit" disabled={pending} aria-busy={pending} className="mt-1.5 flex h-14 items-center justify-center gap-2 rounded-full bg-ink font-semibold text-white disabled:opacity-70">
-          {pending && <Icon icon={Loading03Icon} size={18} className="animate-spin" />}{pending ? "Sending…" : "Send reset link"}
-        </button>
+        <Button type="submit" variant="ink" loading={pending} loadingLabel="Sending" className="mt-1.5">Send reset link</Button>
       </form>
       <p className="mt-[22px] text-center text-sm"><Link href="/login" className="font-semibold">Back to login</Link></p>
     </>

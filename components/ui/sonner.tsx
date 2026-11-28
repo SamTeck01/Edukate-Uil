@@ -8,6 +8,7 @@ export function Toaster() {
   return (
     <Sonner
       position="top-center"
+      duration={3000}
       icons={{
         success: <Icon icon={CheckmarkCircle02Icon} size={18} className="text-success" />,
         error: <Icon icon={Alert02Icon} size={18} className="text-danger" />,

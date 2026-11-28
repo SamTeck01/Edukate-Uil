@@ -200,3 +200,135 @@
     box-shadow: var(--shadow-lime);
   }
 }
+
+/* ===== Motion tokens (docs/MOTION.md) ===== */
+:root {
+  --dur-instant: 100ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+  --dur-focal: 700ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger: 40ms;
+}
+
+@theme inline {
+  --ease-out-expo: var(--ease-out);
+  --ease-in-expo: var(--ease-in);
+  --ease-inout: var(--ease-inout);
+}
+
+/* Press feedback on every tappable control (≤100 ms). Inline text links are unaffected (transforms skip inline boxes). */
+:where(button:not(:disabled), a[href], summary, [role="button"], label:has(> input[type="checkbox"])) {
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+:where(button:not(:disabled), a[href], summary, [role="button"], label:has(> input[type="checkbox"])):active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-instant);
+}
+
+/* Lime buttons: highlight brightens on hover */
+.btn-lime { transition: filter var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+@media (hover: hover) { .btn-lime:hover { filter: brightness(1.04) saturate(1.05); } }
+
+/* Hover-lift for link cards: the card surface lifts 2px + shadow deepens; ↗ arrow nudges */
+@media (hover: hover) {
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -22px rgba(29, 33, 26, 0.35); }
+  .lift:hover .nudge { transform: translate(2px, -2px); }
+}
+.nudge { transition: transform var(--dur-fast) var(--ease-out); }
+
+/* Input focus: lime glow grows 0→4px */
+.field-glow { transition: box-shadow 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.field-glow:focus-within { box-shadow: 0 0 0 4px rgba(136, 239, 68, 0.35), var(--shadow-field); }
+
+/* Error message slides down 6px; field shakes on submit */
+@keyframes msg-in { from { opacity: 0; transform: translateY(-6px); } }
+.msg-in { animation: msg-in var(--dur-fast) var(--ease-out) both; }
+@keyframes shake { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-3px); } }
+.shake { animation: shake 200ms var(--ease-inout) 1; }
+@keyframes shake-b { 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-3px); } }
+.shake-b { animation: shake-b 200ms var(--ease-inout) 1; }
+
+/* Banner slide down (login error etc.) */
+@keyframes banner-in { from { opacity: 0; transform: translateY(-8px); } }
+.banner-in { animation: banner-in var(--dur-base) var(--ease-out) both; }
+
+/* Tick draw (password rules, checkboxes, ✓) */
+@keyframes draw { from { stroke-dashoffset: 30; } to { stroke-dashoffset: 0; } }
+.draw path { stroke-dasharray: 30; animation: draw 220ms var(--ease-out) both; }
+
+/* Skeleton shimmer 1.4s mist→white→mist */
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.shimmer { background: linear-gradient(90deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.55) 100%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+
+/* Content arrives: fade + rise; used for first-load list stagger via --i */
+@keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 8px)); } }
+.rise { animation: rise var(--dur-base) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 8) * var(--stagger)); }
+@keyframes fade { from { opacity: 0; } }
+.fade-in { animation: fade var(--dur-base) var(--ease-out) both; }
+
+/* Progress bars/rings fill from 0 after 120ms */
+@keyframes bar-fill { from { transform: scaleX(0); } }
+.bar-fill { transform-origin: left; animation: bar-fill var(--dur-focal) var(--ease-out) 120ms both; }
+
+/* Loading dots (button busy) */
+@keyframes dot { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.dots > span { animation: dot 1.2s infinite; } .dots > span:nth-child(2) { animation-delay: 0.15s; } .dots > span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Progress-E logo loader: bars fill one by one, then pulse */
+@keyframes logo-bar { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+.logo-loader rect { transform-box: fill-box; transform-origin: left; animation: logo-bar 1.4s var(--ease-out) infinite alternate; }
+.logo-loader rect:nth-child(2) { animation-delay: 0.15s; } .logo-loader rect:nth-child(3) { animation-delay: 0.3s; }
+
+/* Reduced motion: keep opacity/colour, drop movement (docs/MOTION.md) */
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a[href], summary, [role="button"], label):active { transform: none !important; }
+  .lift:hover, .lift:hover .nudge { transform: none !important; }
+  .shake, .shake-b, .bar-fill, .draw path, .logo-loader rect { animation: none !important; }
+  .rise, .msg-in, .banner-in { animation-name: fade !important; }
+  .shimmer { animation: none; }
+  html { scroll-behavior: auto; }
+}
+@keyframes glow { 0% { box-shadow: 0 0 0 0 rgba(136, 239, 68, 0.6); } 100% { box-shadow: 0 0 0 8px rgba(136, 239, 68, 0); } }
+
+/* Dashboard gauge sweeps 0 → value (700 ms after 120 ms) */
+@property --sweep-now { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes gauge-sweep { from { --sweep-now: 0deg; } to { --sweep-now: var(--sweep); } }
+.gauge {
+  --sweep-now: var(--sweep);
+  background: conic-gradient(from 270deg, var(--lime) 0deg var(--sweep-now), var(--mist) var(--sweep-now) 180deg, transparent 180deg 360deg);
+  animation: gauge-sweep var(--dur-focal) var(--ease-out) 120ms both;
+}
+
+/* Landing: one focal entrance (≤ 900 ms total) */
+.hero-in { animation: rise var(--dur-slow) var(--ease-out) both; --rise: 16px; }
+.phone-in { animation: rise var(--dur-focal) var(--ease-out) 260ms both; --rise: 40px; }
+@keyframes drift-l { from { opacity: 0; transform: translateX(-24px) rotate(0deg); } to { opacity: 1; transform: rotate(-3deg); } }
+@keyframes drift-r { from { opacity: 0; transform: translateX(24px) rotate(0deg); } to { opacity: 1; transform: rotate(3deg); } }
+.drift-l { animation: drift-l var(--dur-slow) var(--ease-out) 480ms both; }
+.drift-r { animation: drift-r var(--dur-slow) var(--ease-out) 480ms both; }
+/* Chat inside the phone plays once */
+.chat-step { animation: rise var(--dur-base) var(--ease-out) both; --rise: 6px; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.thinking { animation: breathe 1.6s var(--ease-inout) 2; }
+/* Feature cards fade in once as they scroll into view (where supported) */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; --rise: 12px; }
+}
+/* FAQ: smooth height (where supported) + rotating icon */
+:root { interpolate-size: allow-keywords; }
+details.faq::details-content { block-size: 0; overflow: hidden; transition: block-size var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete; }
+details.faq[open]::details-content { block-size: auto; }
+details.faq .faq-icon { transition: transform var(--dur-base) var(--ease-out); }
+details.faq[open] .faq-icon { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge { animation: none; }
+  .hero-in, .phone-in, .chat-step, .reveal { animation-name: fade !important; }
+  .drift-l { animation: none; transform: rotate(-3deg); } .drift-r { animation: none; transform: rotate(3deg); }
+  .thinking { animation: none; }
+  details.faq .faq-icon { transition: none; }
+}

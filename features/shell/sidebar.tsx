@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, activeSection } from "./nav-items";
@@ -25,15 +26,16 @@ export function Sidebar() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex h-12 items-center gap-3 rounded-full pl-1.5 pr-4 font-semibold",
-                    isActive ? "bg-ink text-white" : "text-ink hover:bg-white/70",
+                    "relative flex h-12 items-center gap-3 rounded-full pl-1.5 pr-4 font-semibold",
+                    isActive ? "text-white" : "text-ink hover:bg-white/70",
                   )}
                 >
-                  <span className={cn("flex size-9 items-center justify-center rounded-full",
+                  {isActive && <motion.span layoutId="side-pill" transition={{ duration: 0.3, ease: [0.65, 0, 0.35, 1] }} className="absolute inset-0 rounded-full bg-ink" />}
+                  <span className={cn("relative flex size-9 items-center justify-center rounded-full",
                     isActive ? "bg-white text-ink" : "buhari" in item ? "bg-lime" : "bg-white")}>
                     <Icon icon={item.icon} size={18} />
                   </span>
-                  {item.label}
+                  <span className="relative">{item.label}</span>
                 </Link>
               </li>
             );

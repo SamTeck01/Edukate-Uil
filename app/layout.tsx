@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Urbanist } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { MotionProvider } from "@/components/motion-provider";
 
 const urbanist = Urbanist({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
 
@@ -16,7 +17,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${urbanist.variable} font-sans antialiased bg-background text-foreground`}>{children}<Toaster /></body>
+      <body className={`${urbanist.variable} font-sans antialiased bg-background text-foreground`}><MotionProvider>{children}</MotionProvider><Toaster /></body>
     </html>
   );
 }

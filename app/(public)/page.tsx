@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  AtomIcon, CheckmarkCircle02Icon, File01Icon, LibraryIcon, ArrowDown01Icon, Search01Icon, SecurityCheckIcon,
+  AtomIcon, CheckmarkCircle02Icon, File01Icon, LibraryIcon, Add01Icon, Search01Icon, SecurityCheckIcon,
   SparklesIcon, Target02Icon, Analytics01Icon, CardsIcon, UserGroupIcon, Shield01Icon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -39,17 +39,19 @@ export default function LandingPage() {
           </header>
 
           <div className="pt-12 text-center md:pt-16">
-            <p className={`${card} inline-flex items-center gap-2 !rounded-full py-[7px] pl-2 pr-3.5 text-sm font-semibold`}>
+            <p className={`${card} hero-in inline-flex items-center gap-2 !rounded-full py-[7px] pl-2 pr-3.5 text-sm font-semibold`}>
               <span className="flex size-6 items-center justify-center rounded-full bg-mint text-mint-fg"><Icon icon={AtomIcon} size={14} /></span>
               For Physical Sciences students at UI
             </p>
             <h1 className="mx-auto mt-[22px] max-w-[1060px] text-[clamp(40px,6.4vw,84px)] font-medium leading-none tracking-[-0.045em]">
-              Your materials. <span className="font-normal text-grey-text">Your learning.</span> Your progress.
+              <span className="hero-in inline-block" style={{ animationDelay: "80ms" }}>Your materials.</span>{" "}
+              <span className="hero-in inline-block font-normal text-grey-text" style={{ animationDelay: "160ms" }}>Your learning.</span>{" "}
+              <span className="hero-in inline-block" style={{ animationDelay: "240ms" }}>Your progress.</span>
             </h1>
-            <p className="mx-auto mt-[22px] max-w-[540px] text-lg text-text-3 sm:text-[19px]">
+            <p className="hero-in mx-auto mt-[22px] max-w-[540px] text-lg text-text-3 sm:text-[19px]" style={{ animationDelay: "300ms" }}>
               Every course material in one place, and Buhari, a study assistant that explains them, quizzes you on them and tracks what you’ve covered.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            <div className="hero-in mt-8 flex flex-wrap justify-center gap-2.5" style={{ animationDelay: "380ms" }}>
               <Link href="/register" className="btn-lime flex h-14 items-center rounded-full px-[30px] text-[17px] font-semibold">Get Started</Link>
               <Link href="/library" className={`${card} flex h-14 items-center gap-2 !rounded-full px-[26px] text-[17px] font-semibold`}>
                 <Icon icon={LibraryIcon} />Explore Library
@@ -64,7 +66,7 @@ export default function LandingPage() {
         <section id="features" className="scroll-mt-6 pt-24">
           <h2 className={`${h2} max-w-[640px]`}>Everything for your courses, <span className="font-normal text-grey-text">in one calm place.</span></h2>
           <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3.5">
-            <div className="flex min-w-0 flex-wrap gap-6 rounded-[28px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#ABEB71)] p-7 md:col-span-2">
+            <div className="reveal flex min-w-0 flex-wrap gap-6 rounded-[28px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#ABEB71)] p-7 md:col-span-2">
               <div className="flex-[1_1_240px]">
                 <span className="flex size-[52px] items-center justify-center rounded-full bg-white"><Icon icon={SparklesIcon} size={24} /></span>
                 <h3 className="mb-1.5 mt-[18px] text-[26px] font-semibold tracking-[-0.02em]">Buhari, your study assistant</h3>
@@ -143,9 +145,9 @@ export default function LandingPage() {
             <h2 className={`${h2} flex-[1_1_300px]`}>Questions, <span className="font-normal text-grey-text">answered.</span></h2>
             <div className="flex flex-[2_1_480px] flex-col gap-2.5">
               {FAQ.map(({ q, a }, i) => (
-                <details key={q} open={i === 0} className={`${card} group !rounded-[22px] px-[22px] py-5`}>
+                <details key={q} open={i === 0} className={`${card} faq !rounded-[22px] px-[22px] py-5`}>
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                    {q}<Icon icon={ArrowDown01Icon} className="shrink-0 transition-transform group-open:rotate-180" />
+                    {q}<Icon icon={Add01Icon} className="faq-icon shrink-0" />
                   </summary>
                   <p className="mt-2.5 text-text-3">{a}</p>
                 </details>
@@ -186,7 +188,7 @@ function Feature({ icon, tone, title, body, children }: {
   icon: typeof LibraryIcon; tone: string; title: string; body: string; children: React.ReactNode;
 }) {
   return (
-    <div className={`${card} p-[26px]`}>
+    <div className={`${card} reveal p-[26px]`}>
       <span className={`flex size-12 items-center justify-center rounded-full ${tone}`}><Icon icon={icon} /></span>
       <h3 className="mb-1.5 mt-4 text-[21px] font-semibold tracking-[-0.02em]">{title}</h3>
       <p className="text-[15px] text-text-2">{body}</p>

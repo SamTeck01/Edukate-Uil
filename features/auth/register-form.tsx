@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { ArrowDown01Icon, CheckmarkCircle02Icon, CircleIcon, Loading03Icon, LockPasswordIcon, Mail01Icon, MailOpen01Icon, UserIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, CheckmarkCircle02Icon, CircleIcon, LockPasswordIcon, Mail01Icon, MailOpen01Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { registerAction, type RegisterState } from "./actions";
 import { Field, inputClass } from "./field";
@@ -14,6 +15,7 @@ type Dept = { id: string; name: string };
 export function RegisterForm({ departments }: { departments: Dept[] }) {
   const [state, formAction, pending] = useActionState<RegisterState, FormData>(registerAction, { status: "idle" });
   const [clientErrors, setClientErrors] = useState<Record<string, string> | null>(null);
+  const [shake, setShake] = useState(0);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
 
@@ -30,7 +32,7 @@ export function RegisterForm({ departments }: { departments: Dept[] }) {
     if (!parsed.success) {
       e.preventDefault();
       const fe = firstErrors(parsed.error);
-      setClientErrors(fe);
+      setClientErrors(fe); setShake((n) => n + 1);
       document.getElementById(Object.keys(fe)[0])?.focus();
     } else {
       setClientErrors(null);
@@ -42,19 +44,19 @@ export function RegisterForm({ departments }: { departments: Dept[] }) {
   return (
     <form action={formAction} onSubmit={validate} noValidate className="mt-6 flex flex-col gap-3.5">
       {state.status === "error" && state.formError && (
-        <p role="alert" className="rounded-2xl border border-[#F6CFCD] bg-danger-soft px-3.5 py-3 text-sm text-[#8E2F2B]">{state.formError}</p>
+        <p role="alert" className="banner-in rounded-2xl border border-[#F6CFCD] bg-danger-soft px-3.5 py-3 text-sm text-[#8E2F2B]">{state.formError}</p>
       )}
 
-      <Field id="fullName" label="Full name" icon={UserIcon} error={err("fullName")}>
+      <Field shake={shake} id="fullName" label="Full name" icon={UserIcon} error={err("fullName")}>
         <input id="fullName" name="fullName" autoComplete="name" defaultValue={values.fullName} aria-invalid={!!err("fullName")} aria-describedby={describe("fullName")} className={inputClass} />
       </Field>
 
-      <Field id="email" label="Email address" icon={Mail01Icon} error={err("email")}>
+      <Field shake={shake} id="email" label="Email address" icon={Mail01Icon} error={err("email")}>
         <input id="email" name="email" type="email" inputMode="email" autoComplete="email" defaultValue={values.email} aria-invalid={!!err("email")} aria-describedby={describe("email")} className={inputClass} />
       </Field>
 
       <div>
-        <Field id="password" label="Password" icon={LockPasswordIcon} error={err("password")}>
+        <Field shake={shake} id="password" label="Password" icon={LockPasswordIcon} error={err("password")}>
           <PasswordInput id="password" name="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!err("password")} aria-describedby={["password-rules", describe("password")].filter(Boolean).join(" ")} />
         </Field>
         <ul id="password-rules" aria-label="Password requirements" className="ml-1 mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
@@ -62,7 +64,7 @@ export function RegisterForm({ departments }: { departments: Dept[] }) {
             const ok = r.test(password);
             return (
               <li key={r.id} className={cn("flex items-center gap-1", ok ? "text-success" : "text-text-2")}>
-                <Icon icon={ok ? CheckmarkCircle02Icon : CircleIcon} size={14} />
+                <Icon key={String(ok)} icon={ok ? CheckmarkCircle02Icon : CircleIcon} size={14} className={ok ? "draw" : undefined} />
                 {r.label}<span className="sr-only">{ok ? " — met" : " — not met yet"}</span>
               </li>
             );
@@ -70,20 +72,20 @@ export function RegisterForm({ departments }: { departments: Dept[] }) {
         </ul>
       </div>
 
-      <Field id="confirmPassword" label="Confirm password" icon={LockPasswordIcon} error={err("confirmPassword")}
+      <Field shake={shake} id="confirmPassword" label="Confirm password" icon={LockPasswordIcon} error={err("confirmPassword")}
         trailing={matches ? <span className="flex items-center gap-1 text-xs font-semibold text-success"><Icon icon={CheckmarkCircle02Icon} size={15} />Match</span> : null}>
         <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} aria-invalid={!!err("confirmPassword")} aria-describedby={describe("confirmPassword")} />
       </Field>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <Field id="departmentId" label="Department" error={err("departmentId")}
+        <Field shake={shake} id="departmentId" label="Department" error={err("departmentId")}
           trailing={<Icon icon={ArrowDown01Icon} size={16} className="pointer-events-none -ml-6 shrink-0" />}>
           <select id="departmentId" name="departmentId" defaultValue={values.departmentId ?? ""} aria-invalid={!!err("departmentId")} aria-describedby={describe("departmentId")} className={cn(inputClass, "-mx-1 h-full w-full appearance-none truncate pr-5 text-[15px]")}>
             <option value="" disabled>Select</option>
             {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
         </Field>
-        <Field id="level" label="Level" error={err("level")}
+        <Field shake={shake} id="level" label="Level" error={err("level")}
           trailing={<Icon icon={ArrowDown01Icon} size={16} className="pointer-events-none -ml-6 shrink-0" />}>
           <select id="level" name="level" defaultValue={values.level ?? ""} aria-invalid={!!err("level")} aria-describedby={describe("level")} className={cn(inputClass, "-mx-1 h-full w-full appearance-none pr-5 text-[15px]")}>
             <option value="" disabled>Select</option>
@@ -100,11 +102,7 @@ export function RegisterForm({ departments }: { departments: Dept[] }) {
         {err("terms") && <p id="terms-error" className="ml-1 mt-1.5 text-[13px] text-danger">{err("terms")}</p>}
       </div>
 
-      <button type="submit" disabled={pending} aria-busy={pending}
-        className="btn-lime mt-1.5 flex h-14 items-center justify-center gap-2 rounded-full text-base font-semibold disabled:opacity-70">
-        {pending && <Icon icon={Loading03Icon} size={18} className="animate-spin" />}
-        {pending ? "Creating account…" : "Create account"}
-      </button>
+      <Button type="submit" loading={pending} loadingLabel="Creating account" className="mt-1.5">Create account</Button>
     </form>
   );
 }

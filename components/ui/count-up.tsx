@@ -1,0 +1,16 @@
+"use client";
+import { animate, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+
+/** Counts from 0 to `value` over 600 ms the first time it appears; reduced motion shows the final value. */
+export function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduce) return;
+    const c = animate(0, value, { duration: 0.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => { el.textContent = `${Math.round(v)}${suffix}`; } });
+    return () => c.stop();
+  }, [value, suffix, reduce]);
+  return <span ref={ref}>{value}{suffix}</span>;
+}

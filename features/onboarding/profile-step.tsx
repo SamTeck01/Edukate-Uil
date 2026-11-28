@@ -1,7 +1,8 @@
 "use client";
 import { useActionState } from "react";
-import { ArrowDown01Icon, Loading03Icon, UserIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { Button } from "@/components/ui/button";
 import { Field, inputClass } from "@/features/auth/field";
 import { LEVELS } from "@/features/auth/schemas";
 import { cn } from "@/lib/utils";
@@ -31,9 +32,7 @@ export function ProfileStep({ fullName, departmentId, level, departments }: Prop
           {LEVELS.map((l) => <option key={l} value={l}>{l} level</option>)}
         </select>
       </Field>
-      <button type="submit" disabled={pending} aria-busy={pending} className="btn-lime mt-2 flex h-14 items-center justify-center gap-2 rounded-full font-semibold disabled:opacity-70">
-        {pending && <Icon icon={Loading03Icon} size={18} className="animate-spin" />}{pending ? "Saving…" : "Continue"}
-      </button>
+      <Button type="submit" loading={pending} loadingLabel="Saving" className="mt-2">Continue</Button>
     </form>
   );
 }

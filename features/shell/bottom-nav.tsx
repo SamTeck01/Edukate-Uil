@@ -1,11 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, activeSection } from "./nav-items";
 
-/** Floating pill nav (mobile/tablet). Active item = dark pill WITH its label, so it's not colour-only. */
+const SLIDE = { duration: 0.3, ease: [0.65, 0, 0.35, 1] as const };
+
+/**
+ * Floating pill nav (mobile/tablet). The active dark pill slides to the tapped tab (layoutId "nav-pill"),
+ * and the active item shows its label — so the current section isn't shown by colour alone.
+ */
 export function BottomNav() {
   const active = activeSection(usePathname());
   return (
@@ -14,23 +20,28 @@ export function BottomNav() {
         {NAV_ITEMS.map((item) => {
           const isActive = item.href === active;
           return (
-            <li key={item.href}>
+            <motion.li key={item.href} layout transition={SLIDE}>
               <Link
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 aria-label={isActive ? undefined : item.label}
-                className={cn(
-                  "flex h-12 items-center rounded-full",
-                  isActive ? "gap-2 bg-ink pl-1.5 pr-4 text-sm font-semibold text-white" : "w-12 justify-center",
-                  !isActive && ("buhari" in item ? "bg-lime" : "bg-white"),
-                )}
+                className={cn("relative flex h-12 items-center rounded-full", isActive ? "gap-2 pl-1.5 pr-4 text-sm font-semibold text-white" : "w-12 justify-center", !isActive && ("buhari" in item ? "bg-lime" : "bg-white"))}
               >
-                <span className={cn("flex items-center justify-center rounded-full", isActive && "size-9 bg-white text-ink")}>
+                {isActive && <motion.span layoutId="nav-pill" transition={SLIDE} className="absolute inset-0 rounded-full bg-ink" />}
+                <motion.span
+                  key={isActive ? "on" : "off"}
+                  initial={{ scale: 0.9 }} animate={{ scale: 1 }} transition={{ duration: 0.1 }}
+                  className={cn("relative flex items-center justify-center rounded-full", isActive && "size-9 bg-white text-ink")}
+                >
                   <Icon icon={item.icon} size={isActive ? 18 : 20} />
-                </span>
-                {isActive && <span className="whitespace-nowrap">{item.label}</span>}
+                </motion.span>
+                {isActive && (
+                  <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.08, duration: 0.18 }} className="relative whitespace-nowrap">
+                    {item.label}
+                  </motion.span>
+                )}
               </Link>
-            </li>
+            </motion.li>
           );
         })}
       </ul>

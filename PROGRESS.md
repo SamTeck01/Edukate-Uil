@@ -1,17 +1,20 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T1.7 (T0.1–T1.6 built, awaiting QA)
+**Current ticket:** T1.7 (T0.1–T1.6 + T0.4 built, awaiting QA)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
 - [x] Landing (web, responsive) + all 24 student screens on the design canvas (link in CLAUDE.md)
+- [x] Logo: Progress E (public/)
+- [x] Motion system (docs/MOTION.md + canvas board)
 - [ ] Not yet designed: onboarding steps 1 and 3, upload steps 1, 2, 4 and 5, voice-mode screen, desktop layouts of app screens (build them from the same components)
 
 ## Sprint 0 — Setup
 - [B] T0.1 Scaffold Next.js + Tailwind + shadcn + Supabase clients + middleware, lint/typecheck/test scripts
 - [B] T0.2 Run migration `0001_core.sql`, seed departments/courses (`seed.sql`)
 - [B] T0.3 App shell: student layout, bottom nav (mobile) / sidebar (desktop), shared Skeleton/EmptyState/ErrorState/Toast
+- [B] T0.4 Motion foundation: motion tokens as CSS vars, `motion/react` installed, shared Button/Toggle/Tabs/Chip/Toast/Skeleton with their micro-interactions, Progress-E logo loader, reduced-motion handling (docs/MOTION.md)
 
 ## Sprint 1 — Core foundation (Priority 1)
 - [B] T1.1 S01 Landing page — `docs/spec/s01-landing-page.md`
@@ -74,3 +77,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T1.4 — "Open email app" button from the artboard left out (the web cannot open a mail inbox reliably); replaced by a 60s resend cooldown. Reset ends the recovery session and sends the student to log in with the new password. Link expiry/one-time use is enforced by Supabase (default 1h); the recovery-email arrival itself needs a real inbox in QA.
 - 2026-11-28: T1.5 — onboarding moved to its own route group (no bottom nav, as in the artboard); still auth-protected. Steps 1 and 3 built from shared parts (not designed). "Skip for now" also marks onboarded so students are never bounced back. E2E now runs with workers=1 (shared test account).
 - 2026-11-28: T1.6 — dashboard shows only real data. Left out until their features exist: exam countdown, focus timer, flashcards-due card, scan + voice buttons, weekly-goal gauge (gauge instead shows % of started materials completed). Course URLs use the code without spaces (/courses/CHM101). Placeholder course/material pages until T2.2/T2.3.
+- 2026-11-28: T0.4 — motion tokens + shared Button/Toggle/Tabs/Chip/CountUp/Skeleton shimmer/LogoLoader; nav pill slides (layoutId); retrofitted motion to S01–S06 (hero entrance, phone chat plays, FAQ height + rotating +, field focus glow, error slide + shake, tick draws, step bar fill, course stagger, dashboard gauge sweep + count-ups, card lift). Not done yet: "Create account → ✓ morph", logo-bar fill on auth success, pull-to-refresh, toast motion is sonner’s built-in (slide+fade, 3 s). Dep: motion (Framer Motion, required by docs/MOTION.md).

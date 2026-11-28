@@ -4,6 +4,7 @@ import {
   Analytics01Icon, ArrowUpRight01Icon, Book02Icon, BookOpen02Icon, LibraryIcon, Search01Icon, SparklesIcon, UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { CountUp } from "@/components/ui/count-up";
 import { createClient } from "@/lib/supabase/server";
 import { COMMUNITY_IS_EXTERNAL, COMMUNITY_URL } from "@/lib/community";
 import { courseSlug, partOfDay, timeAgo } from "@/lib/format";
@@ -29,7 +30,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <h1 className="text-[36px] font-medium leading-[1.05] tracking-[-0.035em]">
+      <h1 className="fade-in text-[36px] font-medium leading-[1.05] tracking-[-0.035em]">
         Ready to<br /><span className="font-normal text-grey-text">study</span> {when === "tonight" ? "tonight" : `this ${when}`}?
       </h1>
       <p className="mt-2 text-sm text-text-2">{[p.departments?.name, p.level && `${p.level} level`].filter(Boolean).join(" · ") || <Link href="/profile" className="underline">Add your department and level</Link>}</p>
@@ -63,7 +64,7 @@ export default async function DashboardPage() {
                   </div>
                   {prog !== null && (
                     <div role="progressbar" aria-label={`${m.title} progress`} aria-valuenow={prog} aria-valuemin={0} aria-valuemax={100} className="mb-1.5 mt-3.5 h-1.5 rounded-md bg-mist">
-                      <div className="h-1.5 rounded-md bg-lime" style={{ width: `${prog}%` }} />
+                      <div className="bar-fill h-1.5 rounded-md bg-lime" style={{ width: `${prog}%` }} />
                     </div>
                   )}
                   <div className="flex justify-between text-xs text-text-2"><span>{PROGRESS_LABEL[cl.status]}</span>{prog !== null && <span>{prog}%</span>}</div>
@@ -85,8 +86,8 @@ export default async function DashboardPage() {
         ) : (
           <ul className="-mr-[18px] flex gap-2.5 overflow-x-auto pb-2 pr-[18px] [scrollbar-width:none]">
             {d.courses.map((c, i) => (
-              <li key={c.id} className="shrink-0">
-                <Link href={`/courses/${courseSlug(c.code)}`} className={`${card} flex h-full w-[142px] flex-col !rounded-[22px] p-3.5`}>
+              <li key={c.id} className="rise shrink-0" style={{ "--i": i } as React.CSSProperties}>
+                <Link href={`/courses/${courseSlug(c.code)}`} className={`${card} lift flex h-full w-[142px] flex-col !rounded-[22px] p-3.5`}>
                   <span className={`flex size-10 items-center justify-center rounded-full ${TONES[i % TONES.length]}`}><Icon icon={Book02Icon} /></span>
                   <span className="mt-3 text-[15px] font-bold">{c.code}</span>
                   <span className="text-xs leading-[1.3] text-text-2">{c.title}</span>
@@ -105,18 +106,18 @@ export default async function DashboardPage() {
             <p className="flex items-center gap-3 text-sm text-text-2"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-mint text-mint-fg"><Icon icon={Analytics01Icon} /></span>Your progress starts when you open your first material.</p>
           ) : (
             <div className="relative mx-auto h-[116px] w-[220px] overflow-hidden" role="img" aria-label={`${pct}% of the materials you’ve started are completed`}>
-              <div className="size-[220px] rounded-full" style={{ background: `conic-gradient(from 270deg, var(--lime) 0deg ${pct * 1.8}deg, var(--mist) ${pct * 1.8}deg 180deg, transparent 180deg 360deg)` }} />
+              <div className="gauge size-[220px] rounded-full" style={{ "--sweep": `${pct * 1.8}deg` } as React.CSSProperties} />
               <div className="absolute left-[18px] top-[18px] size-[184px] rounded-full bg-white" />
               <div className="absolute inset-x-0 bottom-1 text-center">
-                <p className="text-[38px] font-semibold leading-none tracking-[-0.03em]">{pct}%</p>
+                <p className="text-[38px] font-semibold leading-none tracking-[-0.03em]"><CountUp value={pct} suffix="%" /></p>
                 <p className="mt-0.5 text-xs text-text-2">of started materials completed</p>
               </div>
             </div>
           )}
           <dl className="mt-4 grid grid-cols-3 text-center">
-            <Stat label="Completed" value={String(d.stats.completed)} />
-            <Stat label="Quizzes taken" value={String(d.stats.quizzesTaken)} divided />
-            <Stat label="Avg. score" value={d.stats.averageScore === null ? "—" : `${d.stats.averageScore}%`} />
+            <Stat label="Completed" value={<CountUp value={d.stats.completed} />} />
+            <Stat label="Quizzes taken" value={<CountUp value={d.stats.quizzesTaken} />} divided />
+            <Stat label="Avg. score" value={d.stats.averageScore === null ? "—" : <CountUp value={d.stats.averageScore} suffix="%" />} />
           </dl>
         </div>
       </Section>
@@ -127,14 +128,14 @@ export default async function DashboardPage() {
           <Empty icon={LibraryIcon} text={d.courses.length ? "No new materials in your courses yet." : "New materials from your courses will show here."} action={{ href: "/library", label: "Browse library" }} />
         ) : (
           <ul className="flex flex-col gap-2">
-            {d.newMaterials.map((m) => {
+            {d.newMaterials.map((m, i) => {
               const t = MATERIAL_TYPE[m.material_type as keyof typeof MATERIAL_TYPE];
               return (
-                <li key={m.id}>
-                  <Link href={`/materials/${m.id}`} className={`${card} flex items-center gap-3 !rounded-[20px] p-3`}>
+                <li key={m.id} className="rise" style={{ "--i": i } as React.CSSProperties}>
+                  <Link href={`/materials/${m.id}`} className={`${card} lift flex items-center gap-3 !rounded-[20px] p-3`}>
                     <span className={`flex size-[42px] shrink-0 items-center justify-center rounded-full ${t.tone}`}><Icon icon={t.icon} /></span>
                     <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{m.title}</span><span className="block text-xs text-text-2">{m.courses?.code} · {t.label} · {timeAgo(m.created_at)}</span></span>
-                    <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full border border-line"><Icon icon={ArrowUpRight01Icon} size={15} /></span>
+                    <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full border border-line"><Icon icon={ArrowUpRight01Icon} size={15} className="nudge" /></span>
                   </Link>
                 </li>
               );
@@ -144,10 +145,10 @@ export default async function DashboardPage() {
       </Section>
 
       <a href={COMMUNITY_URL} {...(COMMUNITY_IS_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="mt-[22px] flex items-center gap-3 rounded-[22px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#ABEB71)] p-3.5">
+        className="lift mt-[22px] flex items-center gap-3 rounded-[22px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#ABEB71)] p-3.5">
         <span className="flex size-[42px] items-center justify-center rounded-full bg-[#2F5A20] text-white"><Icon icon={UserGroupIcon} /></span>
         <span className="flex-1"><span className="block font-bold">Edukate community</span><span className="block text-xs text-[#3B5A2C]">Ask coursemates, get updates</span></span>
-        <span aria-hidden="true" className="flex size-[34px] items-center justify-center rounded-full bg-white"><Icon icon={ArrowUpRight01Icon} size={16} /></span>
+        <span aria-hidden="true" className="flex size-[34px] items-center justify-center rounded-full bg-white"><Icon icon={ArrowUpRight01Icon} size={16} className="nudge" /></span>
       </a>
     </>
   );
@@ -175,7 +176,7 @@ function Empty({ icon, text, action }: { icon: typeof Book02Icon; text: string; 
   );
 }
 
-function Stat({ label, value, divided }: { label: string; value: string; divided?: boolean }) {
+function Stat({ label, value, divided }: { label: string; value: React.ReactNode; divided?: boolean }) {
   return (
     <div className={divided ? "border-x border-[#EDF1F3]" : undefined}>
       <dd className="text-[22px] font-semibold">{value}</dd>
