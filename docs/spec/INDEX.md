@@ -29,3 +29,5 @@ Source: Edukate-UIl User-Facing Development Specification v1.0 (split per screen
 - [Global acceptance criteria](00-26-global-acceptance-criteria.md)
 - [Priority order for development](00-27-priority-order-for-development.md)
 - [Definition of Done](00-28-definition-of-done.md)
+- [Admin panel (staff)](s26-admin-panel.md)
+- [Added features A1–A9](s25-added-features.md)

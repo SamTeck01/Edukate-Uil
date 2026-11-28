@@ -7,56 +7,64 @@
    "title": "14 Ask Buhari",
    "w": 390,
    "x": 2930,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "BuhariHome.dc.html": {
    "h": 900,
    "title": "12 Buhari home",
    "w": 390,
    "x": 1520,
-   "y": 3400
+   "y": 3400,
+   "page": "app"
   },
   "Course.dc.html": {
    "h": 1110,
    "title": "08 Course page",
    "w": 390,
    "x": 3870,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Dashboard.dc.html": {
    "h": 1800,
    "title": "06 Dashboard",
    "w": 390,
    "x": 1520,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "Flashcards.dc.html": {
    "h": 844,
    "title": "15 Flashcards",
    "w": 390,
    "x": 2460,
-   "y": 3400
+   "y": 3400,
+   "page": "app"
   },
   "ForgotPassword.dc.html": {
    "h": 844,
    "title": "04 Password recovery",
    "w": 390,
    "x": 2460,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Library.dc.html": {
    "h": 1280,
    "title": "07 Library",
    "w": 390,
    "x": 1990,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "Login.dc.html": {
    "h": 844,
    "title": "03 Login",
    "w": 390,
    "x": 1990,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Main.dc.html": {
    "expand": "fill",
@@ -64,126 +72,216 @@
    "title": "01 Landing (web)",
    "w": 1440,
    "x": 0,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "Material.dc.html": {
    "h": 1000,
    "title": "09 Material viewer",
    "w": 390,
    "x": 2460,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "MyLearning.dc.html": {
    "h": 1560,
    "title": "17 My Learning",
    "w": 390,
    "x": 4340,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "MyUploads.dc.html": {
    "h": 880,
    "title": "11 My uploads",
    "w": 390,
    "x": 4810,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Onboarding.dc.html": {
    "h": 960,
    "title": "05 Onboarding",
    "w": 390,
    "x": 2930,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Profile.dc.html": {
    "h": 1130,
    "title": "19 Profile",
    "w": 390,
    "x": 3400,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Quiz.dc.html": {
    "h": 900,
    "title": "16 Quiz \u2014 question",
    "w": 390,
    "x": 3400,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "QuizResult.dc.html": {
    "h": 1190,
    "title": "16 Quiz \u2014 results",
    "w": 390,
    "x": 3870,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "Register.dc.html": {
    "h": 980,
    "title": "02 Registration",
    "w": 390,
    "x": 1520,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "Summary.dc.html": {
    "h": 1100,
    "title": "13 AI summary",
    "w": 390,
    "x": 1990,
-   "y": 3400
+   "y": 3400,
+   "page": "app"
   },
   "Upload.dc.html": {
    "h": 1000,
    "title": "10 Upload \u2014 duplicate check",
    "w": 390,
    "x": 4340,
-   "y": 2000
+   "y": 2000,
+   "page": "app"
   },
   "QuizHistory.dc.html": {
    "x": 2930,
    "y": 3400,
    "w": 390,
    "h": 720,
-   "title": "18 Quiz history"
+   "title": "18 Quiz history",
+   "page": "app"
   },
   "Notifications.dc.html": {
    "x": 3400,
    "y": 3400,
    "w": 390,
    "h": 820,
-   "title": "20 Notifications"
+   "title": "20 Notifications",
+   "page": "app"
   },
   "Settings.dc.html": {
    "x": 3870,
    "y": 3400,
    "w": 390,
    "h": 1090,
-   "title": "23 Settings"
+   "title": "23 Settings",
+   "page": "app"
   },
   "Community.dc.html": {
    "x": 4340,
    "y": 3400,
    "w": 390,
    "h": 844,
-   "title": "21 Community"
+   "title": "21 Community",
+   "page": "app"
   },
   "Feedback.dc.html": {
    "x": 4810,
    "y": 3400,
    "w": 390,
    "h": 900,
-   "title": "22 Feedback & reporting"
+   "title": "22 Feedback & reporting",
+   "page": "app"
   },
   "ErrorPages.dc.html": {
    "x": 5280,
    "y": 3400,
    "w": 390,
    "h": 844,
-   "title": "24 Access denied & errors"
+   "title": "24 Access denied & errors",
+   "page": "app"
   },
   "Logo.dc.html": {
    "x": 0,
    "y": 4300,
    "w": 1440,
    "h": 1210,
-   "title": "Logo concepts"
+   "title": "Logo concepts",
+   "page": "app"
+  },
+  "Motion.dc.html": {
+   "x": 1520,
+   "y": 4700,
+   "w": 1440,
+   "h": 1390,
+   "title": "Motion system",
+   "page": "app"
+  },
+  "AdminOverview.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "A-01 Overview",
+   "page": "admin"
+  },
+  "AdminReview.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "A-02 Review queue",
+   "page": "admin"
+  },
+  "AdminCourses.dc.html": {
+   "x": 0,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "A-04 Courses & import",
+   "page": "admin"
+  },
+  "AdminReports.dc.html": {
+   "x": 1520,
+   "y": 1020,
+   "w": 1440,
+   "h": 900,
+   "title": "A-05 Reports",
+   "page": "admin"
+  },
+  "AdminStudents.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1440,
+   "h": 900,
+   "title": "A-06 Students",
+   "page": "admin"
+  },
+  "AdminLibrary.dc.html": {
+   "x": 1520,
+   "y": 2040,
+   "w": 1440,
+   "h": 900,
+   "title": "A-03 Library",
+   "page": "admin"
+  },
+  "AdminAnnounce.dc.html": {
+   "x": 0,
+   "y": 3060,
+   "w": 1440,
+   "h": 900,
+   "title": "A-07 Announcements",
+   "page": "admin"
+  },
+  "AdminBuhari.dc.html": {
+   "x": 1520,
+   "y": 3060,
+   "w": 1440,
+   "h": 900,
+   "title": "A-08 Buhari health",
+   "page": "admin"
   }
  },
  "createdOnFiles": {
@@ -206,7 +304,8 @@
    "text": "Design study (docs/DESIGN-STUDY.md). Ref: Brainly redesign + AI Study Buddy by Jahid Hasan. Palette: mist #E7EEF2, ink #1D211A, lime #88EF44 (Buhari + primary only), sage #BFCDB8 #A3BB86 #95B472, grey text #8D958F. Urbanist, two-tone headlines. Hugeicons line icons. Pastel icon circles, white 20\u201324px cards, pill buttons, floating pill nav.",
    "w": 420,
    "x": -520,
-   "y": 0
+   "y": 0,
+   "page": "app"
   },
   "t1": {
    "kind": "title1",
@@ -214,7 +313,8 @@
    "text": "Edukate-UIl \u2014 core student journey",
    "w": 240,
    "x": 0,
-   "y": -350
+   "y": -350,
+   "page": "app"
   },
   "t2": {
    "kind": "title1",
@@ -222,7 +322,8 @@
    "text": "Sign up, onboarding & account",
    "w": 240,
    "x": 1520,
-   "y": 1800
+   "y": 1800,
+   "page": "app"
   },
   "t3": {
    "kind": "title1",
@@ -230,7 +331,8 @@
    "text": "Buhari AI, learning & support",
    "w": 240,
    "x": 1520,
-   "y": 3140
+   "y": 3140,
+   "page": "app"
   }
  },
  "order": [
@@ -259,8 +361,26 @@
   "Community.dc.html",
   "Feedback.dc.html",
   "ErrorPages.dc.html",
-  "Logo.dc.html"
+  "Logo.dc.html",
+  "Motion.dc.html",
+  "AdminOverview.dc.html",
+  "AdminReview.dc.html",
+  "AdminCourses.dc.html",
+  "AdminReports.dc.html",
+  "AdminStudents.dc.html",
+  "AdminLibrary.dc.html",
+  "AdminAnnounce.dc.html",
+  "AdminBuhari.dc.html"
  ],
- "pages": [],
+ "pages": [
+  {
+   "id": "app",
+   "name": "Student app"
+  },
+  {
+   "id": "admin",
+   "name": "Admin"
+  }
+ ],
  "title": "Edukate-UIl \u2014 App Design"
 }

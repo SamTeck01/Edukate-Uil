@@ -8,8 +8,8 @@ Core journey every release is judged by:
 ## Approved design
 All 24 screens + landing: https://claude.ai/artifact/T16K2oWguy5twcsH9kzcNA (open the artboard named after the screen, e.g. "07 Library").
 Tokens & rules: `docs/DESIGN-STUDY.md`. Font Urbanist; icons Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`, stroke 1.5); mist #E7EEF2, ink #1D211A, lime #88EF44 (Buhari + primary only), grey text #8D958F; cards white radius 20–24; pill buttons; floating pill bottom nav. Match the artboard, don't reinvent it.
-**Local copy of every artboard:** `docs/design/<Name>.dc.html` (index: `docs/design/canvas.json`, `title` = screen name). Read the artboard's HTML for exact sizes, colours and copy before building a screen. Design tokens are in `app/globals.css` — use them, not raw hexes.
-Motion: follow `docs/MOTION.md` (tokens, per-screen behaviour, reduced-motion rules) and the canvas artboard "Motion system" (local copy `docs/design/MotionSystem.html`). Use Framer Motion (`motion/react`) for layout/shared elements; CSS for the rest.
+**Local copy of every artboard:** `docs/design/<Name>.dc.html` (student app + Admin page `Admin*.dc.html`) (index: `docs/design/canvas.json`, `title` = screen name). Read the artboard's HTML for exact sizes, colours and copy before building a screen. Design tokens are in `app/globals.css` — use them, not raw hexes.
+Motion: follow `docs/MOTION.md` (tokens, per-screen behaviour, reduced-motion rules) and the canvas artboard "Motion system" (local copy `docs/design/Motion.dc.html`). Use Framer Motion (`motion/react`) for layout/shared elements; CSS for the rest.
 Logo (chosen: "Progress E", artboard "Logo concepts" option C): files in `public/` — `logo-mark.svg` (light bg), `logo-mark-dark.svg` (dark bg), `app-icon.svg` (PWA/app icon), `favicon.svg`. Wordmark = "edukate", lowercase, Urbanist 700, letter-spacing -0.045em, set beside the mark. The lime orb is Buhari's avatar, not the logo.
 
 ## Read before any work

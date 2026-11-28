@@ -8,6 +8,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [x] Landing (web, responsive) + all 24 student screens on the design canvas (link in CLAUDE.md)
 - [x] Logo: Progress E (public/)
 - [x] Motion system (docs/MOTION.md + canvas board)
+- [x] Admin panel designs (canvas page "Admin": all 8 modules A-01 to A-08)
 - [ ] Not yet designed: onboarding steps 1 and 3, upload steps 1, 2, 4 and 5, voice-mode screen, desktop layouts of app screens (build them from the same components)
 
 ## Sprint 0 — Setup
@@ -32,7 +33,10 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] T2.3 S09 Material details + PDF viewer
 - [ ] T2.4 S10 Upload + duplicate detection
 - [ ] T2.5 S11 My Uploads
-- [ ] T2.6 Minimal moderator approve/reject page (pending client answer)
+- [ ] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
+- [ ] T2.7 A-02 Review queue (approve / request correction / reject + notifications) — must ship with T2.4 Upload
+- [ ] T2.8 A-04 Courses & departments + CSV/XLSX import + exam timetable
+- [ ] T2.9 A-03 Library management + staff upload
 - [ ] Sprint 2 founder walkthrough
 
 ## Sprint 3 — Buhari AI (Priority 3)
@@ -54,6 +58,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] T5.3 S22 Feedback and reporting
 - [ ] T5.4 S23 Settings
 - [ ] T5.5 S24 Access denied + error pages
+- [ ] T5.6 A-01 Admin overview, A-05 Reports inbox, A-06 Students
+- [ ] T5.7 A-07 Announcements, A-08 Buhari health
 - [ ] Final: full core-journey test on mobile + global acceptance criteria audit
 
 ## Added features (spec: docs/spec/s25-added-features.md)
@@ -80,3 +86,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T0.4 — motion tokens + shared Button/Toggle/Tabs/Chip/CountUp/Skeleton shimmer/LogoLoader; nav pill slides (layoutId); retrofitted motion to S01–S06 (hero entrance, phone chat plays, FAQ height + rotating +, field focus glow, error slide + shake, tick draws, step bar fill, course stagger, dashboard gauge sweep + count-ups, card lift). Not done yet: "Create account → ✓ morph", logo-bar fill on auth success, pull-to-refresh, toast motion is sonner’s built-in (slide+fade, 3 s). Dep: motion (Framer Motion, required by docs/MOTION.md).
 - 2026-11-28: T1.7 — migration 0001b adds the public `avatars` bucket (JPEG/PNG/WebP ≤2 MB enforced by the bucket; writes only to own folder). Profile rows "Weekly goal", "Exam dates" and the "Focus time" stat left out until A5/A6/A9 exist; third stat shows real course count. Fixed: React 19 resets uncontrolled fields after a server action — password fields that must survive an error are now controlled.
 - 2026-11-28: T2.1 BLOCKED — Supabase connector started returning "You do not have permission" for every call (even reads) after the session restart. Migration 0001c_library_search.sql is written but NOT applied. Re-authorise the Supabase connector (or apply 0001c in the SQL editor), then continue T2.1.
+- 2026-11-28: Starter v4 merged — admin panel spec (docs/spec/s26-admin-panel.md) and tickets T2.6–T2.9, T5.6, T5.7. Canvas re-synced: 8 admin artboards + Motion board added to docs/design; the 26 student-app artboards are unchanged.
