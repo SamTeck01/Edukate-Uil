@@ -368,7 +368,7 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .bob { animation: bob 6s var(--ease-inout) 1.4s infinite; }
 @keyframes glow-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-60px, 40px) scale(1.15); } }
-.glow-drift { animation: glow-drift 12s var(--ease-inout) infinite; }
+.glow-drift { }
 
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal] { transform: none; transition: opacity var(--dur-base) linear; }
@@ -389,8 +389,12 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 .send-press { animation: send-press 260ms var(--ease-out); }
 .orb-breathe { animation: breathe 1.2s var(--ease-inout) infinite; }
 .par { will-change: transform; }
+/* Keep the live demo's frequent text updates from repainting the phone frame, shadow and page behind it */
+.demo-layer { contain: layout paint style; transform: translateZ(0); }
+/* Skip rendering below-the-fold landing sections until they're near the viewport */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 /* Headline: words rise out of a soft blur */
-@keyframes word-in { from { opacity: 0; transform: translateY(0.35em); filter: blur(8px); } }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.4em); } }
 h1 .hero-in { animation: word-in 640ms var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   .msg-fly, .typing-dot, .caret, .send-press, .orb-breathe { animation: none; }

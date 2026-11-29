@@ -37,7 +37,7 @@ export function HeroChat() {
       while (alive) {
         let id = 0;
         for (const t of SCRIPT) {
-          for (let i = 1; i <= t.q.length && alive; i++) { setDraft(t.q.slice(0, i)); await wait(38); }
+          for (let i = 2; i <= t.q.length + 1 && alive; i += 2) { setDraft(t.q.slice(0, i)); await wait(70); }
           await wait(260);
           setSendPulse((n) => n + 1);
           setDraft("");
@@ -51,7 +51,7 @@ export function HeroChat() {
           setMsgs((m) => [...m, { id: bid, who: "bot", text: "", cite: t.cite }]);
           for (let w = 1; w <= words.length && alive; w++) {
             setMsgs((m) => m.map((x) => (x.id === bid ? { ...x, text: words.slice(0, w).join(" ") } : x)));
-            await wait(45);
+            await wait(55);
           }
           setMsgs((m) => m.map((x) => (x.id === bid ? { ...x, done: true } : x)));
           await wait(1300);
@@ -65,7 +65,7 @@ export function HeroChat() {
   }, []);
 
   return (
-    <div ref={root} className="flex flex-1 flex-col overflow-hidden">
+    <div ref={root} className="demo-layer flex flex-1 flex-col overflow-hidden">
       <div className="flex flex-1 flex-col justify-end gap-3 px-3.5 py-2 text-[13px]">
         {msgs.map((m) =>
           m.who === "me" ? (

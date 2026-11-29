@@ -101,7 +101,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="how" className="scroll-mt-6 pt-[110px]">
+        <section id="how" className="cv-auto scroll-mt-6 pt-[110px]">
           <h2 data-reveal className={h2}>How it works</h2>
           <ol className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3.5">
             {[
@@ -119,7 +119,7 @@ export default function LandingPage() {
           </ol>
         </section>
 
-        <section id="buhari" className="scroll-mt-6 pt-[110px]">
+        <section id="buhari" className="cv-auto scroll-mt-6 pt-[110px]">
           <div className="relative flex flex-wrap items-center gap-10 overflow-hidden rounded-[36px] bg-ink p-[clamp(28px,5vw,64px)] text-white">
             <div aria-hidden="true" className="absolute -right-[120px] -top-[120px] size-[420px] glow-drift rounded-full bg-[radial-gradient(circle,rgba(136,239,68,0.35),rgba(136,239,68,0)_65%)]" />
             <div data-reveal className="relative flex-[1_1_360px]">
@@ -141,7 +141,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="faq" className="scroll-mt-6 pt-[110px]">
+        <section id="faq" className="cv-auto scroll-mt-6 pt-[110px]">
           <div className="flex flex-wrap gap-10">
             <h2 data-reveal className={`${h2} flex-[1_1_300px]`}>Questions, <span className="font-normal text-grey-text">answered.</span></h2>
             <div className="flex flex-[2_1_480px] flex-col gap-2.5">
