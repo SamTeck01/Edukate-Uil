@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { COMMUNITY_IS_EXTERNAL, COMMUNITY_URL } from "@/lib/community";
 import { courseSlug, partOfDay, timeAgo } from "@/lib/format";
 import { goalPct, fmt } from "@/lib/study/focus";
+import { ActiveAnnouncements } from "@/features/notifications/active-announcements";
 import { getDashboard } from "@/features/dashboard/queries";
 import { MATERIAL_TYPE, PROGRESS_LABEL } from "@/features/materials/labels";
 
@@ -35,6 +36,8 @@ export default async function DashboardPage() {
         Ready to<br /><span className="font-normal text-grey-text">study</span> {when === "tonight" ? "tonight" : `this ${when}`}?
       </h1>
       <p className="mt-2 text-sm text-text-2">{[p.departments?.name, p.level && `${p.level} level`].filter(Boolean).join(" · ") || <Link href="/profile" className="underline">Add your department and level</Link>}</p>
+
+      <div className="mt-4"><ActiveAnnouncements /></div>
 
       <div className="mt-[18px] flex gap-2">
         <Link href="/buhari" className={`${card} flex h-12 flex-1 items-center gap-2 !rounded-full !border-[#CFEFB4] px-4 font-semibold`}>
