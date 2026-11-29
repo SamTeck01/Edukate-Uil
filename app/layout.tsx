@@ -16,7 +16,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} /></head>
       <body className={`${urbanist.variable} font-sans antialiased bg-background text-foreground`}><MotionProvider>{children}</MotionProvider><Toaster /></body>
     </html>
   );

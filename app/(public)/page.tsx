@@ -6,6 +6,7 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { HeroPreview } from "@/features/landing/hero-preview";
+import { RevealObserver } from "@/features/landing/reveal-observer";
 import { COMMUNITY_IS_EXTERNAL, COMMUNITY_URL } from "@/lib/community";
 
 const h2 = "text-[clamp(34px,4.6vw,52px)] font-medium leading-[1.04] tracking-[-0.04em]";
@@ -52,7 +53,7 @@ export default function LandingPage() {
               Every course material in one place, and Buhari, a study assistant that explains them, quizzes you on them and tracks what you’ve covered.
             </p>
             <div className="hero-in mt-8 flex flex-wrap justify-center gap-2.5" style={{ animationDelay: "380ms" }}>
-              <Link href="/register" className="btn-lime flex h-14 items-center rounded-full px-[30px] text-[17px] font-semibold">Get Started</Link>
+              <Link href="/register" className="btn-lime btn-shine flex h-14 items-center rounded-full px-[30px] text-[17px] font-semibold">Get Started</Link>
               <Link href="/library" className={`${card} flex h-14 items-center gap-2 !rounded-full px-[26px] text-[17px] font-semibold`}>
                 <Icon icon={LibraryIcon} />Explore Library
               </Link>
@@ -64,17 +65,17 @@ export default function LandingPage() {
 
       <main className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <section id="features" className="scroll-mt-6 pt-24">
-          <h2 className={`${h2} max-w-[640px]`}>Everything for your courses, <span className="font-normal text-grey-text">in one calm place.</span></h2>
+          <h2 data-reveal className={`${h2} max-w-[640px]`}>Everything for your courses, <span className="font-normal text-grey-text">in one calm place.</span></h2>
           <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3.5">
-            <div className="reveal flex min-w-0 flex-wrap gap-6 rounded-[28px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#ABEB71)] p-7 md:col-span-2">
+            <div data-reveal className="lift-card flex min-w-0 flex-wrap gap-6 rounded-[28px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#ABEB71)] p-7 md:col-span-2">
               <div className="flex-[1_1_240px]">
                 <span className="flex size-[52px] items-center justify-center rounded-full bg-white"><Icon icon={SparklesIcon} size={24} /></span>
                 <h3 className="mb-1.5 mt-[18px] text-[26px] font-semibold tracking-[-0.02em]">Buhari, your study assistant</h3>
                 <p className="max-w-[340px] text-[#3B5A2C]">Summaries, simpler explanations and answers, all taken from the material you have open, with the page it came from.</p>
               </div>
               <div aria-hidden="true" className="flex flex-[1_1_260px] flex-col gap-2 text-sm">
-                <div className="self-end rounded-[14px_14px_4px_14px] bg-white/60 px-3 py-[9px]">What should I remember for the exam?</div>
-                <div className="rounded-[14px_14px_14px_4px] bg-white px-3.5 py-3">Three things: the rate law is second order, inversion of configuration, and steric hindrance slows it. <span className="font-semibold text-success">p. 15–17</span></div>
+                <div className="pop self-end rounded-[14px_14px_4px_14px] bg-white/60 px-3 py-[9px]">What should I remember for the exam?</div>
+                <div style={{ "--b": 3 } as React.CSSProperties} className="pop rounded-[14px_14px_14px_4px] bg-white px-3.5 py-3">Three things: the rate law is second order, inversion of configuration, and steric hindrance slows it. <span className="font-semibold text-success">p. 15–17</span></div>
               </div>
             </div>
             <Feature icon={LibraryIcon} tone="bg-lavender text-lavender-fg" title="Course library" body="Lecture notes, slides, past questions and handouts, by course.">
@@ -82,8 +83,8 @@ export default function LandingPage() {
             </Feature>
             <Feature icon={CardsIcon} tone="bg-peach text-peach-fg" title="Flashcards that come back" body="Rate each card and Edukate brings back the ones you struggle with.">
               <div className="mt-[18px] grid grid-cols-4 gap-1.5 text-center text-[13px] font-semibold">
-                <span className="rounded-xl bg-danger-soft py-[9px] text-[#B4433F]">Again</span><span className="rounded-xl bg-peach py-[9px] text-[#B25A26]">Hard</span>
-                <span className="rounded-xl bg-mint py-[9px] text-success">Good</span><span className="rounded-xl bg-teal py-[9px] text-[#2E6F75]">Easy</span>
+                <span style={{ "--b": 0 } as React.CSSProperties} className="pop rounded-xl bg-danger-soft py-[9px] text-[#B4433F]">Again</span><span style={{ "--b": 1 } as React.CSSProperties} className="pop rounded-xl bg-peach py-[9px] text-[#B25A26]">Hard</span>
+                <span style={{ "--b": 2 } as React.CSSProperties} className="pop rounded-xl bg-mint py-[9px] text-success">Good</span><span style={{ "--b": 3 } as React.CSSProperties} className="pop rounded-xl bg-teal py-[9px] text-[#2E6F75]">Easy</span>
               </div>
             </Feature>
             <Feature icon={Target02Icon} tone="bg-teal text-teal-fg" title="Quizzes from your material" body="Short or standard, with explanations and topics to revisit.">
@@ -94,14 +95,14 @@ export default function LandingPage() {
             </Feature>
             <Feature icon={Analytics01Icon} tone="bg-mint text-mint-fg" title="Progress you can see" body="Materials completed, quiz scores, and what needs revision.">
               <div aria-hidden="true" className="mt-[18px] flex h-16 items-end gap-2">
-                {["h-[40%] bg-[#E2E8EB]", "h-[55%] bg-[#E2E8EB]", "h-[48%] bg-[#E2E8EB]", "h-[72%] bg-[#C9F0A6]", "h-full bg-lime"].map((c) => <span key={c} className={`flex-1 rounded-lg ${c}`} />)}
+                {["h-[40%] bg-[#E2E8EB]", "h-[55%] bg-[#E2E8EB]", "h-[48%] bg-[#E2E8EB]", "h-[72%] bg-[#C9F0A6]", "h-full bg-lime"].map((c, b) => <span key={c} style={{ "--b": b } as React.CSSProperties} className={`grow-bar flex-1 rounded-lg ${c}`} />)}
               </div>
             </Feature>
           </div>
         </section>
 
         <section id="how" className="scroll-mt-6 pt-[110px]">
-          <h2 className={h2}>How it works</h2>
+          <h2 data-reveal className={h2}>How it works</h2>
           <ol className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3.5">
             {[
               ["Find a material", "Search by course code, title or topic."],
@@ -109,7 +110,7 @@ export default function LandingPage() {
               ["Test yourself", "Quizzes and flashcards made from that material."],
               ["See your progress", "Know what’s done and what to revise next."],
             ].map(([t, d], i) => (
-              <li key={t} className={`${card} !rounded-[24px] p-6`}>
+              <li key={t} data-reveal style={{ "--i": i } as React.CSSProperties} className={`${card} lift-card !rounded-[24px] p-6`}>
                 <span className={`flex size-9 items-center justify-center rounded-full font-semibold ${i === 1 ? "bg-lime" : "bg-ink text-white"}`}>{i + 1}</span>
                 <p className="mb-1 mt-[18px] text-[19px] font-semibold">{t}</p>
                 <p className="text-[15px] text-text-2">{d}</p>
@@ -120,8 +121,8 @@ export default function LandingPage() {
 
         <section id="buhari" className="scroll-mt-6 pt-[110px]">
           <div className="relative flex flex-wrap items-center gap-10 overflow-hidden rounded-[36px] bg-ink p-[clamp(28px,5vw,64px)] text-white">
-            <div aria-hidden="true" className="absolute -right-[120px] -top-[120px] size-[420px] rounded-full bg-[radial-gradient(circle,rgba(136,239,68,0.35),rgba(136,239,68,0)_65%)]" />
-            <div className="relative flex-[1_1_360px]">
+            <div aria-hidden="true" className="absolute -right-[120px] -top-[120px] size-[420px] glow-drift rounded-full bg-[radial-gradient(circle,rgba(136,239,68,0.35),rgba(136,239,68,0)_65%)]" />
+            <div data-reveal className="relative flex-[1_1_360px]">
               <h2 className="text-[clamp(32px,4.2vw,48px)] font-medium leading-[1.05] tracking-[-0.04em]">Buhari answers from your material, <span className="font-normal text-[#9AA39C]">not from guesswork.</span></h2>
               <p className="mt-[18px] max-w-[440px] text-[#B9C1BB]">When the material doesn’t cover something, Buhari tells you so instead of making it up.</p>
             </div>
@@ -130,8 +131,8 @@ export default function LandingPage() {
                 [File01Icon, "Stays on your document.", "Never switches material without telling you."],
                 [SecurityCheckIcon, "Shows the page.", "Each answer points to where it came from."],
                 [Shield01Icon, "Your data stays yours.", "Your progress is private to your account."],
-              ].map(([icon, b, t]) => (
-                <li key={b as string} className="flex items-center gap-3.5 rounded-[20px] border border-white/10 bg-white/[0.06] px-[18px] py-4">
+              ].map(([icon, b, t], i) => (
+                <li key={b as string} data-reveal style={{ "--i": i + 1 } as React.CSSProperties} className="flex items-center gap-3.5 rounded-[20px] border border-white/10 bg-white/[0.06] px-[18px] py-4">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lime/15 text-lime"><Icon icon={icon as typeof File01Icon} /></span>
                   <span><b className="font-semibold">{b as string}</b> <span className="text-[#B9C1BB]">{t as string}</span></span>
                 </li>
@@ -142,10 +143,10 @@ export default function LandingPage() {
 
         <section id="faq" className="scroll-mt-6 pt-[110px]">
           <div className="flex flex-wrap gap-10">
-            <h2 className={`${h2} flex-[1_1_300px]`}>Questions, <span className="font-normal text-grey-text">answered.</span></h2>
+            <h2 data-reveal className={`${h2} flex-[1_1_300px]`}>Questions, <span className="font-normal text-grey-text">answered.</span></h2>
             <div className="flex flex-[2_1_480px] flex-col gap-2.5">
               {FAQ.map(({ q, a }, i) => (
-                <details key={q} open={i === 0} className={`${card} faq !rounded-[22px] px-[22px] py-5`}>
+                <details key={q} open={i === 0} data-reveal style={{ "--i": i } as React.CSSProperties} className={`${card} faq !rounded-[22px] px-[22px] py-5`}>
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                     {q}<Icon icon={Add01Icon} className="faq-icon shrink-0" />
                   </summary>
@@ -157,7 +158,7 @@ export default function LandingPage() {
         </section>
 
         <section className="pt-[110px]">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[36px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#A9EB6E)] p-[clamp(28px,5vw,56px)]">
+          <div data-reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[36px] border border-sage-3 bg-[linear-gradient(150deg,#DDF9C3,#A9EB6E)] p-[clamp(28px,5vw,56px)]">
             <div className="flex items-center gap-4">
               <span className="flex size-[60px] shrink-0 items-center justify-center rounded-full bg-[#2F5A20] text-white"><Icon icon={UserGroupIcon} size={26} /></span>
               <div>
@@ -165,9 +166,10 @@ export default function LandingPage() {
                 <p className="mt-1.5 text-[#3B5A2C]">Join the Edukate community for updates and help.</p>
               </div>
             </div>
-            <a href={COMMUNITY_URL} {...communityProps} className="flex h-14 items-center gap-2 rounded-full bg-ink px-7 text-[17px] font-semibold text-white">Join the community</a>
+            <a href={COMMUNITY_URL} {...communityProps} className="flex h-14 items-center gap-2 btn-shine rounded-full bg-ink px-7 text-[17px] font-semibold text-white">Join the community</a>
           </div>
         </section>
+        <RevealObserver />
       </main>
 
       <footer className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-5 px-4 pb-12 pt-16 sm:px-6">
@@ -188,7 +190,7 @@ function Feature({ icon, tone, title, body, children }: {
   icon: typeof LibraryIcon; tone: string; title: string; body: string; children: React.ReactNode;
 }) {
   return (
-    <div className={`${card} reveal p-[26px]`}>
+    <div data-reveal className={`${card} lift-card p-[26px]`}>
       <span className={`flex size-12 items-center justify-center rounded-full ${tone}`}><Icon icon={icon} /></span>
       <h3 className="mb-1.5 mt-4 text-[21px] font-semibold tracking-[-0.02em]">{title}</h3>
       <p className="text-[15px] text-text-2">{body}</p>
