@@ -12,7 +12,7 @@ const circle = "flex size-11 items-center justify-center rounded-full bg-white s
  * Shared top bar. On Home it shows the "Hello, <name>" pill + Ask Buhari (artboard "06 Dashboard");
  * elsewhere the logo (mobile) + community link. The bell is a placeholder until S20 (T5.1).
  */
-export function AppHeader({ firstName, avatarUrl }: { firstName: string; avatarUrl: string | null }) {
+export function AppHeader({ firstName, avatarUrl, unread = 0 }: { firstName: string; avatarUrl: string | null; unread?: number }) {
   const home = usePathname() === "/dashboard";
   return (
     <header className="flex items-center justify-between gap-3">
@@ -30,7 +30,10 @@ export function AppHeader({ firstName, avatarUrl }: { firstName: string; avatarU
         ) : (
           <Link href="/community" aria-label="Community" className={circle}><Icon icon={UserGroupIcon} /></Link>
         )}
-        <Link href="/notifications" aria-label="Notifications" className={circle}><Icon icon={Notification01Icon} /></Link>
+        <Link href="/notifications" aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"} className={`${circle} relative`}>
+          <Icon icon={Notification01Icon} />
+          {unread > 0 && <span aria-hidden="true" data-testid="bell-dot" className="absolute right-2.5 top-2.5 size-2.5 rounded-full border-2 border-white bg-lime" />}
+        </Link>
       </div>
     </header>
   );
