@@ -62,7 +62,7 @@ export function QuizRunner({ materialId, label, questions }: { materialId: strin
             return (
               <button key={k} type="button" role="radio" aria-checked={on} onClick={() => setAnswers((a) => ({ ...a, [q.id]: k }))}
                 className={`flex min-h-12 items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-left text-[15px] transition-colors duration-150 ${on ? "border-ink bg-lime-soft" : "border-transparent bg-mist"}`}>
-                <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold ${on ? "border-ink bg-ink text-white" : "border-text-2/50"}`}>{on ? "✓" : ""}</span>{o}
+                <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold ${on ? "border-ink bg-ink text-white" : "border-text-2/50"}`}>{on && <svg viewBox="0 0 12 12" className="draw size-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-5.5" /></svg>}</span>{o}
               </button>
             );
           })}
@@ -86,7 +86,7 @@ export function QuizRunner({ materialId, label, questions }: { materialId: strin
       {i < set.length - 1 && <button type="button" onClick={() => setConfirm(true)} className="mt-3 flex h-11 w-full items-center justify-center text-sm font-semibold text-success">Submit quiz</button>}
 
       {confirm && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 sm:items-center" role="dialog" aria-modal="true" aria-label="Submit quiz">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 backdrop-blur-[2px] fade-in sm:items-center" role="dialog" aria-modal="true" aria-label="Submit quiz">
           <div className="w-full max-w-md animate-[sheet-up_260ms_ease-out] rounded-t-[28px] bg-white p-6 sm:rounded-[28px] motion-reduce:animate-none">
             <h2 className="text-lg font-semibold">Submit your quiz?</h2>
             <p className="mt-1 text-sm text-text-2">{unanswered.length ? `You have ${unanswered.length} unanswered question${unanswered.length > 1 ? "s" : ""} (${unanswered.map((x) => set.indexOf(x) + 1).join(", ")}). They will count as incorrect.` : "You can’t change answers after submitting."}</p>

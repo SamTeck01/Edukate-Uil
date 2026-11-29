@@ -107,7 +107,7 @@ export default async function MyLearningPage() {
           <EmptyState icon={BookOpen02Icon} title="Nothing in progress" description="Open a material and it will appear here so you can pick up again." action={{ label: "Browse library", href: "/library" }} />
         ) : (
           <div className="flex flex-col gap-2">
-            {d.inProgress.map((p) => {
+            {d.inProgress.map((p, pi) => {
               const m = p.materials!;
               const pct = m.page_count && p.last_page ? Math.min(100, Math.round((p.last_page / m.page_count) * 100)) : 0;
               return (
@@ -115,7 +115,7 @@ export default async function MyLearningPage() {
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs text-grey-text">{m.courses?.code} · {p.status === "opened" ? "Opened" : "In progress"}</span>
                     <span className="block truncate font-semibold">{m.title}</span>
-                    <span className="mt-2 block h-1.5 rounded-full bg-mist"><span className="bar-fill block h-1.5 rounded-full bg-lime" style={{ width: `${pct}%` }} /></span>
+                    <span className="mt-2 block h-1.5 rounded-full bg-mist"><span className="bar-fill block h-1.5 rounded-full bg-lime" style={{ width: `${pct}%`, animationDelay: `${120 + pi * 60}ms` }} /></span>
                   </span>
                   <span className="flex h-9 items-center gap-1 rounded-full bg-ink px-3.5 text-sm font-semibold text-white">Continue<Icon icon={ArrowRight01Icon} size={16} /></span>
                 </Link>

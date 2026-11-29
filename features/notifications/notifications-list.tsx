@@ -85,7 +85,7 @@ export function NotificationsList() {
                   {n.body && <span className="block text-[13px] text-text-2">{n.body}</span>}
                   <span className="mt-1 block text-xs text-text-3">{when(n.created_at)}</span>
                 </span>
-                {!n.read_at && <><span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-lime" /><span className="sr-only">Unread</span></>}
+                <span aria-hidden="true" className={`mt-1.5 size-2 shrink-0 rounded-full bg-lime transition-opacity duration-[var(--dur-base)] ${n.read_at ? "opacity-0" : ""}`} style={{ transitionDelay: n.read_at ? `${i * 40}ms` : undefined }} />{!n.read_at && <span className="sr-only">Unread</span>}
               </button>
             </li>
           );

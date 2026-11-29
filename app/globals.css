@@ -337,6 +337,18 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
 @keyframes q-next { from { opacity: 0; transform: translateX(24px); } }
 @keyframes q-prev { from { opacity: 0; transform: translateX(-24px); } }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+/* Citation chips pop last (scale 0.9 -> 1) */
+@keyframes pop-in { from { opacity: 0; transform: scale(0.9); } }
+.pop-in { animation: pop-in var(--dur-base) var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * var(--stagger)); }
+/* Flashcard: rated card flies off by direction while the next scales 0.96 -> 1 */
+@keyframes fly-left { to { opacity: 0; transform: translate(-90px, 24px) rotate(-6deg); } }
+@keyframes fly-right { to { opacity: 0; transform: translate(90px, -24px) rotate(6deg); } }
+@keyframes card-in { from { opacity: 0.6; transform: scale(0.96); } }
+.fly-left { animation: fly-left 300ms var(--ease-out) both; }
+.fly-right { animation: fly-right 300ms var(--ease-out) both; }
+.card-in { animation: card-in var(--dur-base) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .fly-left, .fly-right { animation: fade-out 150ms linear both; } .card-in, .pop-in { animation-name: fade !important; } }
+@keyframes fade-out { to { opacity: 0; } }
 @keyframes ring-sweep { from { stroke-dashoffset: var(--ring-len); } }
 
 /* My Learning timeline: line draws downward, then items fade in */

@@ -20,6 +20,7 @@ export function Deck({ materialId, label, cards, states: initial, dueIds }: Prop
   const [flipped, setFlipped] = useState(false);
   const [last, setLast] = useState<Record<string, Rating>>({});
   const [busy, setBusy] = useState(false);
+  const [ghost, setGhost] = useState<{ key: number; card: DeckCard; r: Rating } | null>(null);
   const [started, setStarted] = useState(dueIds.length > 0);
 
   const start = (ids: string[]) => { setQueue(ids); setPos(0); setFlipped(false); setLast({}); setStarted(true); };
@@ -62,6 +63,8 @@ export function Deck({ materialId, label, cards, states: initial, dueIds }: Prop
     setStates((s) => ({ ...s, [card.id]: { ease: next.ease, intervalDays: next.intervalDays, reps: next.reps } }));
     setLast((l) => ({ ...l, [card.id]: r }));
     if (r === "again") setQueue((q) => [...q, card.id]); // reappears later in this session
+    setGhost({ key: Date.now(), card, r });
+    window.setTimeout(() => setGhost(null), 320);
     setFlipped(false);
     setPos((p) => p + 1);
     const res = await rateCard(card.id, r);
@@ -76,8 +79,15 @@ export function Deck({ materialId, label, cards, states: initial, dueIds }: Prop
         <div className="h-full origin-left rounded-full bg-lime transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
 
-      <button type="button" onClick={() => setFlipped((f) => !f)} aria-label={flipped ? "Show question" : "Reveal answer"}
-        className="mt-4 block h-[300px] w-full text-left [perspective:1000px]" data-testid="card">
+      <div className="relative mt-4">
+      {ghost && (
+        <div key={ghost.key} aria-hidden="true" className={`pointer-events-none absolute inset-0 z-10 flex flex-col rounded-[24px] bg-white p-6 shadow-card ${ghost.r === "again" || ghost.r === "hard" ? "fly-left" : "fly-right"}`}>
+          <p className="text-xs font-semibold text-success">Answer</p>
+          <p className="mt-3 text-lg leading-snug">{ghost.card.back}</p>
+        </div>
+      )}
+      <button type="button" key={card.id} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? "Show question" : "Reveal answer"}
+        className={`block h-[300px] w-full text-left [perspective:1000px] ${ghost ? "card-in" : ""}`} data-testid="card">
         <span className="relative block size-full">
           <Face hidden={flipped} rotate={false}>
             <p className="text-xs font-semibold text-text-2">Question{card.page ? ` · p. ${card.page}` : ""}</p>
@@ -90,6 +100,7 @@ export function Deck({ materialId, label, cards, states: initial, dueIds }: Prop
           </Face>
         </span>
       </button>
+      </div>
 
       {flipped ? (
         <div className="mt-4">

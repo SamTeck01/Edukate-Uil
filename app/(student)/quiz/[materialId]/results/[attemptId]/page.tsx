@@ -44,17 +44,17 @@ export default async function ResultsPage({ params }: { params: Promise<{ materi
             <circle cx="60" cy="60" r={R} fill="none" stroke="var(--lime)" strokeWidth="10" strokeLinecap="round" strokeDasharray={LEN}
               strokeDashoffset={LEN * (1 - a.score_pct / 100)} style={{ ["--ring-len" as string]: LEN }} className="animate-[ring-sweep_900ms_var(--ease-out,ease-out)] motion-reduce:animate-none" />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-3xl font-semibold"><CountUp value={a.correct} /></span><span className="text-sm text-text-2">/{a.total}</span></div>
+          <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-3xl font-semibold"><CountUp value={a.correct} duration={0.9} /></span><span className="text-sm text-text-2">/{a.total}</span></div>
         </div>
         <p className="mt-3 text-2xl font-semibold" data-testid="pct">{a.score_pct}%</p>
-        <h1 className="mt-1 text-lg font-semibold">{headline(a.score_pct)}</h1>
+        <h1 className="fade-in mt-1 text-lg font-semibold [animation-delay:700ms]">{headline(a.score_pct)}</h1>
         <p className="text-sm text-text-2">{wrong.length ? `${wrong.length} to revisit.` : "Nothing to revisit."}</p>
         <p className="mt-1 text-xs text-text-2">{mat?.courses?.code} · {mat?.title} · {a.mode === "short" ? "Short" : "Standard"}</p>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-        <div className="rounded-2xl bg-mint p-3"><p className="text-2xl font-semibold text-success">{a.correct}</p>Correct</div>
-        <div className="rounded-2xl bg-danger-soft p-3"><p className="text-2xl font-semibold text-danger">{a.total - a.correct}</p>Incorrect</div>
+        <div className="rise rounded-2xl bg-mint p-3" style={{ "--i": 0 } as React.CSSProperties}><p className="text-2xl font-semibold text-success">{a.correct}</p>Correct</div>
+        <div className="rise rounded-2xl bg-danger-soft p-3" style={{ "--i": 1 } as React.CSSProperties}><p className="text-2xl font-semibold text-danger">{a.total - a.correct}</p>Incorrect</div>
       </div>
 
       {topics.size > 0 && (
@@ -71,11 +71,11 @@ export default async function ResultsPage({ params }: { params: Promise<{ materi
       <section className="mt-5">
         <h2 className="mb-2 font-semibold">Review answers</h2>
         <ul className="flex flex-col gap-2">
-          {rows.map((r) => (
-            <li key={r.position} className="rounded-2xl bg-white p-4 shadow-card">
+          {rows.map((r, i) => (
+            <li key={r.position} className="rise rounded-2xl bg-white p-4 shadow-card" style={{ "--i": i + 2 } as React.CSSProperties}>
               <p className={`text-xs font-semibold ${r.is_correct ? "text-success" : "text-danger"}`}>Question {r.position + 1} · {r.is_correct ? "correct" : r.chosen_index === null ? "unanswered" : "incorrect"}{r.q.page ? ` · p. ${r.q.page}` : ""}</p>
               <p className="mt-1 font-semibold">{r.q.question}</p>
-              {!r.is_correct && <p className="mt-2 rounded-xl bg-danger-soft px-3 py-2 text-sm">Your answer: {r.chosen_index === null ? "—" : r.options[r.chosen_index]}</p>}
+              {!r.is_correct && <p className="shake mt-2 rounded-xl bg-danger-soft px-3 py-2 text-sm [animation-delay:500ms]">Your answer: {r.chosen_index === null ? "—" : r.options[r.chosen_index]}</p>}
               <p className="mt-1.5 rounded-xl bg-mint px-3 py-2 text-sm">Correct: {r.options[r.q.correct_index]}</p>
               <p className="mt-2 text-sm text-text-2"><b className="text-ink">Why:</b> {r.q.explanation}</p>
               {r.q.page && <Link href={`/materials/${a.material_id}?page=${r.q.page}`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-success">Open p. {r.q.page}</Link>}

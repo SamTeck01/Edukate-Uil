@@ -124,7 +124,7 @@ export function AskPanel({ materialId, title, initial, used, onSummary }: { mate
               )}
               {m.citations.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {m.citations.map((p) => <Link key={p} href={`/materials/${materialId}?page=${p}`} data-testid="cite" className="rounded-full bg-lime px-2.5 py-1 text-xs font-semibold">p. {p}</Link>)}
+                  {m.citations.map((p, ci) => <Link key={p} style={{ "--i": ci } as React.CSSProperties} href={`/materials/${materialId}?page=${p}`} data-testid="cite" className="pop-in rounded-full bg-lime px-2.5 py-1 text-xs font-semibold">p. {p}</Link>)}
                 </div>
               )}
             </div>
