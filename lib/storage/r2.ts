@@ -53,6 +53,29 @@ export async function deleteObject(key: string) {
   if (!res.ok && res.status !== 404) throw new Error(`R2 DELETE failed: ${res.status}`);
 }
 
+/** List objects under a prefix (ListObjectsV2, follows pagination). */
+export async function listObjects(prefix: string): Promise<{ key: string; lastModified: Date }[]> {
+  const { account, bucket } = env();
+  const out: { key: string; lastModified: Date }[] = [];
+  let token: string | undefined;
+  do {
+    const url = new URL(`https://${account}.r2.cloudflarestorage.com/${bucket}`);
+    url.searchParams.set("list-type", "2");
+    url.searchParams.set("prefix", prefix);
+    if (token) url.searchParams.set("continuation-token", token);
+    const res = await r2().fetch(url, { method: "GET" });
+    if (!res.ok) throw new Error(`R2 LIST failed: ${res.status}`);
+    const xml = await res.text();
+    for (const m of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+      const key = /<Key>([^<]*)<\/Key>/.exec(m[1])?.[1];
+      const lm = /<LastModified>([^<]*)<\/LastModified>/.exec(m[1])?.[1];
+      if (key && lm) out.push({ key, lastModified: new Date(lm) });
+    }
+    token = /<IsTruncated>true<\/IsTruncated>/.test(xml) ? /<NextContinuationToken>([^<]*)<\/NextContinuationToken>/.exec(xml)?.[1] : undefined;
+  } while (token);
+  return out;
+}
+
 /** Server-side upload (tests, staff tools). */
 export async function putObject(key: string, body: BodyInit, contentType: string) {
   const res = await r2().fetch(objectUrl(key), { method: "PUT", body, headers: { "content-type": contentType } });

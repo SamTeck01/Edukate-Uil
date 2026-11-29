@@ -5,15 +5,14 @@ import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { Field, inputClass } from "@/features/auth/field";
 import { LEVELS } from "@/features/auth/schemas";
-import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
-import { updateProfile, type FormState } from "./actions";
+import { updateProfile, uploadAvatar, type FormState } from "./actions";
 import { Avatar } from "./avatar";
 import { AVATAR_MAX_BYTES, AVATAR_TYPES } from "./schemas";
 
 type Props = { userId: string; fullName: string; avatarUrl: string | null; departmentId: string | null; level: number | null; departments: { id: string; name: string }[] };
 
-export function EditProfileForm({ userId, fullName, avatarUrl, departmentId, level, departments }: Props) {
+export function EditProfileForm({ fullName, avatarUrl, departmentId, level, departments }: Props) {
   const [state, action, pending] = useActionState<FormState, FormData>(updateProfile, { status: "idle" });
   const [preview, setPreview] = useState<string | null>(avatarUrl);
   const [avatarPath, setAvatarPath] = useState("");
@@ -30,13 +29,13 @@ export function EditProfileForm({ userId, fullName, avatarUrl, departmentId, lev
     if (!(AVATAR_TYPES as readonly string[]).includes(file.type)) return setAvatarError("Use a JPG, PNG or WebP image.");
     if (file.size > AVATAR_MAX_BYTES) return setAvatarError("Use an image under 2 MB.");
     setUploading(true);
-    const ext = file.type.split("/")[1];
-    const path = `${userId}/avatar-${Date.now()}.${ext}`;
-    // The bucket re-checks type + size server-side and RLS limits writes to the student's own folder.
-    const { error } = await createClient().storage.from("avatars").upload(path, file, { contentType: file.type, upsert: false });
+    const fd = new FormData();
+    fd.set("file", file);
+    // The server action re-validates type, size and signature, then writes to R2.
+    const res = await uploadAvatar(fd).catch(() => ({ ok: false as const, error: "We couldn’t upload that picture. Try again." }));
     setUploading(false);
-    if (error) return setAvatarError("We couldn’t upload that picture. Try again.");
-    setAvatarPath(path);
+    if (!res.ok) return setAvatarError(res.error);
+    setAvatarPath(res.key);
     setRemoved(false);
     setPreview(URL.createObjectURL(file));
   }
