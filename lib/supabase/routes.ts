@@ -2,7 +2,7 @@
 export const PROTECTED_PREFIXES = [
   "/onboarding", "/dashboard", "/library", "/courses", "/materials", "/upload",
   "/my-uploads", "/buhari", "/my-learning", "/quiz-history", "/profile",
-  "/notifications", "/community", "/feedback", "/settings",
+  "/notifications", "/community", "/feedback", "/settings", "/admin",
 ] as const;
 
 /** Auth pages a signed-in user should be bounced away from. */

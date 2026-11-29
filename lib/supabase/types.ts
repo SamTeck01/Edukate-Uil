@@ -13,6 +13,18 @@ export type Database = {
   }
   public: {
     Tables: {
+      audit_log: {
+        Row: { action: string; actor_id: string; created_at: string; details: Json; entity: string; entity_id: string | null; id: string }
+        Insert: { action: string; actor_id: string; created_at?: string; details?: Json; entity: string; entity_id?: string | null; id?: string }
+        Update: { action?: string; actor_id?: string; created_at?: string; details?: Json; entity?: string; entity_id?: string | null; id?: string }
+        Relationships: []
+      }
+      notifications: {
+        Row: { body: string; created_at: string; id: string; link: string | null; read_at: string | null; title: string; type: string; user_id: string }
+        Insert: { body?: string; created_at?: string; id?: string; link?: string | null; read_at?: string | null; title: string; type: string; user_id: string }
+        Update: { read_at?: string | null }
+        Relationships: []
+      }
       courses: {
         Row: {
           code: string
@@ -389,6 +401,14 @@ export type Database = {
           status: Database["public"]["Enums"]["material_status"]
           title: string
         }[]
+      }
+      review_queue: {
+        Args: never
+        Returns: { id: string; title: string; course_code: string; uploader_name: string | null; created_at: string; updated_at: string; resubmitted: boolean; dup_count: number; dup_best: number }[]
+      }
+      review_material: {
+        Args: { p_material: string; p_decision: string; p_note?: string | null; p_verified?: boolean; p_title?: string | null; p_course?: string | null; p_type?: Database["public"]["Enums"]["material_type"] | null; p_session?: string | null }
+        Returns: string
       }
       is_staff: { Args: never; Returns: boolean }
       material_by_hash: { Args: { p_hash: string }; Returns: { id: string | null; title: string | null; status: Database["public"]["Enums"]["material_status"]; visible: boolean }[] }

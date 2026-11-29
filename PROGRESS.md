@@ -33,8 +33,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T2.3 S09 Material details + PDF viewer
 - [B] T2.4 S10 Upload + duplicate detection
 - [B] T2.5 S11 My Uploads
-- [ ] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
-- [ ] T2.7 A-02 Review queue (approve / request correction / reject + notifications) — must ship with T2.4 Upload
+- [B] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
+- [B] T2.7 A-02 Review queue (approve / request correction / reject + notifications) — must ship with T2.4 Upload
 - [ ] T2.8 A-04 Courses & departments + CSV/XLSX import + exam timetable
 - [ ] T2.9 A-03 Library management + staff upload
 - [ ] Sprint 2 founder walkthrough
@@ -96,3 +96,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T2.4 — 5-step upload: file goes straight to R2 (uploads/<uid>/<uuid>.pdf) via a 5-min signed PUT with live progress, cancel/replace; course picks fill dept/level/semester; exact duplicates (SHA-256) blocked via `material_by_hash()` (migration 0001f) + unique index; similar titles warn with % match and allow continue; server re-checks size, %PDF- signature and its own hash before inserting a `pending` row; offline/failed submit keeps all details. Not yet: orphaned R2 files from abandoned uploads (add a cleanup job), avatars still on Supabase Storage (move to R2 later), reviewers can't act until T2.7.
 - 2026-11-29: Founder asked to delete old Cloudflare resources — deleted Workers edukate-uil + physci-hub-api, D1 physci-db, R2 physci-materials (was empty). Kept: zone edukate-uil.com, R2 edukate-materials.
 - 2026-11-29: T2.5 — My uploads: own uploads only, status tabs, reviewer feedback/rejection reason, approved → material link, pending clearly marked not public, edit + resubmit (pending/needs_correction only, enforced by RLS).
+- 2026-11-29: T2.6 — /admin shell: server-side staff guard in app/admin/layout.tsx (students see a 403 "Access denied" with link to /dashboard; signed-out → /login?next=), middleware protects /admin, sidebar lists A-01..A-08 (unbuilt ones show a "Coming soon" empty state; /admin redirects to the review queue until A-01 exists). Migration 0003a adds `audit_log` (staff select/insert-as-self, append-only) and `notifications` (own select, read_at-only update, staff insert). Left out: audit-log viewer, admin-only gating of audit visibility, dark/tablet polish beyond a stacked top nav under 768px.
+- 2026-11-29: T2.7 — /admin/review: queue (pending, resubmitted, duplicates tabs; oldest first), PDF preview (existing viewer, read-only so no progress rows), editable title/course/type/session, similar-title duplicates via find_similar_materials, Approve (+Verified) / Request correction / Reject with required note, keys A/C/R/J/K. Decisions run in one transaction through SQL `review_material()` (updates material, writes audit row, notifies the uploader) after a server-side staff re-check. Library sees approvals immediately. Left out: level/semester editing (derived from the course), side-by-side duplicate compare, notification UI for students (T5.1), undo. E2E fixtures are SQL-created "[E2E-ADMIN]" materials; the spec skips itself when they are absent.
