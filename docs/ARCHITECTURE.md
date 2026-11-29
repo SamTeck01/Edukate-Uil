@@ -9,7 +9,7 @@
 | DB | Supabase Postgres + Row Level Security | Per-student data isolation (global security criteria) |
 | Files | **Cloudflare R2** (decided 2026-11-28): materials + avatars, uploaded/downloaded via short-lived signed URLs issued by our server after a Supabase permission check | No egress fees for large PDFs; access rules stay in Postgres/RLS |
 | Search | Postgres full-text (`tsvector`) + `pg_trgm` | Case-insensitive + spelling-tolerant library search |
-| AI | Vercel AI SDK + LLM provider (set via env), embeddings in `pgvector` | Buhari summaries, chat, flashcards, quizzes grounded in material chunks |
+| AI | Vercel AI SDK with a **provider fallback chain** (decided 2026-11-29): NVIDIA free (Nemotron 3 Ultra → Mistral Large 4) → Hugging Face → optional cheap paid safety net (Claude Haiku 5.5 or Gemini Flash, with a monthly spend cap). Embeddings: NVIDIA Nemotron 3.5 Embed into `pgvector`. Always stream; summaries/flashcards/quizzes generated once per material and stored; per-provider timeout (first token ≤ 8 s) then next provider; friendly "Buhari is busy" + retry if all fail | Free to start, no single provider can take Buhari down, quality kept |
 | Viewer | react-pdf (pdf.js), lazy page rendering | Large PDFs must not freeze the UI |
 | Tests | Vitest (unit), Playwright (e2e at mobile viewport) | |
 | Hosting | Vercel (app) + Supabase (auth/DB) + Cloudflare (DNS for edukate-uil.com, R2 storage) | |
