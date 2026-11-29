@@ -594,6 +594,12 @@ export type Database = {
           },
         ]
       }
+      focus_sessions: {
+        Row: { id: string; student_id: string; material_id: string | null; started_at: string; minutes: number; completed: boolean; created_at: string }
+        Insert: { id?: string; student_id: string; material_id?: string | null; started_at: string; minutes: number; completed?: boolean; created_at?: string }
+        Update: { id?: string; student_id?: string; material_id?: string | null; started_at?: string; minutes?: number; completed?: boolean; created_at?: string }
+        Relationships: []
+      }
       activity_events: {
         Row: { id: string; student_id: string; type: string; ref_id: string | null; meta: Json; created_at: string }
         Insert: { id?: string; student_id: string; type: string; ref_id?: string | null; meta?: Json; created_at?: string }
@@ -746,7 +752,7 @@ export type Database = {
           notify_upload_updates: boolean
           updated_at: string
           user_id: string
-          weekly_goal: number
+          weekly_goal: number | null
         }
         Insert: {
           buhari_mode?: string
@@ -758,7 +764,7 @@ export type Database = {
           notify_upload_updates?: boolean
           updated_at?: string
           user_id: string
-          weekly_goal?: number
+          weekly_goal?: number | null
         }
         Update: {
           buhari_mode?: string
@@ -770,7 +776,7 @@ export type Database = {
           notify_upload_updates?: boolean
           updated_at?: string
           user_id?: string
-          weekly_goal?: number
+          weekly_goal?: number | null
         }
         Relationships: [
           {
@@ -787,6 +793,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      maybe_goal_reminder: { Args: Record<string, never>; Returns: boolean }
       save_flashcards: {
         Args: { p_cards: Json; p_material: string; p_replace?: boolean }
         Returns: number
