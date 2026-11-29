@@ -41,7 +41,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 
 ## Sprint 3 — Buhari AI (Priority 3)
 - [B] T3.0 Ingestion pipeline: PDF text → page-tagged chunks → embeddings (migration 0002)
-- [ ] T3.1 S12 Buhari home
+- [B] T3.1 S12 Buhari home
 - [ ] T3.2 S13 AI summary (+ simplified explanations)
 - [ ] T3.3 S14 Ask Buhari about a material
 - [B] T3.4 S15 Flashcards
@@ -54,7 +54,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 
 ## Sprint 4 — Learning system (Priority 4)
 - [ ] T4.1 S17 My Learning + progress tracking + revision list
-- [ ] T4.2 S18 Quiz history
+- [B] T4.2 S18 Quiz history
 
 ## Sprint 5 — Supporting features (Priority 5)
 - [B] T5.1 S20 Notifications
@@ -116,3 +116,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T3.2 — /buhari/materials/[id]?tab=summary (/buhari?material=&mode= redirects there). Standard + Simpler summaries generated once per material from its own chunks, stored in `ai_summaries` (migration 0008a; written only via `save_ai_summary()` RPC, first writer wins, all read the row). Page chips link to /materials/<id>?page=N (viewer reads ?page=). Not-ready states: processing / unsupported / failed (staff-only Retry). Left: "Exam focus" variant; Flashcards/Quiz buttons link to /my-learning until those screens exist. Fix: pdf.js worker path for the production server (ingest.ts + outputFileTracingIncludes).
 - 2026-11-29: T3.3 + A1/A3 — Ask tab: POST /api/buhari/ask streams text (embed query, match_chunks for ONE material, prompt demands "(p. N)" and the exact refusal). `chat_sessions`/`chat_messages` (own rows, RLS); latest session reloads, "New chat" is explicit, material name always shown, Change goes to /library. Guide me (hint / Next hint / Show answer); chips Summarise, Simplify, Key points, Flashcards/Quiz links (Save note not built). 50 questions per rolling 24 h enforced server-side. All models fail: "Buhari is busy" + Retry. Left: Simplify/Key points ask a chat question rather than saving a result.
 - 2026-11-29: Merged Buhari summary/ask (0008a) and flashcards/quiz (0009a). Security fix 0009b: quiz answer keys hidden from students (column grants), grading + saving via submit_quiz(), answers revealed only for own submitted attempt via quiz_answer_key(). Flashcards/Quiz buttons now link to /flashcards/<id> and /quiz/<id>. Dev note: this sandbox needs NODE_USE_ENV_PROXY=1 for server→NVIDIA calls.
+- 2026-11-29: T3.1 — /buhari home: orb + headline, "Continue with" (material_progress), Recent chats (chat_sessions, one per material, link to ?tab=ask), debounced search_materials picker, Summary/Ask/Flashcards/Quiz tiles disabled until a material is chosen; copy says per-material, not a general chatbot; empty state; ?material=&mode= redirects kept. No schema change. Left: no suggested-prompt chips or general chat input by design.
+- 2026-11-29: T4.2 — /quiz-history: own attempts newest first (course, material, mode, score, date) linking to results pages, client-state course filter, per-material best/latest/delta, last-10 sparkline, empty state. No schema change; RLS checked in e2e as a second account.
