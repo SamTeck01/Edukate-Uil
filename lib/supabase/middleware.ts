@@ -22,6 +22,16 @@ export async function updateSession(request: NextRequest) {
     // getUser() revalidates the token with Supabase and refreshes the session cookie.
     const { data } = await supabase.auth.getUser();
     signedIn = !!data.user;
+    // Suspended accounts are signed out and blocked on every request (A-06).
+    if (data.user && request.nextUrl.pathname !== "/login") {
+      const { data: prof } = await supabase.from("profiles").select("suspended_at").eq("id", data.user.id).maybeSingle();
+      if (prof?.suspended_at) {
+        await supabase.auth.signOut();
+        const redirect = NextResponse.redirect(new URL("/login?suspended=1", request.url));
+        response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+        return redirect;
+      }
+    }
   }
 
   const { pathname, search, searchParams } = request.nextUrl;

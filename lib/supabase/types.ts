@@ -148,6 +148,7 @@ export type Database = {
           material_id: string | null
           message: string
           page: string | null
+          resolution_note: string | null
           status: string
           user_id: string
         }
@@ -158,6 +159,7 @@ export type Database = {
           material_id?: string | null
           message: string
           page?: string | null
+          resolution_note?: string | null
           status?: string
           user_id: string
         }
@@ -168,6 +170,7 @@ export type Database = {
           material_id?: string | null
           message?: string
           page?: string | null
+          resolution_note?: string | null
           status?: string
           user_id?: string
         }
@@ -242,6 +245,9 @@ export type Database = {
           reason: string
           reporter_id: string
           resolved: boolean
+          resolution_note: string | null
+          resolved_at: string | null
+          resolved_by: string | null
         }
         Insert: {
           created_at?: string
@@ -251,6 +257,9 @@ export type Database = {
           reason: string
           reporter_id: string
           resolved?: boolean
+          resolution_note?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
         }
         Update: {
           created_at?: string
@@ -260,6 +269,9 @@ export type Database = {
           reason?: string
           reporter_id?: string
           resolved?: boolean
+          resolution_note?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
         }
         Relationships: [
           {
@@ -442,6 +454,7 @@ export type Database = {
           level: number | null
           onboarded: boolean
           role: Database["public"]["Enums"]["user_role"]
+          suspended_at: string | null
           updated_at: string
         }
         Insert: {
@@ -453,6 +466,7 @@ export type Database = {
           level?: number | null
           onboarded?: boolean
           role?: Database["public"]["Enums"]["user_role"]
+          suspended_at?: string | null
           updated_at?: string
         }
         Update: {
@@ -464,6 +478,7 @@ export type Database = {
           level?: number | null
           onboarded?: boolean
           role?: Database["public"]["Enums"]["user_role"]
+          suspended_at?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -833,6 +848,14 @@ export type Database = {
         Returns: string
       }
       is_staff: { Args: never; Returns: boolean }
+      is_admin: { Args: never; Returns: boolean }
+      admin_overview: { Args: never; Returns: Json }
+      admin_reports: { Args: { p_status?: string; p_kind?: string }; Returns: { kind: string; id: string; material_id: string | null; material_title: string | null; reporter_id: string | null; reporter_name: string | null; reason: string; details: string | null; resolved: boolean; resolution_note: string | null; created_at: string }[] }
+      resolve_report: { Args: { p_kind: string; p_id: string; p_note: string }; Returns: undefined }
+      admin_students: { Args: { p_q?: string; p_dept?: string | null; p_level?: number | null; p_limit?: number; p_offset?: number }; Returns: { id: string; full_name: string; email: string; email_confirmed: boolean; department: string | null; level: number | null; role: Database["public"]["Enums"]["user_role"]; joined_at: string; suspended_at: string | null; uploads: number; reports: number; total: number }[] }
+      set_suspended: { Args: { p_user: string; p_suspend: boolean }; Returns: undefined }
+      set_user_role: { Args: { p_user: string; p_role: Database["public"]["Enums"]["user_role"] }; Returns: undefined }
+      admin_user_contact: { Args: { p_user: string }; Returns: { email: string; confirmed: boolean }[] }
       material_by_hash: { Args: { p_hash: string }; Returns: { id: string | null; title: string | null; status: Database["public"]["Enums"]["material_status"]; visible: boolean }[] }
       submit_quiz: { Args: { p_material: string; p_mode: string; p_answers: Json }; Returns: string }
       quiz_answer_key: { Args: { p_attempt: string }; Returns: { question_id: string; correct_index: number; explanation: string }[] }
