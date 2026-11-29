@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T2.9 library management + staff upload (T0.1–T2.8, T5.1, T5.3, T5.4 built; awaiting QA + founder walkthrough)
+**Current ticket:** Sprint 3 — T3.0 ingestion (Sprint 0–2 + T5.1/T5.3/T5.4 built; awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -36,7 +36,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
 - [B] T2.7 A-02 Review queue (approve / request correction / reject + notifications) — must ship with T2.4 Upload
 - [B] T2.8 A-04 Courses & departments + CSV/XLSX import + exam timetable
-- [ ] T2.9 A-03 Library management + staff upload
+- [B] T2.9 A-03 Library management + staff upload
 - [ ] Sprint 2 founder walkthrough
 
 ## Sprint 3 — Buhari AI (Priority 3)
@@ -103,3 +103,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T5.1 — /notifications: newest first, Today/Earlier, unread styling + count, tap marks read (own rows only, RLS read_at-only update) and opens link, Mark all as read, loading/empty/error states (client-loaded, no loading.tsx), header bell shows an unread dot (count from student layout; sr-only via aria-label). Generic icon map per type (unknown -> bell); no tabs (not in design). Left out: reminder/exam/community/new-material sources (none exist yet, no fake rows), push/email, dedupe beyond one row per review decision. E2E fixtures are SQL-created "[E2E-N]" rows; spec skips when absent.
 - 2026-11-29: T2.8 — /admin/courses (admin-only, re-checked in every server action; moderators see a notice). Migration 0005a: courses/departments `archived_at` (archived hidden from onboarding, profile courses, upload + library pickers; materials stay reachable), normalised unique indexes (code ignoring case/spaces, dept name), admin-only write policies (replaced staff-wide), `is_admin()`, `exams` table (student_id null = official; RLS own-row + admin official). CSV import only (no XLSX — avoids a new dependency): preview with per-row errors, server re-validates, only valid rows saved. Exam dates entered as Africa/Lagos (UTC+1). Audit log on every write.
 - 2026-11-29: FOUNDER DECISION — Buhari AI: streaming + stored results + provider fallback chain (NVIDIA free Nemotron 3 Ultra → Mistral Large 4 → Hugging Face → optional cheap paid safety net with spend cap). Quick grounding test: Nemotron + Mistral cited pages and refused off-material questions in 2–4 s; Kimi too slow (45–60 s), excluded. Before launch: check NVIDIA free-tier production terms; get own NVIDIA key (build.nvidia.com); compare current Haiku vs Gemini Flash prices for the safety net.
+- 2026-11-29: T2.9 — /admin/library: all materials (staff), search/course/type/status/verified filters, 20 per page; edit metadata, Verified + Download toggles, replace file (re-validated, same row, old R2 object deleted), soft delete (admin only; migration 0007a adds deleted_at/deleted_by, mat_read hides deleted rows from non-staff, search_materials + material_by_hash skip them), staff upload at /admin/library/upload reuses the wizard and submitMaterial sets `approved` when the server-read role is staff. Every write is a server action re-checking staff and writing audit_log. NOTE: R2 CORS only allows localhost:3000, so browser upload e2e must run on port 3000.

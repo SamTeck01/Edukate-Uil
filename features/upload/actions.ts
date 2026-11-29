@@ -1,9 +1,10 @@
 "use server";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { deleteObject, headObject, signedGetUrl, signedPutUrl } from "@/lib/storage/r2";
+import { deleteObject, signedPutUrl } from "@/lib/storage/r2";
+import { checkStoredPdf } from "./validate";
 import { metadataSchema, sha256Schema, uploadKeySchema, UPLOAD_MAX_BYTES, type Metadata } from "./schemas";
 
 async function requireUser() {
@@ -62,27 +63,20 @@ export async function submitMaterial(input: { key: string; fileName: string; met
   const { key, fileName, meta } = p.data;
   if (!key.startsWith(`uploads/${user.id}/`)) return { ok: false, error: "That upload doesn’t belong to you." };
 
-  const head = await headObject(key).catch(() => null);
-  if (!head) return { ok: false, error: "We couldn’t find your file. Upload it again." };
-  if (head.size === 0 || head.size > UPLOAD_MAX_BYTES) return { ok: false, error: "That file is empty or larger than 25 MB." };
-
-  const res = await fetch(await signedGetUrl(key, { expiresIn: 120 }));
-  if (!res.ok) return { ok: false, error: "We couldn’t read your file. Try again." };
-  const bytes = Buffer.from(await res.arrayBuffer());
-  if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") {
-    await deleteObject(key).catch(() => undefined);
-    return { ok: false, error: "That file isn’t a valid PDF. Choose another file." };
-  }
-  const hash = createHash("sha256").update(bytes).digest("hex");
-  // Best-effort page count for progress (works for most PDFs; null when the page tree is compressed).
-  const pageCount = (bytes.toString("latin1").match(/\/Type\s*\/Page(?!s)/g) ?? []).length || null;
+  const chk = await checkStoredPdf(key);
+  if (!chk.ok) return { ok: false, error: chk.error };
+  const { size, hash, pageCount } = chk;
+  // Staff uploads skip review. The role is read server-side from the caller's own profile (RLS), never from the client.
+  const { data: prof } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const isStaff = prof?.role === "moderator" || prof?.role === "admin";
 
   const { data, error } = await supabase.from("materials").insert({
     title: meta.title, course_id: meta.courseId, material_type: meta.materialType,
     academic_session: meta.academicSession || null, description: meta.description || null,
     download_allowed: meta.downloadAllowed, file_path: key, file_name: fileName.replace(/[^\w.\- ()]/g, "_"),
-    file_size: head.size, mime_type: "application/pdf", file_hash: hash, page_count: pageCount,
-    uploader_id: user.id, status: "pending",
+    file_size: size, mime_type: "application/pdf", file_hash: hash, page_count: pageCount,
+    uploader_id: user.id, status: isStaff ? "approved" : "pending",
+    ...(isStaff ? { reviewed_by: user.id, reviewed_at: new Date().toISOString() } : {}),
   }).select("id").single();
 
   if (error) {
@@ -91,6 +85,10 @@ export async function submitMaterial(input: { key: string; fileName: string; met
       return { ok: false, error: "This material already exists in the library.", duplicateId: dup?.[0]?.id ?? null };
     }
     return { ok: false, error: "We couldn’t submit your material. Your details are kept — try again." };
+  }
+  if (isStaff) {
+    await supabase.from("audit_log").insert({ actor_id: user.id, action: "material.staff_upload", entity: "material", entity_id: data.id, details: { title: meta.title } });
+    revalidatePath("/admin/library"); revalidatePath("/library");
   }
   revalidatePath("/my-uploads");
   revalidatePath("/profile");

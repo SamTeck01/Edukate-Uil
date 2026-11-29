@@ -22,7 +22,7 @@ async function sha256(file: File) {
 }
 const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
 
-export function UploadWizard({ courses, presetCourse }: { courses: Course[]; presetCourse?: string }) {
+export function UploadWizard({ courses, presetCourse, staff }: { courses: Course[]; presetCourse?: string; staff?: boolean }) {
   const [step, setStep] = useState(1);
   const [f, setF] = useState<FileState | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -101,7 +101,7 @@ export function UploadWizard({ courses, presetCourse }: { courses: Course[]; pre
         {step > 1 && step < 5 ? (
           <button type="button" onClick={() => setStep(step === 4 && dupes && !dupes.exact && dupes.similar.length === 0 ? 2 : step - 1)} aria-label="Previous step" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white shadow-card"><Icon icon={ArrowLeft01Icon} /></button>
         ) : (
-          <Link href="/library" aria-label="Cancel upload" onClick={() => { xhr.current?.abort(); if (f?.key && step < 5) discardUpload(f.key); }} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white shadow-card"><Icon icon={ArrowLeft01Icon} /></Link>
+          <Link href={staff ? "/admin/library" : "/library"} aria-label="Cancel upload" onClick={() => { xhr.current?.abort(); if (f?.key && step < 5) discardUpload(f.key); }} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white shadow-card"><Icon icon={ArrowLeft01Icon} /></Link>
         )}
         <h1 className="text-xl font-semibold">Upload a material</h1>
       </div>
@@ -249,9 +249,9 @@ export function UploadWizard({ courses, presetCourse }: { courses: Course[]; pre
       {step === 5 && (
         <div role="status" className="mt-8 flex flex-col items-center rounded-[28px] bg-white px-6 py-8 text-center shadow-card">
           <span className="flex size-24 items-center justify-center rounded-full bg-lime-soft text-success"><Icon icon={CheckmarkBadge01Icon} size={42} className="draw" /></span>
-          <h2 className="mt-5 text-[28px] font-medium leading-tight tracking-[-0.03em]">Submitted for review</h2>
-          <p className="mt-2 max-w-[290px] text-text-3">Thanks for sharing. A moderator will check it — you’ll see the status in My Uploads.</p>
-          <Link href="/my-uploads" className="mt-6 flex h-14 w-full items-center justify-center rounded-full bg-ink font-semibold text-white">Go to My Uploads</Link>
+          <h2 className="mt-5 text-[28px] font-medium leading-tight tracking-[-0.03em]">{staff ? "Published" : "Submitted for review"}</h2>
+          <p className="mt-2 max-w-[290px] text-text-3">{staff ? "Staff uploads skip review — it is live in the library now." : "Thanks for sharing. A moderator will check it — you’ll see the status in My Uploads."}</p>
+          <Link href={staff ? "/admin/library" : "/my-uploads"} className="mt-6 flex h-14 w-full items-center justify-center rounded-full bg-ink font-semibold text-white">{staff ? "Back to library management" : "Go to My Uploads"}</Link>
           <button type="button" onClick={() => { setStep(1); setF(null); setDupes(null); setMeta({ downloadAllowed: true }); setDoneId(null); }} className="mt-2 min-h-11 font-semibold underline">Upload another</button>
           {doneId && <Link href={`/materials/${doneId}`} className="min-h-11 content-center text-sm text-text-2 underline">Preview your upload</Link>}
         </div>

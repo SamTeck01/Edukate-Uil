@@ -300,6 +300,8 @@ export type Database = {
           created_at: string
           description: string | null
           download_allowed: boolean
+          deleted_at: string | null
+          deleted_by: string | null
           file_hash: string
           file_name: string
           file_path: string
@@ -325,6 +327,8 @@ export type Database = {
           created_at?: string
           description?: string | null
           download_allowed?: boolean
+          deleted_at?: string | null
+          deleted_by?: string | null
           file_hash: string
           file_name: string
           file_path: string
@@ -350,6 +354,8 @@ export type Database = {
           created_at?: string
           description?: string | null
           download_allowed?: boolean
+          deleted_at?: string | null
+          deleted_by?: string | null
           file_hash?: string
           file_name?: string
           file_path?: string
