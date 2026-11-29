@@ -4,7 +4,7 @@ import { setStudentState, signIn, testUserClient } from "./auth";
 test.use({ viewport: { width: 360, height: 800 } });
 const go = async (page: Page, url: string) => { await page.goto(url); await page.waitForLoadState("networkidle"); };
 // Students cannot delete feedback (by design); rows tagged "[E2E]" are removed with SQL after the run.
-const MSG = "[E2E] The page footer links do not work";
+const MSG = `[E2E] The page footer links do not work ${Date.now()}`;
 
 test.describe("S22 feedback", () => {
   test.beforeEach(async ({ context, baseURL }) => {
