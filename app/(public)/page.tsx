@@ -53,7 +53,7 @@ export default function LandingPage() {
               Every course material in one place, and Buhari, a study assistant that explains them, quizzes you on them and tracks what you’ve covered.
             </p>
             <div className="hero-in mt-8 flex flex-wrap justify-center gap-2.5" style={{ animationDelay: "380ms" }}>
-              <Link href="/register" className="btn-lime btn-shine flex h-14 items-center rounded-full px-[30px] text-[17px] font-semibold">Get Started</Link>
+              <Link href="/register" className="btn-lime flex h-14 items-center rounded-full px-[30px] text-[17px] font-semibold">Get Started</Link>
               <Link href="/library" className={`${card} flex h-14 items-center gap-2 !rounded-full px-[26px] text-[17px] font-semibold`}>
                 <Icon icon={LibraryIcon} />Explore Library
               </Link>
@@ -166,7 +166,7 @@ export default function LandingPage() {
                 <p className="mt-1.5 text-[#3B5A2C]">Join the Edukate community for updates and help.</p>
               </div>
             </div>
-            <a href={COMMUNITY_URL} {...communityProps} className="flex h-14 items-center gap-2 btn-shine rounded-full bg-ink px-7 text-[17px] font-semibold text-white">Join the community</a>
+            <a href={COMMUNITY_URL} {...communityProps} className="flex h-14 items-center gap-2 rounded-full bg-ink px-7 text-[17px] font-semibold text-white">Join the community</a>
           </div>
         </section>
         <RevealObserver />
