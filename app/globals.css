@@ -338,3 +338,8 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
 @keyframes q-prev { from { opacity: 0; transform: translateX(-24px); } }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
 @keyframes ring-sweep { from { stroke-dashoffset: var(--ring-len); } }
+
+/* My Learning timeline: line draws downward, then items fade in */
+@keyframes line-draw { from { transform: scaleY(0); } }
+.tl-line { transform-origin: top; animation: line-draw 500ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) { .tl-line { animation: none !important; } }

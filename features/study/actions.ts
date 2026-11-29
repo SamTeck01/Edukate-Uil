@@ -1,5 +1,6 @@
 "use server";
 import { z } from "zod";
+import { logActivity } from "@/features/activity/log";
 import { createClient } from "@/lib/supabase/server";
 import { generate, type Chat, type GeneratedCard, type GeneratedQuestion } from "@/lib/ai/study";
 import { getStaff } from "@/lib/supabase/staff";
@@ -78,6 +79,13 @@ export async function rateCard(cardId: string, rating: Rating): Promise<Result<{
     due_at: next.dueAt.toISOString(), last_rating: p.data.rating, updated_at: new Date().toISOString(),
   });
   if (error) return { ok: false, error: "Could not save your rating." };
+  // One feed entry per material per day, not per card.
+  const { data: card } = await supabase.from("flashcards").select("material_id").eq("id", p.data.cardId).maybeSingle();
+  if (card) {
+    const day = new Date(); day.setUTCHours(0, 0, 0, 0);
+    const { data: seen } = await supabase.from("activity_events").select("id").eq("student_id", user.id).eq("type", "flashcards_reviewed").eq("ref_id", card.material_id).gte("created_at", day.toISOString()).limit(1);
+    if (!seen?.length) await logActivity(supabase, user.id, "flashcards_reviewed", card.material_id);
+  }
   return { ok: true, dueAt: next.dueAt.toISOString() };
 }
 
@@ -103,5 +111,7 @@ export async function submitQuiz(input: z.infer<typeof submitSchema>): Promise<R
   if (error || !attemptId) {
     return { ok: false, error: error?.message.includes("questions changed") ? "Those questions are no longer available. Please retake the quiz." : "Could not save your result. Please try again." };
   }
+  const { data: att } = await supabase.from("quiz_attempts").select("total, correct, score_pct").eq("id", attemptId).maybeSingle();
+  await logActivity(supabase, user.id, "quiz_submitted", materialId, { attempt_id: attemptId, total: att?.total ?? null, correct: att?.correct ?? null, score_pct: att?.score_pct ?? null });
   return { ok: true, attemptId };
 }

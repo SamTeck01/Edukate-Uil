@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T3.1 Buhari home (Sprint 0–2, T3.0, T3.2–T3.5, T5.1/5.3/5.4 built; awaiting QA + founder walkthrough)
+**Current ticket:** A5 focus timer + A9 exam countdown, A6 goals, T5.2, T5.5, T5.6, T5.7, A2 (rest built; awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -55,6 +55,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 4 — Learning system (Priority 4)
 - [ ] T4.1 S17 My Learning + progress tracking + revision list
 - [B] T4.2 S18 Quiz history
+- [B] T4.1 S17 My Learning + progress tracking + revision list
+- [ ] T4.2 S18 Quiz history
 
 ## Sprint 5 — Supporting features (Priority 5)
 - [B] T5.1 S20 Notifications
@@ -74,7 +76,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] A2 Voice mode — Sprint 3
 - [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
 - [ ] A6 Study goals & reminders — Sprint 4/5
-- [ ] A8 Activity feed (with S17) — Sprint 4
+- [B] A8 Activity feed (with S17) — Sprint 4
 - [ ] A7 Scan a page (OCR) — Release 1.1 unless budget approved
 
 ## Decisions log
@@ -118,3 +120,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: Merged Buhari summary/ask (0008a) and flashcards/quiz (0009a). Security fix 0009b: quiz answer keys hidden from students (column grants), grading + saving via submit_quiz(), answers revealed only for own submitted attempt via quiz_answer_key(). Flashcards/Quiz buttons now link to /flashcards/<id> and /quiz/<id>. Dev note: this sandbox needs NODE_USE_ENV_PROXY=1 for server→NVIDIA calls.
 - 2026-11-29: T3.1 — /buhari home: orb + headline, "Continue with" (material_progress), Recent chats (chat_sessions, one per material, link to ?tab=ask), debounced search_materials picker, Summary/Ask/Flashcards/Quiz tiles disabled until a material is chosen; copy says per-material, not a general chatbot; empty state; ?material=&mode= redirects kept. No schema change. Left: no suggested-prompt chips or general chat input by design.
 - 2026-11-29: T4.2 — /quiz-history: own attempts newest first (course, material, mode, score, date) linking to results pages, client-state course filter, per-material best/latest/delta, last-10 sparkline, empty state. No schema change; RLS checked in e2e as a second account.
+- 2026-11-29: T4.1 + A8 — /my-learning: stats (count-up), per-course bars (completed ÷ approved), continue list, revision list (due flashcards + missed quiz topics via quiz_attempt_answers.is_correct, no answer key needed + opened-not-finished), timeline. Migration 0011a `activity_events` (own-row RLS, insert-own/select-own only); events logged best-effort via features/activity/log.ts from recordProgress (first open), setCompleted, submitQuiz, rateCard (once/day/material), submitMaterial. upload_approved is allowed in the table but not written yet (staff cannot insert for another student under own-row RLS).

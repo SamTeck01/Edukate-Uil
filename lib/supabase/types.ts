@@ -594,6 +594,12 @@ export type Database = {
           },
         ]
       }
+      activity_events: {
+        Row: { id: string; student_id: string; type: string; ref_id: string | null; meta: Json; created_at: string }
+        Insert: { id?: string; student_id: string; type: string; ref_id?: string | null; meta?: Json; created_at?: string }
+        Update: { id?: string; student_id?: string; type?: string; ref_id?: string | null; meta?: Json; created_at?: string }
+        Relationships: []
+      }
       flashcard_reviews: {
         Row: {
           card_id: string
