@@ -13,6 +13,11 @@ async function details(page: Page, title: string) {
 }
 
 test.describe("S10 upload", () => {
+  // Earlier runs leave pending "[E2E]" uploads that would trigger the similar-title warning; staff can remove them.
+  test.beforeAll(async () => {
+    const { sb } = await testUserClient("admin");
+    await sb.from("materials").delete().like("title", "[E2E]%").neq("title", "[E2E] Lecture 5: Aromatic compounds");
+  });
   test.beforeEach(async ({ context, baseURL, page }) => {
     await setStudentState({ onboarded: true });
     await signIn(context, baseURL!);
