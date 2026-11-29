@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T2.6 admin shell → T2.7 review queue (uploads can't be approved until then)
+**Current ticket:** T2.8 courses + CSV import (T0.1–T2.7, T5.3, T5.4 built; awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -55,8 +55,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 5 — Supporting features (Priority 5)
 - [ ] T5.1 S20 Notifications
 - [ ] T5.2 S21 Community
-- [ ] T5.3 S22 Feedback and reporting
-- [ ] T5.4 S23 Settings
+- [B] T5.3 S22 Feedback and reporting
+- [B] T5.4 S23 Settings
 - [ ] T5.5 S24 Access denied + error pages
 - [ ] T5.6 A-01 Admin overview, A-05 Reports inbox, A-06 Students
 - [ ] T5.7 A-07 Announcements, A-08 Buhari health
@@ -98,3 +98,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T2.5 — My uploads: own uploads only, status tabs, reviewer feedback/rejection reason, approved → material link, pending clearly marked not public, edit + resubmit (pending/needs_correction only, enforced by RLS).
 - 2026-11-29: T2.6 — /admin shell: server-side staff guard in app/admin/layout.tsx (students see a 403 "Access denied" with link to /dashboard; signed-out → /login?next=), middleware protects /admin, sidebar lists A-01..A-08 (unbuilt ones show a "Coming soon" empty state; /admin redirects to the review queue until A-01 exists). Migration 0003a adds `audit_log` (staff select/insert-as-self, append-only) and `notifications` (own select, read_at-only update, staff insert). Left out: audit-log viewer, admin-only gating of audit visibility, dark/tablet polish beyond a stacked top nav under 768px.
 - 2026-11-29: T2.7 — /admin/review: queue (pending, resubmitted, duplicates tabs; oldest first), PDF preview (existing viewer, read-only so no progress rows), editable title/course/type/session, similar-title duplicates via find_similar_materials, Approve (+Verified) / Request correction / Reject with required note, keys A/C/R/J/K. Decisions run in one transaction through SQL `review_material()` (updates material, writes audit row, notifies the uploader) after a server-side staff re-check. Library sees approvals immediately. Left out: level/semester editing (derived from the course), side-by-side duplicate compare, notification UI for students (T5.1), undo. E2E fixtures are SQL-created "[E2E-ADMIN]" materials; the spec skips itself when they are absent.
+- 2026-11-29: T5.3 — /feedback: 6 categories (spec), details (5–2000 chars, Zod client+server), optional related material via ?material=<id> (prefilled card, removable), confirmation panel, 10/hour spam guard. Migration 0004a: `feedback`, `user_settings`, `deletion_requests` (RLS own-row; staff read feedback + deletion requests). Left out: screenshot attachment (spec says "if supported"; R2 upload not built for feedback), in-form material search picker, student edit/delete of feedback (immutable once sent). Existing material-page report dialog (material_reports) kept. E2E rows tagged "[E2E]"; students cannot delete feedback, so clean with SQL.
+- 2026-11-29: T5.4 — /settings: notification toggles (upload updates, new materials, exam, flashcards, daily; saved per change to `user_settings`, optimistic with revert; not-yet-live ones tagged "Soon"), account info (read-only, links to edit profile), change password, privacy summary + /privacy, send feedback, log out with confirm, account deletion as a typed-confirm REQUEST (`deletion_requests`, cancellable; nothing deleted). Left out: study goals, focus length, Buhari default mode, read-aloud, daily reminder time (features A5/A6/A2 not built; columns weekly_goal/focus_minutes/buhari_mode exist in user_settings for later), dark mode (not in design). Notifications are preferences only; delivery comes with T5.1.

@@ -66,6 +66,32 @@ export type Database = {
           },
         ]
       }
+      deletion_requests: {
+        Row: {
+          requested_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          requested_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          requested_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deletion_requests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       departments: {
         Row: {
           created_at: string
@@ -83,6 +109,54 @@ export type Database = {
           name?: string
         }
         Relationships: []
+      }
+      feedback: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          material_id: string | null
+          message: string
+          page: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          material_id?: string | null
+          message: string
+          page?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          material_id?: string | null
+          message?: string
+          page?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedback_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       material_progress: {
         Row: {
@@ -379,6 +453,53 @@ export type Database = {
             foreignKeyName: "student_courses_student_id_fkey"
             columns: ["student_id"]
             isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_settings: {
+        Row: {
+          buhari_mode: string
+          focus_minutes: number
+          notify_daily: boolean
+          notify_exam: boolean
+          notify_flashcards: boolean
+          notify_new_materials: boolean
+          notify_upload_updates: boolean
+          updated_at: string
+          user_id: string
+          weekly_goal: number
+        }
+        Insert: {
+          buhari_mode?: string
+          focus_minutes?: number
+          notify_daily?: boolean
+          notify_exam?: boolean
+          notify_flashcards?: boolean
+          notify_new_materials?: boolean
+          notify_upload_updates?: boolean
+          updated_at?: string
+          user_id: string
+          weekly_goal?: number
+        }
+        Update: {
+          buhari_mode?: string
+          focus_minutes?: number
+          notify_daily?: boolean
+          notify_exam?: boolean
+          notify_flashcards?: boolean
+          notify_new_materials?: boolean
+          notify_upload_updates?: boolean
+          updated_at?: string
+          user_id?: string
+          weekly_goal?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_settings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },

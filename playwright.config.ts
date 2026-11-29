@@ -4,6 +4,8 @@ import { loadEnvConfig } from "@next/env";
 loadEnvConfig(process.cwd());
 const PORT = process.env.E2E_PORT ?? "3000";
 
+const PORT = process.env.E2E_PORT ?? "3000";
+
 export default defineConfig({
   testDir: "tests/e2e",
   // One shared test account → run serially so specs can't change each other's state.
