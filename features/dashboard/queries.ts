@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { nextExam, weekStartLagos } from "@/lib/study/focus";
 
 export async function getDashboard(userId: string) {
   const supabase = await createClient();
@@ -41,6 +42,19 @@ export async function getDashboard(userId: string) {
   const averageScore = attempts.length ? Math.round(attempts.reduce((n, a) => n + a.score_pct, 0) / attempts.length) : null;
   const dueRows = dueRes.data.flatMap((r) => (r.flashcards ? [r.flashcards.material_id] : []));
 
+  // A9 exam countdown, A5 focus length, A6 weekly goal (+ once-a-day in-app reminder via SECURITY DEFINER fn)
+  const [examsRes, settingsRes, weekRes] = await Promise.all([
+    courseIds.length ? supabase.from("exams").select("course_id, exam_at, student_id").in("course_id", courseIds) : Promise.resolve({ data: [], error: null }),
+    supabase.from("user_settings").select("weekly_goal, focus_minutes").eq("user_id", userId).maybeSingle(),
+    supabase.from("material_progress").select("material_id", { count: "exact", head: true }).eq("student_id", userId).eq("status", "completed").gte("completed_at", weekStartLagos().toISOString()),
+  ]);
+  if (examsRes.error || settingsRes.error || weekRes.error) throw new Error("Could not load your dashboard");
+  const codeById = new Map(courses.map((c) => [c.id, c]));
+  const exam = nextExam(examsRes.data ?? []);
+  const examCourse = exam ? codeById.get(exam.course_id) : null;
+  const goal = settingsRes.data?.weekly_goal ?? null;
+  if (goal) await supabase.rpc("maybe_goal_reminder"); // best effort; at most one row per day
+
   const all = completedRes.data ?? [];
   const completed = all.filter((p) => p.status === "completed").length;
 
@@ -50,6 +64,9 @@ export async function getDashboard(userId: string) {
     continueLearning: (progressRes.data ?? []).filter((p) => p.materials),
     newMaterials,
     stats: { started: all.length, completed, quizzesTaken: attempts.length, averageScore },
+    exam: exam && examCourse ? { days: exam.days, code: examCourse.code, title: examCourse.title } : null,
+    focusMinutes: settingsRes.data?.focus_minutes ?? 25,
+    goal: goal ? { target: goal, done: weekRes.count ?? 0 } : null,
     flashcardsDue: { count: dueRows.length, materialId: dueRows[0] ?? null },
   };
 }

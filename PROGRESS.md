@@ -74,8 +74,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] A4 Spaced-repetition flashcards (with S15) — Sprint 3
 - [B] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
 - [ ] A2 Voice mode — Sprint 3
-- [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
-- [ ] A6 Study goals & reminders — Sprint 4/5
+- [B] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
+- [B] A6 Study goals & reminders — Sprint 4/5
 - [B] A8 Activity feed (with S17) — Sprint 4
 - [ ] A7 Scan a page (OCR) — Release 1.1 unless budget approved
 
@@ -121,3 +121,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T3.1 — /buhari home: orb + headline, "Continue with" (material_progress), Recent chats (chat_sessions, one per material, link to ?tab=ask), debounced search_materials picker, Summary/Ask/Flashcards/Quiz tiles disabled until a material is chosen; copy says per-material, not a general chatbot; empty state; ?material=&mode= redirects kept. No schema change. Left: no suggested-prompt chips or general chat input by design.
 - 2026-11-29: T4.2 — /quiz-history: own attempts newest first (course, material, mode, score, date) linking to results pages, client-state course filter, per-material best/latest/delta, last-10 sparkline, empty state. No schema change; RLS checked in e2e as a second account.
 - 2026-11-29: T4.1 + A8 — /my-learning: stats (count-up), per-course bars (completed ÷ approved), continue list, revision list (due flashcards + missed quiz topics via quiz_attempt_answers.is_correct, no answer key needed + opened-not-finished), timeline. Migration 0011a `activity_events` (own-row RLS, insert-own/select-own only); events logged best-effort via features/activity/log.ts from recordProgress (first open), setCompleted, submitQuiz, rateCard (once/day/material), submitMaterial. upload_approved is allowed in the table but not written yet (staff cannot insert for another student under own-row RLS).
+- 2026-11-29: A5 + A6 + A9 — migration 0012a (focus_sessions own-row RLS, weekly_goal nullable = not set, activity type focus_completed, SECURITY DEFINER maybe_goal_reminder: once per Lagos day when behind pace floor(goal*isodow/7)). /exams (personal dates, Lagos 09:00), /focus (wall-clock timer in localStorage, 15/25/45, ?material=), goal card in /settings, dashboard exam + focus tiles, gauge = goal progress only when a goal is set. Gaps: no focus button inside the material viewer, no admin timetable UI, reminders not time-of-day configurable.

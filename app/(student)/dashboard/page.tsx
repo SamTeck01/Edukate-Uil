@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
-  Analytics01Icon, ArrowUpRight01Icon, Book02Icon, BookOpen02Icon, LibraryIcon, Search01Icon, SparklesIcon, UserGroupIcon,
+  Analytics01Icon, ArrowUpRight01Icon, Calendar03Icon, Timer02Icon, Book02Icon, BookOpen02Icon, LibraryIcon, Search01Icon, SparklesIcon, UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { CountUp } from "@/components/ui/count-up";
 import { createClient } from "@/lib/supabase/server";
 import { COMMUNITY_IS_EXTERNAL, COMMUNITY_URL } from "@/lib/community";
 import { courseSlug, partOfDay, timeAgo } from "@/lib/format";
+import { goalPct, fmt } from "@/lib/study/focus";
 import { getDashboard } from "@/features/dashboard/queries";
 import { MATERIAL_TYPE, PROGRESS_LABEL } from "@/features/materials/labels";
 
@@ -26,7 +27,7 @@ export default async function DashboardPage() {
 
   const when = partOfDay();
   const p = d.profile;
-  const pct = d.stats.started ? Math.round((d.stats.completed / d.stats.started) * 100) : 0;
+  const pct = d.goal ? goalPct(d.goal.done, d.goal.target) : d.stats.started ? Math.round((d.stats.completed / d.stats.started) * 100) : 0;
 
   return (
     <>
@@ -99,6 +100,27 @@ export default async function DashboardPage() {
         )}
       </Section>
 
+      <section aria-label="Exam and focus" className="mt-4 grid grid-cols-2 gap-2.5">
+        {d.exam ? (
+          <Link href="/exams" data-testid="exam-tile" className={`${card} block !rounded-[22px] p-3.5`}>
+            <span className="flex items-center justify-between"><span className="flex size-9 items-center justify-center rounded-full bg-[#FDECEC] text-[#C2453F]"><Icon icon={Calendar03Icon} size={18} /></span><span className="rounded-full bg-[#FDECEC] px-2 py-1 text-[11px] font-semibold text-[#C2453F]">Exam</span></span>
+            <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.03em]">{d.exam.days === 0 ? "Today" : <><CountUp value={d.exam.days} /> <span className="text-sm font-medium text-grey-text">{d.exam.days === 1 ? "day" : "days"}</span></>}</p>
+            <p className="mt-1 truncate text-xs text-text-2">{d.exam.code} · {d.exam.title}</p>
+          </Link>
+        ) : (
+          <Link href="/exams" data-testid="exam-tile" className={`${card} block !rounded-[22px] p-3.5`}>
+            <span className="flex items-center justify-between"><span className="flex size-9 items-center justify-center rounded-full bg-[#FDECEC] text-[#C2453F]"><Icon icon={Calendar03Icon} size={18} /></span><span className="rounded-full bg-[#FDECEC] px-2 py-1 text-[11px] font-semibold text-[#C2453F]">Exam</span></span>
+            <p className="mt-3 text-base font-semibold leading-tight">Add your exam dates</p>
+            <p className="mt-1 text-xs text-text-2">See days left on your dashboard</p>
+          </Link>
+        )}
+        <Link href="/focus" data-testid="focus-tile" className="block rounded-[22px] bg-ink p-3.5 text-white">
+          <span className="flex size-9 items-center justify-center rounded-full bg-lime/20 text-lime"><Icon icon={Timer02Icon} size={18} /></span>
+          <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{fmt(d.focusMinutes * 60_000)}</p>
+          <p className="mt-1 text-xs text-[#B9C1BB]">Start a focus session</p>
+        </Link>
+      </section>
+
       {d.flashcardsDue.count > 0 && d.flashcardsDue.materialId && (
         <Link href={`/flashcards/${d.flashcardsDue.materialId}`} className={`${card} mt-4 flex min-h-14 items-center justify-between p-4 font-semibold`}>
           <span>{d.flashcardsDue.count} flashcard{d.flashcardsDue.count > 1 ? "s" : ""} due today</span><span className="text-success">Review</span>
@@ -108,15 +130,15 @@ export default async function DashboardPage() {
       {/* Progress */}
       <Section title="Your progress">
         <div className={`${card} p-[18px]`}>
-          {d.stats.started === 0 ? (
+          {d.stats.started === 0 && !d.goal ? (
             <p className="flex items-center gap-3 text-sm text-text-2"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-mint text-mint-fg"><Icon icon={Analytics01Icon} /></span>Your progress starts when you open your first material.</p>
           ) : (
-            <div className="relative mx-auto h-[116px] w-[220px] overflow-hidden" role="img" aria-label={`${pct}% of the materials you’ve started are completed`}>
+            <div className="relative mx-auto h-[116px] w-[220px] overflow-hidden" role="img" aria-label={d.goal ? `${pct}% of your weekly goal: ${d.goal.done} of ${d.goal.target} materials` : `${pct}% of the materials you’ve started are completed`}>
               <div className="gauge size-[220px] rounded-full" style={{ "--sweep": `${pct * 1.8}deg` } as React.CSSProperties} />
               <div className="absolute left-[18px] top-[18px] size-[184px] rounded-full bg-white" />
               <div className="absolute inset-x-0 bottom-1 text-center">
                 <p className="text-[38px] font-semibold leading-none tracking-[-0.03em]"><CountUp value={pct} suffix="%" /></p>
-                <p className="mt-0.5 text-xs text-text-2">of started materials completed</p>
+                <p className="mt-0.5 text-xs text-text-2">{d.goal ? `of weekly goal: ${d.goal.target} material${d.goal.target === 1 ? "" : "s"}` : "of started materials completed"}</p>
               </div>
             </div>
           )}

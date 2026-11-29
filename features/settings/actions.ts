@@ -1,4 +1,6 @@
 "use server";
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { deletionSchema, settingSchema, type SettingInput } from "./schemas";
 
@@ -31,6 +33,18 @@ export async function requestDeletion(confirmation: string): Promise<Result> {
   if (!user) return { ok: false, error: "Please log in again." };
   const { error } = await supabase.from("deletion_requests").upsert({ user_id: user.id, status: "pending" }, { onConflict: "user_id", ignoreDuplicates: true });
   return error ? { ok: false, error: "We couldn’t send your request. Please try again." } : { ok: true };
+}
+
+/** Sets (1–30) or clears (null) the weekly materials goal. */
+export async function saveGoal(goal: number | null): Promise<Result> {
+  const parsed = z.number().int().min(1).max(30).nullable().safeParse(goal);
+  if (!parsed.success) return { ok: false, error: "Enter a whole number from 1 to 30." };
+  const { supabase, user } = await ctx();
+  if (!user) return { ok: false, error: "Please log in again." };
+  const { error } = await supabase.from("user_settings").upsert({ user_id: user.id, weekly_goal: parsed.data, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+  if (error) return { ok: false, error: "We couldn’t save your goal. Please try again." };
+  revalidatePath("/dashboard");
+  return { ok: true };
 }
 
 export async function cancelDeletion(): Promise<Result> {

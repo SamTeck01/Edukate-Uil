@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
-  Analytics01Icon, ArrowRight01Icon, BookOpen02Icon, CheckmarkCircle02Icon, FlashIcon, HelpCircleIcon, Idea01Icon, PencilEdit02Icon, Upload04Icon, ViewIcon,
+  Analytics01Icon, ArrowRight01Icon, BookOpen02Icon, CheckmarkCircle02Icon, FlashIcon, HelpCircleIcon, Idea01Icon, PencilEdit02Icon, Timer02Icon, Upload04Icon, ViewIcon,
 } from "@hugeicons/core-free-icons";
 import { CountUp } from "@/components/ui/count-up";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -21,6 +21,7 @@ const EVENT: Record<string, { icon: typeof ViewIcon; tone: string }> = {
   flashcards_reviewed: { icon: FlashIcon, tone: "bg-peach text-peach-fg" },
   upload_submitted: { icon: Upload04Icon, tone: "bg-lavender text-lavender-fg" },
   upload_approved: { icon: PencilEdit02Icon, tone: "bg-mint text-mint-fg" },
+  focus_completed: { icon: Timer02Icon, tone: "bg-teal text-teal-fg" },
 };
 
 type Ev = Awaited<ReturnType<typeof getMyLearning>>["events"][number];
@@ -35,6 +36,7 @@ function describe(e: Ev): { text: string; href: string | null } {
       href: e.ref_id && meta.attempt_id ? `/quiz/${e.ref_id}/results/${meta.attempt_id}` : null,
     };
     case "flashcards_reviewed": return { text: `Reviewed flashcards for ${t}`, href: e.ref_id && `/flashcards/${e.ref_id}` };
+    case "focus_completed": return { text: `Focused for ${(e.meta as { minutes?: number } | null)?.minutes ?? ""} minutes`, href: "/focus" };
     case "upload_submitted": return { text: `Submitted ${t}`, href: "/my-uploads" };
     default: return { text: `${t} was approved`, href: e.ref_id && `/materials/${e.ref_id}` };
   }
