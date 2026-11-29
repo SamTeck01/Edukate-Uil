@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { logActivity } from "@/features/activity/log";
 import { REPORT_REASONS } from "./labels";
 
 const uuid = z.string().uuid();
@@ -19,6 +20,7 @@ export async function recordProgress(materialId: string, page: number) {
   const { supabase, user } = await ctx(); if (!user) return;
   const { data: existing } = await supabase.from("material_progress").select("status").eq("student_id", user.id).eq("material_id", id.data).maybeSingle();
   const status = existing?.status === "completed" ? "completed" : p.data > 1 ? "in_progress" : existing?.status ?? "opened";
+  if (!existing) void logActivity(supabase, user.id, "material_opened", id.data);
   await supabase.from("material_progress").upsert(
     { student_id: user.id, material_id: id.data, last_page: p.data, last_accessed_at: new Date().toISOString(), status },
     { onConflict: "student_id,material_id" },
@@ -28,11 +30,13 @@ export async function recordProgress(materialId: string, page: number) {
 export async function setCompleted(materialId: string, done: boolean): Promise<{ ok: boolean }> {
   const id = uuid.safeParse(materialId); if (!id.success) return { ok: false };
   const { supabase, user } = await ctx(); if (!user) return { ok: false };
+  const { data: prev } = await supabase.from("material_progress").select("status").eq("student_id", user.id).eq("material_id", id.data).maybeSingle();
   const { error } = await supabase.from("material_progress").upsert(
     { student_id: user.id, material_id: id.data, status: done ? "completed" : "in_progress", completed_at: done ? new Date().toISOString() : null, last_accessed_at: new Date().toISOString() },
     { onConflict: "student_id,material_id" },
   );
-  revalidatePath("/dashboard");
+  if (!error && done && prev?.status !== "completed") await logActivity(supabase, user.id, "material_completed", id.data);
+  revalidatePath("/dashboard"); revalidatePath("/my-learning");
   return { ok: !error };
 }
 

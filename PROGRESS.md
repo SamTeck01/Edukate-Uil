@@ -53,7 +53,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] Sprint 3 founder walkthrough
 
 ## Sprint 4 — Learning system (Priority 4)
-- [ ] T4.1 S17 My Learning + progress tracking + revision list
+- [B] T4.1 S17 My Learning + progress tracking + revision list
 - [ ] T4.2 S18 Quiz history
 
 ## Sprint 5 — Supporting features (Priority 5)
@@ -74,7 +74,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] A2 Voice mode — Sprint 3
 - [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
 - [ ] A6 Study goals & reminders — Sprint 4/5
-- [ ] A8 Activity feed (with S17) — Sprint 4
+- [B] A8 Activity feed (with S17) — Sprint 4
 - [ ] A7 Scan a page (OCR) — Release 1.1 unless budget approved
 
 ## Decisions log
@@ -116,3 +116,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T3.2 — /buhari/materials/[id]?tab=summary (/buhari?material=&mode= redirects there). Standard + Simpler summaries generated once per material from its own chunks, stored in `ai_summaries` (migration 0008a; written only via `save_ai_summary()` RPC, first writer wins, all read the row). Page chips link to /materials/<id>?page=N (viewer reads ?page=). Not-ready states: processing / unsupported / failed (staff-only Retry). Left: "Exam focus" variant; Flashcards/Quiz buttons link to /my-learning until those screens exist. Fix: pdf.js worker path for the production server (ingest.ts + outputFileTracingIncludes).
 - 2026-11-29: T3.3 + A1/A3 — Ask tab: POST /api/buhari/ask streams text (embed query, match_chunks for ONE material, prompt demands "(p. N)" and the exact refusal). `chat_sessions`/`chat_messages` (own rows, RLS); latest session reloads, "New chat" is explicit, material name always shown, Change goes to /library. Guide me (hint / Next hint / Show answer); chips Summarise, Simplify, Key points, Flashcards/Quiz links (Save note not built). 50 questions per rolling 24 h enforced server-side. All models fail: "Buhari is busy" + Retry. Left: Simplify/Key points ask a chat question rather than saving a result.
 - 2026-11-29: Merged Buhari summary/ask (0008a) and flashcards/quiz (0009a). Security fix 0009b: quiz answer keys hidden from students (column grants), grading + saving via submit_quiz(), answers revealed only for own submitted attempt via quiz_answer_key(). Flashcards/Quiz buttons now link to /flashcards/<id> and /quiz/<id>. Dev note: this sandbox needs NODE_USE_ENV_PROXY=1 for server→NVIDIA calls.
+- 2026-11-29: T4.1 + A8 — /my-learning: stats (count-up), per-course bars (completed ÷ approved), continue list, revision list (due flashcards + missed quiz topics via quiz_attempt_answers.is_correct, no answer key needed + opened-not-finished), timeline. Migration 0011a `activity_events` (own-row RLS, insert-own/select-own only); events logged best-effort via features/activity/log.ts from recordProgress (first open), setCompleted, submitQuiz, rateCard (once/day/material), submitMaterial. upload_approved is allowed in the table but not written yet (staff cannot insert for another student under own-row RLS).

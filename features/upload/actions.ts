@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { logActivity } from "@/features/activity/log";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { deleteObject, signedPutUrl } from "@/lib/storage/r2";
@@ -93,6 +94,7 @@ export async function submitMaterial(input: { key: string; fileName: string; met
     revalidatePath("/admin/library"); revalidatePath("/library");
     after(() => ingestMaterial(supabase, data.id).then(() => undefined, () => undefined));
   }
+  await logActivity(supabase, user.id, "upload_submitted", data.id, { title: meta.title, status: isStaff ? "approved" : "pending" });
   revalidatePath("/my-uploads");
   revalidatePath("/profile");
   return { ok: true, id: data.id };
