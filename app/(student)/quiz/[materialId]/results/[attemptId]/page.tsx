@@ -22,9 +22,13 @@ export default async function ResultsPage({ params }: { params: Promise<{ materi
   // RLS: own attempts only.
   const { data: a } = await supabase.from("quiz_attempts").select("id, material_id, mode, total, correct, score_pct, materials(title, courses(code))").eq("id", ids.data.attemptId).eq("material_id", ids.data.materialId).maybeSingle();
   if (!a) notFound();
-  const { data: ans, error } = await supabase.from("quiz_attempt_answers").select("position, chosen_index, is_correct, quiz_questions(question, options, correct_index, explanation, topic, page)").eq("attempt_id", a.id).order("position");
-  if (error) throw new Error("Could not load your results");
-  const rows = (ans ?? []).flatMap((r) => (r.quiz_questions ? [{ ...r, q: r.quiz_questions, options: r.quiz_questions.options as string[] }] : []));
+  const [{ data: ans, error }, { data: keyRows, error: keyErr }] = await Promise.all([
+    supabase.from("quiz_attempt_answers").select("question_id, position, chosen_index, is_correct, quiz_questions(question, options, topic, page)").eq("attempt_id", a.id).order("position"),
+    supabase.rpc("quiz_answer_key", { p_attempt: a.id }), // answers + explanations only for the student's own submitted attempt
+  ]);
+  if (error || keyErr) throw new Error("Could not load your results");
+  const key = new Map((keyRows ?? []).map((k) => [k.question_id, k]));
+  const rows = (ans ?? []).flatMap((r) => (r.quiz_questions ? [{ ...r, q: { ...r.quiz_questions, correct_index: key.get(r.question_id)?.correct_index ?? -1, explanation: key.get(r.question_id)?.explanation ?? "" }, options: r.quiz_questions.options as string[] }] : []));
   const wrong = rows.filter((r) => !r.is_correct);
   const topics = new Map<string, number | null>();
   for (const r of wrong) if (!topics.has(r.q.topic)) topics.set(r.q.topic, r.q.page);

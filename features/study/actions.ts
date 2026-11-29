@@ -5,7 +5,7 @@ import { generate, type Chat, type GeneratedCard, type GeneratedQuestion } from 
 import { getStaff } from "@/lib/supabase/staff";
 import { streamChat } from "@/lib/ai/provider";
 import { NEW_CARD, RATINGS, schedule, type Rating } from "@/lib/study/sm2";
-import { QUIZ_MODES, scoreAnswers } from "@/lib/study/quiz";
+import { QUIZ_MODES } from "@/lib/study/quiz";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 const uuid = z.string().uuid();
@@ -95,15 +95,13 @@ export async function submitQuiz(input: z.infer<typeof submitSchema>): Promise<R
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: "Please sign in again." };
-  const { data: qs } = await supabase.from("quiz_questions").select("id, correct_index").eq("material_id", materialId).in("id", answers.map((a) => a.questionId));
-  if (!qs || qs.length !== answers.length) return { ok: false, error: "Those questions are no longer available. Please retake the quiz." };
-  const key = new Map(qs.map((q) => [q.id, q.correct_index]));
-  const s = scoreAnswers(answers.map((a) => ({ questionId: a.questionId, chosen: a.chosen, correctIndex: key.get(a.questionId)! })));
-  const { data: att, error } = await supabase.from("quiz_attempts").insert({ student_id: user.id, material_id: materialId, mode, total: s.total, correct: s.correct, score_pct: s.pct }).select("id").single();
-  if (error || !att) return { ok: false, error: "Could not save your result. Please try again." };
-  const { error: e2 } = await supabase.from("quiz_attempt_answers").insert(answers.map((a, i) => ({
-    attempt_id: att.id, question_id: a.questionId, position: i, chosen_index: a.chosen, is_correct: a.chosen !== null && a.chosen === key.get(a.questionId),
-  })));
-  if (e2) { await supabase.from("quiz_attempts").delete().eq("id", att.id).then(() => null, () => null); return { ok: false, error: "Could not save your result. Please try again." }; }
-  return { ok: true, attemptId: att.id };
+  // Graded and saved by the database so students never see the answer key and can't write their own score.
+  const { data: attemptId, error } = await supabase.rpc("submit_quiz", {
+    p_material: materialId, p_mode: mode,
+    p_answers: answers.map((a) => ({ questionId: a.questionId, chosen: a.chosen })),
+  });
+  if (error || !attemptId) {
+    return { ok: false, error: error?.message.includes("questions changed") ? "Those questions are no longer available. Please retake the quiz." : "Could not save your result. Please try again." };
+  }
+  return { ok: true, attemptId };
 }

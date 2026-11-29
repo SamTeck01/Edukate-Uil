@@ -806,6 +806,8 @@ export type Database = {
       }
       is_staff: { Args: never; Returns: boolean }
       material_by_hash: { Args: { p_hash: string }; Returns: { id: string | null; title: string | null; status: Database["public"]["Enums"]["material_status"]; visible: boolean }[] }
+      submit_quiz: { Args: { p_material: string; p_mode: string; p_answers: Json }; Returns: string }
+      quiz_answer_key: { Args: { p_attempt: string }; Returns: { question_id: string; correct_index: number; explanation: string }[] }
       material_contributor: { Args: { p_material: string }; Returns: string | null }
       library_sessions: { Args: never; Returns: { academic_session: string }[] }
       search_materials: {
