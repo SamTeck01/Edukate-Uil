@@ -1,9 +1,12 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { SparklesIcon } from "@hugeicons/core-free-icons";
-import { EmptyState } from "@/components/ui/empty-state";
+import { createClient } from "@/lib/supabase/server";
+import { getBuhariHome } from "@/features/buhari/home-queries";
+import { BuhariHome } from "@/features/buhari/home";
 
-// Home placeholder until T3.1 (S12). /buhari?material=…&mode=… forwards to the material's Buhari screen.
+export const metadata = { title: "Ask Buhari — edukate" };
+
+// Buhari home (S12). /buhari?material=…&mode=… forwards to the material's Buhari screen.
 export default async function Page({ searchParams }: { searchParams: Promise<{ material?: string; mode?: string }> }) {
   const sp = await searchParams;
   const id = z.string().uuid().safeParse(sp.material);
@@ -13,10 +16,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
     if (sp.mode === "quiz") redirect(`/quiz/${id.data}`);
     redirect(`/materials/${id.data}`);
   }
-  return (
-    <>
-      <h1 className="mb-4 text-[28px] font-medium tracking-[-0.03em]">Ask Buhari</h1>
-      <EmptyState icon={SparklesIcon} title="Not built yet" description="This section arrives in a later release." action={{ label: "Back to Home", href: "/dashboard" }} />
-    </>
-  );
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { recent, chats } = await getBuhariHome(user.id);
+  return <BuhariHome recent={recent} chats={chats} />;
 }
