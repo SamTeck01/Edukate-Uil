@@ -73,7 +73,7 @@ export function Deck({ materialId, label, cards, states: initial, dueIds }: Prop
     <div>
       <div className="flex items-center justify-between text-sm"><span className="font-semibold">Card {pos + 1} of {queue.length}</span><span className="text-text-2">{queue.length - pos - 1} left</span></div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Deck progress">
-        <div className="h-full rounded-full bg-lime transition-[width] duration-300" style={{ width: `${pct}%` }} />
+        <div className="h-full origin-left rounded-full bg-lime transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct / 100})` }} />
       </div>
 
       <button type="button" onClick={() => setFlipped((f) => !f)} aria-label={flipped ? "Show question" : "Reveal answer"}

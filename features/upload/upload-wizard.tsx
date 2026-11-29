@@ -119,8 +119,8 @@ export function UploadWizard({ courses, presetCourse, staff }: { courses: Course
               {mb(f.file.size)} · {f.status === "uploading" ? `uploading ${f.progress}%` : f.status === "uploaded" ? "uploaded" : f.error}
             </p>
             {f.status === "uploading" && (
-              <div role="progressbar" aria-label="Upload progress" aria-valuenow={f.progress} aria-valuemin={0} aria-valuemax={100} className="mt-1.5 h-1.5 rounded-md bg-mist">
-                <div className="h-1.5 rounded-md bg-lime transition-[width] duration-[var(--dur-fast)]" style={{ width: `${f.progress}%` }} />
+              <div role="progressbar" aria-label="Upload progress" aria-valuenow={f.progress} aria-valuemin={0} aria-valuemax={100} className="mt-1.5 h-1.5 overflow-hidden rounded-md bg-mist">
+                <div className="h-1.5 origin-left rounded-md bg-lime transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${f.progress / 100})` }} />
               </div>
             )}
           </div>
