@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
@@ -9,7 +10,10 @@ import { NAV_ITEMS, activeSection } from "./nav-items";
 
 /** Desktop (≥1024px) sidebar built from the same nav items and active style. */
 export function Sidebar() {
-  const active = activeSection(usePathname());
+  const pathname = usePathname();
+  const [pending, setPending] = useState<string | null>(null);
+  useEffect(() => setPending(null), [pathname]);
+  const active = pending ?? activeSection(pathname);
   return (
     <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-8 p-5 lg:flex">
       <Link href="/dashboard" className="flex items-center gap-2 px-2 pt-2">
@@ -24,6 +28,7 @@ export function Sidebar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) setPending(item.href); }}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "relative flex h-12 items-center gap-3 rounded-full pl-1.5 pr-4 font-semibold",

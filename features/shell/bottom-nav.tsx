@@ -1,19 +1,24 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, activeSection } from "./nav-items";
 
-const SLIDE = { duration: 0.3, ease: [0.65, 0, 0.35, 1] as const };
+const SLIDE = { duration: 0.24, ease: [0.23, 1, 0.32, 1] as const };
 
 /**
  * Floating pill nav (mobile/tablet). The active dark pill slides to the tapped tab (layoutId "nav-pill"),
  * and the active item shows its label — so the current section isn't shown by colour alone.
  */
 export function BottomNav() {
-  const active = activeSection(usePathname());
+  const pathname = usePathname();
+  // Move the pill the instant a tab is tapped instead of waiting for the next page to render.
+  const [pending, setPending] = useState<string | null>(null);
+  useEffect(() => setPending(null), [pathname]);
+  const active = pending ?? activeSection(pathname);
   return (
     <nav aria-label="Main" className="fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 lg:hidden">
       <ul className="flex max-w-full items-center gap-1.5 rounded-full border border-white bg-white/80 p-1.5 shadow-[0_16px_36px_-16px_rgba(29,33,26,0.35)] backdrop-blur-md">
@@ -23,6 +28,7 @@ export function BottomNav() {
             <motion.li key={item.href} layout transition={SLIDE}>
               <Link
                 href={item.href}
+                onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) setPending(item.href); }}
                 aria-current={isActive ? "page" : undefined}
                 aria-label={isActive ? undefined : item.label}
                 className={cn("relative flex h-12 items-center rounded-full", isActive ? "gap-2 pl-1.5 pr-4 text-sm font-semibold text-white" : "w-12 justify-center", !isActive && ("buhari" in item ? "bg-lime" : "bg-white"))}
