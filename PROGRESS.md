@@ -73,7 +73,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
 - [ ] A4 Spaced-repetition flashcards (with S15) — Sprint 3
 - [B] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
-- [ ] A2 Voice mode — Sprint 3
+- [B] A2 Voice mode — Sprint 3
 - [B] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
 - [B] A6 Study goals & reminders — Sprint 4/5
 - [B] A8 Activity feed (with S17) — Sprint 4
