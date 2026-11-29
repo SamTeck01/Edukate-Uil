@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { resolveAvatarUrl } from "@/lib/storage/avatar-url";
 import { BackHeader } from "@/features/profile/back-header";
 import { EditProfileForm } from "@/features/profile/edit-form";
 
@@ -17,7 +18,7 @@ export default async function EditProfilePage() {
   return (
     <>
       <BackHeader title="Edit profile" />
-      <EditProfileForm userId={user.id} fullName={p.full_name} avatarUrl={p.avatar_url} departmentId={p.department_id} level={p.level} departments={departments} />
+      <EditProfileForm userId={user.id} fullName={p.full_name} avatarUrl={await resolveAvatarUrl(p.avatar_url)} departmentId={p.department_id} level={p.level} departments={departments} />
     </>
   );
 }

@@ -62,7 +62,7 @@ test.describe("S19 profile", () => {
     await expect(page.getByRole("button", { name: "Change photo" })).toBeVisible();
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText("Profile updated")).toBeVisible();
-    await expect(page.locator('a[aria-label="Change profile picture"] img')).toHaveAttribute("src", /\/storage\/v1\/object\/public\/avatars\//);
+    await expect(page.locator('a[aria-label="Change profile picture"] img')).toHaveAttribute("src", /r2\.cloudflarestorage\.com\/.*\/avatars\//);
   });
 
   test("update courses from profile", async ({ page }) => {

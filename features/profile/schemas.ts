@@ -2,8 +2,7 @@ import { z } from "zod";
 import { passwordSchema } from "@/features/auth/schemas";
 import { profileStepSchema } from "@/features/onboarding/schemas";
 
-export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
-export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+export { AVATAR_TYPES, AVATAR_MAX_BYTES } from "@/lib/storage/avatar";
 
 /** Name, department, level — role is deliberately absent (never editable by students). */
 export const profileEditSchema = profileStepSchema.extend({

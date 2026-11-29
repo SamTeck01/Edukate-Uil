@@ -5,6 +5,7 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { CountUp } from "@/components/ui/count-up";
 import { createClient } from "@/lib/supabase/server";
+import { resolveAvatarUrl } from "@/lib/storage/avatar-url";
 import { logOut } from "@/features/profile/actions";
 import { Avatar } from "@/features/profile/avatar";
 import { getProfilePage } from "@/features/profile/queries";
@@ -32,7 +33,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
       <div className={`${card} mt-4 flex items-center gap-3.5 !rounded-[26px] p-[18px]`}>
         <Link href="/profile/edit" aria-label="Change profile picture" className="relative shrink-0">
-          <Avatar name={p.full_name} url={p.avatar_url} size={72} />
+          <Avatar name={p.full_name} url={await resolveAvatarUrl(p.avatar_url)} size={72} />
           <span className="absolute -bottom-0.5 -right-0.5 flex size-7 items-center justify-center rounded-full border-[3px] border-white bg-ink text-white"><Icon icon={UserEdit01Icon} size={13} /></span>
         </Link>
         <div className="min-w-0 flex-1">
