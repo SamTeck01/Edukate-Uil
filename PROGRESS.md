@@ -44,8 +44,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] T3.1 S12 Buhari home
 - [ ] T3.2 S13 AI summary (+ simplified explanations)
 - [ ] T3.3 S14 Ask Buhari about a material
-- [ ] T3.4 S15 Flashcards
-- [ ] T3.5 S16 Quiz + results
+- [B] T3.4 S15 Flashcards
+- [B] T3.5 S16 Quiz + results
 - [ ] Sprint 3 founder walkthrough
 
 ## Sprint 4 — Learning system (Priority 4)
@@ -63,7 +63,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] Final: full core-journey test on mobile + global acceptance criteria audit
 
 ## Added features (spec: docs/spec/s25-added-features.md)
-- [ ] A4 Spaced-repetition flashcards (with S15) — Sprint 3
+- [B] A4 Spaced-repetition flashcards (with S15) — Sprint 3
 - [ ] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
 - [ ] A2 Voice mode — Sprint 3
 - [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
@@ -105,3 +105,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: FOUNDER DECISION — Buhari AI: streaming + stored results + provider fallback chain (NVIDIA free Nemotron 3 Ultra → Mistral Large 4 → Hugging Face → optional cheap paid safety net with spend cap). Quick grounding test: Nemotron + Mistral cited pages and refused off-material questions in 2–4 s; Kimi too slow (45–60 s), excluded. Before launch: check NVIDIA free-tier production terms; get own NVIDIA key (build.nvidia.com); compare current Haiku vs Gemini Flash prices for the safety net.
 - 2026-11-29: T2.9 — /admin/library: all materials (staff), search/course/type/status/verified filters, 20 per page; edit metadata, Verified + Download toggles, replace file (re-validated, same row, old R2 object deleted), soft delete (admin only; migration 0007a adds deleted_at/deleted_by, mat_read hides deleted rows from non-staff, search_materials + material_by_hash skip them), staff upload at /admin/library/upload reuses the wizard and submitMaterial sets `approved` when the server-read role is staff. Every write is a server action re-checking staff and writing audit_log. NOTE: R2 CORS only allows localhost:3000, so browser upload e2e must run on port 3000.
 - 2026-11-29: T3.0 — ingestion built. Migration 0002a: `material_chunks` (halfvec(2048) + HNSW; NVIDIA nemotron-3.5-embed-1b returns 2048 dims, over the 2000 limit of `vector` indexes), `materials.ingest_status/ingest_error/ingested_at`, staff-only SECURITY DEFINER `replace_material_chunks` / `set_ingest_status` (no service-role key in the app), invoker `match_chunks(material, query, k)` scoped to ONE material. `lib/ai/` = plain-fetch NVIDIA provider (embed 20 s, chat first-token 8 s, model fallback from AI_CHAT_MODELS: nemotron-3-ultra-550b-a55b → mistral-large-4-1t-a52b), chunker (~800 tok, page-tagged, no cross-page), ingest. Runs via `after()` on approve + staff upload; admin `reindexMaterial` / `reindexPending` actions + POST /api/admin/reindex backfill. Integration test `pnpm test:int` passed against real NVIDIA. Left: no OCR (scanned → unsupported), no Re-index button in admin UI yet, replace-file in /admin/library does not re-trigger ingestion, NVIDIA_API_KEY must be set in Vercel, chat streaming path not exercised until T3.1.
+- 2026-11-29: T3.4 + A4 — /flashcards/<materialId>. Deck generated once per material by Buhari from its chunks (Zod-validated JSON, page snapped to a real chunk page, 1 retry), stored in `flashcards` and shared; seeding via SECURITY DEFINER `save_flashcards` only when the deck is empty, replacing is staff-only. Per-student SM-2 in `flashcard_reviews` (Again = 10 min and requeued in the same session). Due = never reviewed or due_at <= now; dashboard shows "N flashcards due today". Migration 0009a (also quiz tables). Not yet live-tested against the real model.
+- 2026-11-29: T3.5 — /quiz/<materialId> (Short 5 / Standard 10, random from a 10-question pool) and /quiz/<materialId>/results/<attemptId>. Scored server-side from the stored key (key not sent to the browser before submit); each submit = a separate quiz_attempts row (own rows only). Dashboard Quizzes taken / Avg. score now real. Material page honours ?page=N. The /buhari?mode=flashcards|quiz links should redirect to /flashcards/<id> and /quiz/<id>.

@@ -99,6 +99,12 @@ export default async function DashboardPage() {
         )}
       </Section>
 
+      {d.flashcardsDue.count > 0 && d.flashcardsDue.materialId && (
+        <Link href={`/flashcards/${d.flashcardsDue.materialId}`} className={`${card} mt-4 flex min-h-14 items-center justify-between p-4 font-semibold`}>
+          <span>{d.flashcardsDue.count} flashcard{d.flashcardsDue.count > 1 ? "s" : ""} due today</span><span className="text-success">Review</span>
+        </Link>
+      )}
+
       {/* Progress */}
       <Section title="Your progress">
         <div className={`${card} p-[18px]`}>

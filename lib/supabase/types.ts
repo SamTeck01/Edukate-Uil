@@ -491,6 +491,226 @@ export type Database = {
           },
         ]
       }
+      flashcards: {
+        Row: {
+          id: string
+          material_id: string
+          position: number
+          front: string
+          back: string
+          page: number | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          material_id: string
+          position: number
+          front: string
+          back: string
+          page?: number | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          material_id?: string
+          position?: number
+          front?: string
+          back?: string
+          page?: number | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "flashcards_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          id: string
+          material_id: string
+          position: number
+          question: string
+          options: Json
+          correct_index: number
+          explanation: string
+          topic: string
+          page: number | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          material_id: string
+          position: number
+          question: string
+          options: Json
+          correct_index: number
+          explanation: string
+          topic: string
+          page?: number | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          material_id?: string
+          position?: number
+          question?: string
+          options?: Json
+          correct_index?: number
+          explanation?: string
+          topic?: string
+          page?: number | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_questions_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      flashcard_reviews: {
+        Row: {
+          card_id: string
+          student_id: string
+          ease: number
+          interval_days: number
+          reps: number
+          due_at: string
+          last_rating: string
+          updated_at: string
+        }
+        Insert: {
+          card_id: string
+          student_id: string
+          ease?: number
+          interval_days?: number
+          reps?: number
+          due_at?: string
+          last_rating: string
+          updated_at?: string
+        }
+        Update: {
+          card_id?: string
+          student_id?: string
+          ease?: number
+          interval_days?: number
+          reps?: number
+          due_at?: string
+          last_rating?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "flashcard_reviews_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "flashcards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "flashcard_reviews_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_attempts: {
+        Row: {
+          id: string
+          student_id: string
+          material_id: string
+          mode: string
+          total: number
+          correct: number
+          score_pct: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          student_id: string
+          material_id: string
+          mode: string
+          total: number
+          correct: number
+          score_pct: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          student_id?: string
+          material_id?: string
+          mode?: string
+          total?: number
+          correct?: number
+          score_pct?: number
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_attempt_answers: {
+        Row: {
+          attempt_id: string
+          question_id: string
+          position: number
+          chosen_index: number | null
+          is_correct: boolean
+        }
+        Insert: {
+          attempt_id: string
+          question_id: string
+          position: number
+          chosen_index?: number | null
+          is_correct: boolean
+        }
+        Update: {
+          attempt_id?: string
+          question_id?: string
+          position?: number
+          chosen_index?: number | null
+          is_correct?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempt_answers_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempt_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_settings: {
         Row: {
           buhari_mode: string
@@ -543,6 +763,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      save_flashcards: {
+        Args: { p_cards: Json; p_material: string; p_replace?: boolean }
+        Returns: number
+      }
+      save_quiz_questions: {
+        Args: { p_material: string; p_questions: Json; p_replace?: boolean }
+        Returns: number
+      }
       replace_material_chunks: {
         Args: { p_append?: boolean; p_chunks: Json; p_material: string }
         Returns: number

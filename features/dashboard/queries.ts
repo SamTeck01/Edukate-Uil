@@ -32,6 +32,15 @@ export async function getDashboard(userId: string) {
     newMaterials = latest.data;
   }
 
+  const [attemptsRes, dueRes] = await Promise.all([
+    supabase.from("quiz_attempts").select("score_pct").eq("student_id", userId),
+    supabase.from("flashcard_reviews").select("flashcards(material_id)").eq("student_id", userId).lte("due_at", new Date().toISOString()),
+  ]);
+  if (attemptsRes.error || dueRes.error) throw new Error("Could not load your dashboard");
+  const attempts = attemptsRes.data;
+  const averageScore = attempts.length ? Math.round(attempts.reduce((n, a) => n + a.score_pct, 0) / attempts.length) : null;
+  const dueRows = dueRes.data.flatMap((r) => (r.flashcards ? [r.flashcards.material_id] : []));
+
   const all = completedRes.data ?? [];
   const completed = all.filter((p) => p.status === "completed").length;
 
@@ -40,7 +49,7 @@ export async function getDashboard(userId: string) {
     courses: courses.map((c) => ({ ...c, materialCount: counts.get(c.id) ?? 0 })),
     continueLearning: (progressRes.data ?? []).filter((p) => p.materials),
     newMaterials,
-    // Quizzes arrive in Sprint 3 (S16); until then these are real zeros, shown as such.
-    stats: { started: all.length, completed, quizzesTaken: 0, averageScore: null as number | null },
+    stats: { started: all.length, completed, quizzesTaken: attempts.length, averageScore },
+    flashcardsDue: { count: dueRows.length, materialId: dueRows[0] ?? null },
   };
 }

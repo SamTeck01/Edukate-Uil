@@ -332,3 +332,9 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
   .thinking { animation: none; }
   details.faq .faq-icon { transition: none; }
 }
+
+/* Quiz: question slide + confirm sheet (docs/MOTION.md) */
+@keyframes q-next { from { opacity: 0; transform: translateX(24px); } }
+@keyframes q-prev { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes ring-sweep { from { stroke-dashoffset: var(--ring-len); } }
