@@ -8,6 +8,6 @@ export const ADMIN_MODULES = [
   { id: "A-04", slug: "courses", href: "/admin/courses", label: "Courses", icon: BookOpen02Icon, built: true, blurb: "Departments, courses, bulk import and exam timetable." },
   { id: "A-05", slug: "reports", href: "/admin/reports", label: "Reports", icon: FlagIcon, built: true, blurb: "Material reports and flagged Buhari answers." },
   { id: "A-06", slug: "students", href: "/admin/students", label: "Students", icon: UserMultiple02Icon, built: true, blurb: "Search students, suspend, change roles." },
-  { id: "A-07", slug: "announcements", href: "/admin/announcements", label: "Announcements", icon: Megaphone01Icon, built: false, blurb: "Compose and schedule announcements." },
-  { id: "A-08", slug: "buhari", href: "/admin/buhari", label: "Buhari health", icon: Analytics01Icon, built: false, blurb: "Questions per day, flagged answers and AI cost." },
+  { id: "A-07", slug: "announcements", href: "/admin/announcements", label: "Announcements", icon: Megaphone01Icon, built: true, blurb: "Compose and schedule announcements." },
+  { id: "A-08", slug: "buhari", href: "/admin/buhari", label: "Buhari health", icon: Analytics01Icon, built: true, blurb: "Questions per day, flagged answers and AI cost." },
 ] as const;

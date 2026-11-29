@@ -37,6 +37,12 @@ export type Database = {
         Update: never
         Relationships: []
       }
+      announcements: {
+        Row: { archived_at: string | null; audience: string; body: string; created_at: string; created_by: string; department_id: string | null; id: string; level: number | null; recipients: number; scheduled_for: string | null; sent_at: string | null; status: string; title: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       notifications: {
         Row: { body: string; created_at: string; id: string; link: string | null; read_at: string | null; title: string; type: string; user_id: string }
         Insert: { body?: string; created_at?: string; id?: string; link?: string | null; read_at?: string | null; title: string; type: string; user_id: string }
@@ -857,6 +863,11 @@ export type Database = {
       is_staff: { Args: never; Returns: boolean }
       is_admin: { Args: never; Returns: boolean }
       admin_overview: { Args: never; Returns: Json }
+      admin_buhari_health: { Args: never; Returns: Json }
+      admin_unindexed_materials: { Args: never; Returns: { id: string; title: string; course_code: string; ingest_status: string; ingest_error: string | null }[] }
+      create_announcement: { Args: { p_title: string; p_body: string; p_audience: string; p_department: string | null; p_level: number | null; p_scheduled: string | null }; Returns: Json }
+      archive_announcement: { Args: { p_id: string }; Returns: undefined }
+      deliver_due_announcements: { Args: never; Returns: number }
       admin_reports: { Args: { p_status?: string; p_kind?: string }; Returns: { kind: string; id: string; material_id: string | null; material_title: string | null; reporter_id: string | null; reporter_name: string | null; reason: string; details: string | null; resolved: boolean; resolution_note: string | null; created_at: string }[] }
       resolve_report: { Args: { p_kind: string; p_id: string; p_note: string }; Returns: undefined }
       admin_students: { Args: { p_q?: string; p_dept?: string | null; p_level?: number | null; p_limit?: number; p_offset?: number }; Returns: { id: string; full_name: string; email: string; email_confirmed: boolean; department: string | null; level: number | null; role: Database["public"]["Enums"]["user_role"]; joined_at: string; suspended_at: string | null; uploads: number; reports: number; total: number }[] }
