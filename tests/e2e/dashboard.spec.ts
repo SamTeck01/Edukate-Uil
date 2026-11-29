@@ -35,10 +35,11 @@ test.describe("S06 dashboard", () => {
 
   test("with real activity: course card count, continue learning, new materials, stats", async ({ page, context, baseURL }) => {
     const { sb, userId, dept, course } = await chem();
-    const { data: mat } = await sb.from("materials").select("id, title").eq("course_id", course).eq("status", "approved").not("page_count", "is", null).limit(1).maybeSingle();
+    const { data: mat } = await sb.from("materials").select("id, title, page_count").eq("course_id", course).eq("status", "approved").not("page_count", "is", null).limit(1).maybeSingle();
     test.skip(!mat, "needs an approved CHM 101 material with a page count (test fixture)");
     await setStudentState({ onboarded: true, departmentId: dept, level: 100, courseIds: [course] });
-    await sb.from("material_progress").upsert({ student_id: userId, material_id: mat!.id, status: "in_progress", last_page: 5, last_accessed_at: new Date().toISOString() });
+    const lastPage = Math.max(1, Math.floor(mat!.page_count! / 4));
+    await sb.from("material_progress").upsert({ student_id: userId, material_id: mat!.id, status: "in_progress", last_page: lastPage, last_accessed_at: new Date().toISOString() });
     await signIn(context, baseURL!);
     await page.goto("/dashboard");
 
@@ -48,8 +49,8 @@ test.describe("S06 dashboard", () => {
 
     const cont = page.locator("section", { has: page.getByRole("heading", { name: "Continue learning" }) });
     await expect(cont).toContainText(mat!.title);
-    await expect(cont).toContainText("page 5 of");
-    await expect(cont.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "25");
+    await expect(cont).toContainText(`page ${lastPage} of ${mat!.page_count}`);
+    await expect(cont.getByRole("progressbar")).toHaveAttribute("aria-valuenow", String(Math.round((lastPage / mat!.page_count!) * 100)));
     await expect(cont.getByRole("link", { name: "Continue" })).toHaveAttribute("href", `/materials/${mat!.id}`);
 
     const fresh = page.locator("section", { has: page.getByRole("heading", { name: "New in your courses" }) });

@@ -391,6 +391,7 @@ export type Database = {
         }[]
       }
       is_staff: { Args: never; Returns: boolean }
+      material_contributor: { Args: { p_material: string }; Returns: string | null }
       library_sessions: { Args: never; Returns: { academic_session: string }[] }
       search_materials: {
         Args: {

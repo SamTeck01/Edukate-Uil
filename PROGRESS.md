@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T2.3 (Sprint 0–1 + T2.1–T2.2 built, awaiting QA + founder walkthrough)
+**Current ticket:** T2.4 (Sprint 0–1 + T2.1–T2.3 built, awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -30,7 +30,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 2 — Academic library (Priority 2)
 - [B] T2.1 S07 Library + search + filters
 - [B] T2.2 S08 Course page
-- [ ] T2.3 S09 Material details + PDF viewer
+- [B] T2.3 S09 Material details + PDF viewer
 - [ ] T2.4 S10 Upload + duplicate detection
 - [ ] T2.5 S11 My Uploads
 - [ ] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
@@ -91,3 +91,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-28: T2.1 — search via Postgres function `search_materials` (migrations 0001c + 0001d): full-text + course-code without spaces + strict trigram similarity (typos OK, multi-word queries must mostly match). All state in the URL (q, dept, level, sem, course, type, session, sort, n) so Back restores it. Load more in steps of 20, capped at 100. No `loading.tsx` for /library: it made same-page navigations hang in Next 15.5 — results dim while loading instead.
 - 2026-11-28: FOUNDER DECISIONS — Cloudflare: keep old resources (Workers edukate-uil, physci-hub-api; R2 physci-materials; D1 physci-db) untouched for now. File storage moves to **Cloudflare R2** for materials AND avatars (new bucket, signed URLs from our server; Supabase keeps auth/DB/RLS). Do this in T2.4 Upload, and move the T1.7 avatar upload from Supabase Storage to R2 then. Hosting: **Vercel**, with edukate-uil.com DNS on Cloudflare. Needs an R2 API token (S3 access key) — ask via secure form when starting T2.4.
 - 2026-11-29: T2.2 — course page at /courses/<CODE> (no spaces, case-insensitive). Search + type tabs filter on the page; categories only when non-empty; In-my-courses toggle (optimistic, toast). Left out until built: exam countdown row (A9), Download button (comes with R2 storage in T2.3/T2.4). Founder asked to delete the client-created Supabase project "Edukate-Uil" (vusghdvjlqpbifbwiqkb) — the connector can't delete projects; founder to do it in the dashboard.
+- 2026-11-29: Cloudflare R2 set up — new private bucket `edukate-materials` (WEUR) with CORS for localhost:3000 + edukate-uil.com; account API token "edukate-app-r2" scoped to that bucket only (object read/write). Keys are in .env.local (gitignored) as R2_*; ADD THE SAME R2_* VARS IN VERCEL. Old Cloudflare resources untouched.
+- 2026-11-29: T2.3 — viewer (react-pdf + pdfjs-dist, one page rendered at a time; zoom 75–250 %, page input, arrows/keys, full screen), last page saved (debounced) and resumed. Files served only through /api/materials/:id/file → RLS check → 10-min signed R2 URL (download also needs download_allowed). Mark completed, one useful vote per student (PK), report dialog, share (native share / copy). Contributor shows first name only via `material_contributor()` (migration 0001e). Summarise/Flashcards/Quiz/Ask link to /buhari?material=… (Sprint 3). Deps: react-pdf + pdfjs-dist (stack's chosen viewer), aws4fetch (tiny S3 signer for R2).

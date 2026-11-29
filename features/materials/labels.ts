@@ -11,3 +11,6 @@ export const MATERIAL_TYPE: Record<Enums<"material_type">, { label: string; icon
 };
 
 export const PROGRESS_LABEL = { opened: "Opened", in_progress: "In progress", completed: "Completed" } as const;
+
+// Kept here (not in actions.ts): "use server" files may only export async functions.
+export const REPORT_REASONS = ["Wrong course or details", "Poor quality or unreadable", "Duplicate", "Copyright concern", "Inappropriate content", "Other"] as const;
