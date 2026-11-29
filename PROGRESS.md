@@ -60,10 +60,10 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 
 ## Sprint 5 — Supporting features (Priority 5)
 - [B] T5.1 S20 Notifications
-- [ ] T5.2 S21 Community
+- [B] T5.2 S21 Community
 - [B] T5.3 S22 Feedback and reporting
 - [B] T5.4 S23 Settings
-- [ ] T5.5 S24 Access denied + error pages
+- [B] T5.5 S24 Access denied + error pages
 - [ ] T5.6 A-01 Admin overview, A-05 Reports inbox, A-06 Students
 - [ ] T5.7 A-07 Announcements, A-08 Buhari health
 - [ ] Final: full core-journey test on mobile + global acceptance criteria audit
@@ -121,3 +121,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T3.1 — /buhari home: orb + headline, "Continue with" (material_progress), Recent chats (chat_sessions, one per material, link to ?tab=ask), debounced search_materials picker, Summary/Ask/Flashcards/Quiz tiles disabled until a material is chosen; copy says per-material, not a general chatbot; empty state; ?material=&mode= redirects kept. No schema change. Left: no suggested-prompt chips or general chat input by design.
 - 2026-11-29: T4.2 — /quiz-history: own attempts newest first (course, material, mode, score, date) linking to results pages, client-state course filter, per-material best/latest/delta, last-10 sparkline, empty state. No schema change; RLS checked in e2e as a second account.
 - 2026-11-29: T4.1 + A8 — /my-learning: stats (count-up), per-course bars (completed ÷ approved), continue list, revision list (due flashcards + missed quiz topics via quiz_attempt_answers.is_correct, no answer key needed + opened-not-finished), timeline. Migration 0011a `activity_events` (own-row RLS, insert-own/select-own only); events logged best-effort via features/activity/log.ts from recordProgress (first open), setCompleted, submitQuiz, rateCard (once/day/material), submitMaterial. upload_approved is allowed in the table but not written yet (staff cannot insert for another student under own-row RLS).
+- 2026-11-29: T5.2 — /community: intro, focus areas + "two sessions per month", rules, "Join the community" -> NEXT_PUBLIC_COMMUNITY_URL (new tab, noopener). Env unset => honest "Community link coming soon" card, never a self-link. Left out of artboard: member counts/recent posts/session dates (no real data); "[WhatsApp/Telegram]" placeholder not shown. Needs the real URL set in env.
+- 2026-11-29: T5.5 — shared StatusPage/AccessDenied (features/errors) used by /admin for students; app/not-found, (student)/not-found (keeps nav), app/error + global-error with retry + home link; no technical details. No offline page (spec doesn't ask).
