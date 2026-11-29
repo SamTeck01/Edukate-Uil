@@ -396,3 +396,6 @@ h1 .hero-in { animation: word-in 640ms var(--ease-out) both; }
   .msg-fly, .typing-dot, .caret, .send-press, .orb-breathe { animation: none; }
   h1 .hero-in { animation: fade var(--dur-base) linear both; filter: none; }
 }
+@keyframes focus-dot { 50% { opacity: 0.3; } }
+.focus-dot { animation: focus-dot 1s steps(2, jump-none) infinite; }
+@media (prefers-reduced-motion: reduce) { .focus-dot { animation: none; } }

@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
-  ArrowRight01Icon, Book02Icon, CloudUploadIcon, Key01Icon, Logout03Icon, School01Icon, Settings02Icon, UserEdit01Icon,
-} from "@hugeicons/core-free-icons";
+  ArrowRight01Icon, Book02Icon, CloudUploadIcon, Key01Icon, Logout03Icon, School01Icon, Settings02Icon, UserEdit01Icon, Calendar03Icon, Timer02Icon, Target02Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { CountUp } from "@/components/ui/count-up";
 import { createClient } from "@/lib/supabase/server";
@@ -58,6 +57,13 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         <Row href="/profile/edit#departmentId" icon={School01Icon} tone="bg-teal text-teal-fg" title="Department & level" sub={[p.departments?.name, p.level].filter(Boolean).join(" · ") || "Not set"} />
         <Row href="/profile/courses" icon={Book02Icon} tone="bg-mint text-mint-fg" title="My courses" sub={d.courseCodes.length ? d.courseCodes.join(", ") : "No courses yet — add some"} />
         <Row href="/my-uploads" icon={CloudUploadIcon} tone="bg-peach text-peach-fg" title="My uploads" sub={d.needsCorrection ? `${d.needsCorrection} need${d.needsCorrection === 1 ? "s" : ""} correction` : d.uploads ? `${d.uploads} upload${d.uploads === 1 ? "" : "s"}` : "Nothing uploaded yet"} alert={d.needsCorrection > 0} last />
+      </ul>
+
+      <h2 className="mb-2.5 mt-[22px] text-base font-semibold text-text-2">Study tools</h2>
+      <ul className={`${card} px-3.5 py-1`}>
+        <Row href="/exams" icon={Calendar03Icon} tone="bg-danger-soft text-[#C2453F]" title="Exam dates" sub="Countdown on your dashboard" />
+        <Row href="/focus" icon={Timer02Icon} tone="bg-mint text-mint-fg" title="Focus timer" sub="Timed study sessions" />
+        <Row href="/settings#goal" icon={Target02Icon} tone="bg-teal text-teal-fg" title="Weekly goal" sub="Set how much to study each week" last />
       </ul>
 
       <h2 className="mb-2.5 mt-[22px] text-base font-semibold text-text-2">Account</h2>

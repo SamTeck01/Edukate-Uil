@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { ArrowLeft01Icon, CheckmarkBadge02Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, CheckmarkBadge02Icon, Timer02Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { createClient } from "@/lib/supabase/server";
 import { courseSlug } from "@/lib/format";
@@ -44,6 +44,7 @@ export default async function MaterialPage({ params, searchParams }: { params: P
           <p className="text-xs text-text-2">{c.code} · {t.label}</p>
           <h1 className="truncate text-base font-semibold">{m.title}</h1>
         </div>
+        <Link href={`/focus?material=${m.id}`} aria-label="Start a focus session on this material" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-lime shadow-card"><Icon icon={Timer02Icon} /></Link>
       </div>
 
       {m.status !== "approved" && (

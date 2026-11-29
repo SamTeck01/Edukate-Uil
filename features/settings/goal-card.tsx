@@ -20,7 +20,7 @@ export function GoalCard({ goal: initial }: { goal: number | null }) {
   }
 
   return (
-    <section aria-labelledby="goal-h" className="mb-4 rounded-[22px] border border-white/90 bg-white p-4 shadow-card">
+    <section id="goal" aria-labelledby="goal-h" className="mb-4 scroll-mt-6 rounded-[22px] border border-white/90 bg-white p-4 shadow-card">
       <h2 id="goal-h" className="font-semibold">Weekly study goal</h2>
       <p className="text-xs text-text-2">Materials you want to complete each week. Your dashboard gauge tracks it.</p>
       <form className="mt-3 flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); const n = Number(value); if (!Number.isInteger(n) || n < 1 || n > 30) { setError("Enter a whole number from 1 to 30."); return; } submit(n); }}>

@@ -1,14 +1,15 @@
 import Link from "next/link";
+import { FocusTile } from "@/features/focus/focus-tile";
 import { redirect } from "next/navigation";
 import {
-  Analytics01Icon, ArrowUpRight01Icon, Calendar03Icon, Timer02Icon, Book02Icon, BookOpen02Icon, LibraryIcon, Search01Icon, SparklesIcon, UserGroupIcon,
+  Analytics01Icon, ArrowUpRight01Icon, Calendar03Icon, Book02Icon, BookOpen02Icon, LibraryIcon, Search01Icon, SparklesIcon, UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { CountUp } from "@/components/ui/count-up";
 import { createClient } from "@/lib/supabase/server";
 import { COMMUNITY_IS_EXTERNAL, COMMUNITY_URL } from "@/lib/community";
 import { courseSlug, partOfDay, timeAgo } from "@/lib/format";
-import { goalPct, fmt } from "@/lib/study/focus";
+import { goalPct } from "@/lib/study/focus";
 import { ActiveAnnouncements } from "@/features/notifications/active-announcements";
 import { getDashboard } from "@/features/dashboard/queries";
 import { MATERIAL_TYPE, PROGRESS_LABEL } from "@/features/materials/labels";
@@ -117,11 +118,7 @@ export default async function DashboardPage() {
             <p className="mt-1 text-xs text-text-2">See days left on your dashboard</p>
           </Link>
         )}
-        <Link href="/focus" data-testid="focus-tile" className="block rounded-[22px] bg-ink p-3.5 text-white">
-          <span className="flex size-9 items-center justify-center rounded-full bg-lime/20 text-lime"><Icon icon={Timer02Icon} size={18} /></span>
-          <p className="mt-3 text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{fmt(d.focusMinutes * 60_000)}</p>
-          <p className="mt-1 text-xs text-[#B9C1BB]">Start a focus session</p>
-        </Link>
+        <FocusTile defaultMs={d.focusMinutes * 60_000} />
       </section>
 
       {d.flashcardsDue.count > 0 && d.flashcardsDue.materialId && (
