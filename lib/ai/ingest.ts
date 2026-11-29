@@ -1,4 +1,6 @@
 import "server-only";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/types";
 import { signedGetUrl } from "@/lib/storage/r2";
@@ -13,6 +15,8 @@ const MIN_TEXT_CHARS = 10; // below this across the whole PDF we treat it as sca
 
 async function extractPages(bytes: Uint8Array): Promise<PageText[]> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  // The bundled server chunk can't find the worker next to itself; point at the real file in node_modules.
+  pdfjs.GlobalWorkerOptions.workerSrc = pathToFileURL(path.join(process.cwd(), "node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs")).href;
   const task = pdfjs.getDocument({ data: bytes, useSystemFonts: true, disableFontFace: true });
   const doc = await task.promise;
   const pages: PageText[] = [];

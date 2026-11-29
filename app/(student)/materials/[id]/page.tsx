@@ -12,7 +12,7 @@ import { ViewerSection } from "@/features/materials/viewer-section";
 export const metadata = { title: "Material — edukate" };
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-export default async function MaterialPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function MaterialPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ page?: string }> }) {
   const id = z.string().uuid().safeParse((await params).id);
   if (!id.success) notFound();
   const supabase = await createClient();
@@ -58,7 +58,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ id: s
       </div>
 
       <div className="mt-3">
-        <ViewerSection materialId={m.id} startPage={progress.data?.last_page ?? 1} canDownload={m.download_allowed} courseHref={courseHref} isPdf={m.mime_type === "application/pdf"} />
+        <ViewerSection materialId={m.id} startPage={Number((await searchParams).page) || progress.data?.last_page || 1} canDownload={m.download_allowed} courseHref={courseHref} isPdf={m.mime_type === "application/pdf"} />
       </div>
 
       <MaterialActions materialId={m.id} title={m.title} canDownload={m.download_allowed} completed={progress.data?.status === "completed"} voted={!!vote.data} usefulCount={m.useful_count} />

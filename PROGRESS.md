@@ -42,8 +42,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 3 — Buhari AI (Priority 3)
 - [B] T3.0 Ingestion pipeline: PDF text → page-tagged chunks → embeddings (migration 0002)
 - [ ] T3.1 S12 Buhari home
-- [ ] T3.2 S13 AI summary (+ simplified explanations)
-- [ ] T3.3 S14 Ask Buhari about a material
+- [B] T3.2 S13 AI summary (+ simplified explanations)
+- [B] T3.3 S14 Ask Buhari about a material
 - [ ] T3.4 S15 Flashcards
 - [ ] T3.5 S16 Quiz + results
 - [ ] Sprint 3 founder walkthrough
@@ -64,7 +64,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 
 ## Added features (spec: docs/spec/s25-added-features.md)
 - [ ] A4 Spaced-repetition flashcards (with S15) — Sprint 3
-- [ ] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
+- [B] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
 - [ ] A2 Voice mode — Sprint 3
 - [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
 - [ ] A6 Study goals & reminders — Sprint 4/5
@@ -105,3 +105,5 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: FOUNDER DECISION — Buhari AI: streaming + stored results + provider fallback chain (NVIDIA free Nemotron 3 Ultra → Mistral Large 4 → Hugging Face → optional cheap paid safety net with spend cap). Quick grounding test: Nemotron + Mistral cited pages and refused off-material questions in 2–4 s; Kimi too slow (45–60 s), excluded. Before launch: check NVIDIA free-tier production terms; get own NVIDIA key (build.nvidia.com); compare current Haiku vs Gemini Flash prices for the safety net.
 - 2026-11-29: T2.9 — /admin/library: all materials (staff), search/course/type/status/verified filters, 20 per page; edit metadata, Verified + Download toggles, replace file (re-validated, same row, old R2 object deleted), soft delete (admin only; migration 0007a adds deleted_at/deleted_by, mat_read hides deleted rows from non-staff, search_materials + material_by_hash skip them), staff upload at /admin/library/upload reuses the wizard and submitMaterial sets `approved` when the server-read role is staff. Every write is a server action re-checking staff and writing audit_log. NOTE: R2 CORS only allows localhost:3000, so browser upload e2e must run on port 3000.
 - 2026-11-29: T3.0 — ingestion built. Migration 0002a: `material_chunks` (halfvec(2048) + HNSW; NVIDIA nemotron-3.5-embed-1b returns 2048 dims, over the 2000 limit of `vector` indexes), `materials.ingest_status/ingest_error/ingested_at`, staff-only SECURITY DEFINER `replace_material_chunks` / `set_ingest_status` (no service-role key in the app), invoker `match_chunks(material, query, k)` scoped to ONE material. `lib/ai/` = plain-fetch NVIDIA provider (embed 20 s, chat first-token 8 s, model fallback from AI_CHAT_MODELS: nemotron-3-ultra-550b-a55b → mistral-large-4-1t-a52b), chunker (~800 tok, page-tagged, no cross-page), ingest. Runs via `after()` on approve + staff upload; admin `reindexMaterial` / `reindexPending` actions + POST /api/admin/reindex backfill. Integration test `pnpm test:int` passed against real NVIDIA. Left: no OCR (scanned → unsupported), no Re-index button in admin UI yet, replace-file in /admin/library does not re-trigger ingestion, NVIDIA_API_KEY must be set in Vercel, chat streaming path not exercised until T3.1.
+- 2026-11-29: T3.2 — /buhari/materials/[id]?tab=summary (/buhari?material=&mode= redirects there). Standard + Simpler summaries generated once per material from its own chunks, stored in `ai_summaries` (migration 0008a; written only via `save_ai_summary()` RPC, first writer wins, all read the row). Page chips link to /materials/<id>?page=N (viewer reads ?page=). Not-ready states: processing / unsupported / failed (staff-only Retry). Left: "Exam focus" variant; Flashcards/Quiz buttons link to /my-learning until those screens exist. Fix: pdf.js worker path for the production server (ingest.ts + outputFileTracingIncludes).
+- 2026-11-29: T3.3 + A1/A3 — Ask tab: POST /api/buhari/ask streams text (embed query, match_chunks for ONE material, prompt demands "(p. N)" and the exact refusal). `chat_sessions`/`chat_messages` (own rows, RLS); latest session reloads, "New chat" is explicit, material name always shown, Change goes to /library. Guide me (hint / Next hint / Show answer); chips Summarise, Simplify, Key points, Flashcards/Quiz links (Save note not built). 50 questions per rolling 24 h enforced server-side. All models fail: "Buhari is busy" + Retry. Left: Simplify/Key points ask a chat question rather than saving a result.

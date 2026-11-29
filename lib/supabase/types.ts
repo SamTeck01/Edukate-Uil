@@ -19,6 +19,24 @@ export type Database = {
         Update: { action?: string; actor_id?: string; created_at?: string; details?: Json; entity?: string; entity_id?: string | null; id?: string }
         Relationships: []
       }
+      ai_summaries: {
+        Row: { content: string; created_at: string; created_by: string | null; id: string; kind: "summary" | "simple"; material_id: string; model: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
+      chat_sessions: {
+        Row: { created_at: string; id: string; material_id: string; mode: "explain" | "guide"; student_id: string; updated_at: string }
+        Insert: { id?: string; material_id: string; mode?: "explain" | "guide"; student_id: string }
+        Update: { mode?: "explain" | "guide"; updated_at?: string }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: { citations: number[]; content: string; created_at: string; id: string; model: string | null; role: "user" | "assistant"; session_id: string; student_id: string }
+        Insert: { citations?: number[]; content: string; id?: string; model?: string | null; role: "user" | "assistant"; session_id: string; student_id: string }
+        Update: never
+        Relationships: []
+      }
       notifications: {
         Row: { body: string; created_at: string; id: string; link: string | null; read_at: string | null; title: string; type: string; user_id: string }
         Insert: { body?: string; created_at?: string; id?: string; link?: string | null; read_at?: string | null; title: string; type: string; user_id: string }
@@ -550,6 +568,10 @@ export type Database = {
       set_ingest_status: {
         Args: { p_error?: string; p_material: string; p_status: string }
         Returns: undefined
+      }
+      save_ai_summary: {
+        Args: { p_content: string; p_kind: string; p_material: string; p_model: string }
+        Returns: string
       }
       match_chunks: {
         Args: { p_k?: number; p_material: string; p_query: string }
