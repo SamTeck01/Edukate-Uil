@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T2.4 (Sprint 0–1 + T2.1–T2.3 built, awaiting QA + founder walkthrough)
+**Current ticket:** T2.5 (Sprint 0–1 + T2.1–T2.4 built; T2.7 review queue must ship with uploads)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -31,7 +31,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T2.1 S07 Library + search + filters
 - [B] T2.2 S08 Course page
 - [B] T2.3 S09 Material details + PDF viewer
-- [ ] T2.4 S10 Upload + duplicate detection
+- [B] T2.4 S10 Upload + duplicate detection
 - [ ] T2.5 S11 My Uploads
 - [ ] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
 - [ ] T2.7 A-02 Review queue (approve / request correction / reject + notifications) — must ship with T2.4 Upload
@@ -93,3 +93,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T2.2 — course page at /courses/<CODE> (no spaces, case-insensitive). Search + type tabs filter on the page; categories only when non-empty; In-my-courses toggle (optimistic, toast). Left out until built: exam countdown row (A9), Download button (comes with R2 storage in T2.3/T2.4). Founder asked to delete the client-created Supabase project "Edukate-Uil" (vusghdvjlqpbifbwiqkb) — the connector can't delete projects; founder to do it in the dashboard.
 - 2026-11-29: Cloudflare R2 set up — new private bucket `edukate-materials` (WEUR) with CORS for localhost:3000 + edukate-uil.com; account API token "edukate-app-r2" scoped to that bucket only (object read/write). Keys are in .env.local (gitignored) as R2_*; ADD THE SAME R2_* VARS IN VERCEL. Old Cloudflare resources untouched.
 - 2026-11-29: T2.3 — viewer (react-pdf + pdfjs-dist, one page rendered at a time; zoom 75–250 %, page input, arrows/keys, full screen), last page saved (debounced) and resumed. Files served only through /api/materials/:id/file → RLS check → 10-min signed R2 URL (download also needs download_allowed). Mark completed, one useful vote per student (PK), report dialog, share (native share / copy). Contributor shows first name only via `material_contributor()` (migration 0001e). Summarise/Flashcards/Quiz/Ask link to /buhari?material=… (Sprint 3). Deps: react-pdf + pdfjs-dist (stack's chosen viewer), aws4fetch (tiny S3 signer for R2).
+- 2026-11-29: T2.4 — 5-step upload: file goes straight to R2 (uploads/<uid>/<uuid>.pdf) via a 5-min signed PUT with live progress, cancel/replace; course picks fill dept/level/semester; exact duplicates (SHA-256) blocked via `material_by_hash()` (migration 0001f) + unique index; similar titles warn with % match and allow continue; server re-checks size, %PDF- signature and its own hash before inserting a `pending` row; offline/failed submit keeps all details. Not yet: orphaned R2 files from abandoned uploads (add a cleanup job), avatars still on Supabase Storage (move to R2 later), reviewers can't act until T2.7.

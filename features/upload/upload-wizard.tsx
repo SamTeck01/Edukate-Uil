@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/toggle";
 import { MATERIAL_TYPE } from "@/features/materials/labels";
 import { cn } from "@/lib/utils";
-import { checkDuplicates, createUploadUrl, discardUpload, submitMaterial, type DuplicateResult } from "./actions";
+import { checkDuplicates, createUploadUrl, discardUpload, submitMaterial, type DuplicateResult, type SubmitResult } from "./actions";
 import { fileProblem, metadataSchema, UPLOAD_LIMITS_TEXT, type Metadata } from "./schemas";
 
 type Course = { id: string; code: string; title: string; level: number; semester: string; department: string | null };
@@ -45,7 +45,8 @@ export function UploadWizard({ courses, presetCourse }: { courses: Course[]; pre
     xhr.current?.abort();
     const next: FileState = { file, status: "uploading", progress: 0 };
     setF(next);
-    const [hash, link] = await Promise.all([sha256(file), createUploadUrl({ size: file.size, type: "application/pdf" })]);
+    const [hash, link] = await Promise.all([sha256(file), createUploadUrl({ size: file.size, type: "application/pdf" })
+      .catch(() => ({ ok: false as const, error: "You seem to be offline. Check your connection and try again." }))]);
     if (!link.ok) { setF({ ...next, status: "failed", error: link.error }); return; }
     const req = new XMLHttpRequest();
     xhr.current = req;
@@ -75,7 +76,8 @@ export function UploadWizard({ courses, presetCourse }: { courses: Course[]; pre
   async function toDuplicates() {
     const m = validateMeta(); if (!m || !f?.hash) return;
     setBusy(true);
-    const r = await checkDuplicates({ hash: f.hash, courseId: m.courseId, materialType: m.materialType, title: m.title });
+    const r = await checkDuplicates({ hash: f.hash, courseId: m.courseId, materialType: m.materialType, title: m.title })
+      .catch(() => ({ error: "You seem to be offline. Check your connection and try again." }));
     setBusy(false);
     if ("error" in r) { setSubmitError({ msg: r.error }); return; }
     setSubmitError(null); setDupes(r); setStep(3);
@@ -83,7 +85,8 @@ export function UploadWizard({ courses, presetCourse }: { courses: Course[]; pre
   async function submit() {
     const m = validateMeta(); if (!m || !f?.key) return;
     setBusy(true); setSubmitError(null);
-    const r = await submitMaterial({ key: f.key, fileName: f.file.name, meta: m });
+    const r = await submitMaterial({ key: f.key, fileName: f.file.name, meta: m })
+      .catch((): SubmitResult => ({ ok: false, error: "You seem to be offline. Your details are kept — check your connection and try again." }));
     setBusy(false);
     if (r.ok) { setDoneId(r.id); setStep(5); xhr.current = null; }
     else setSubmitError({ msg: r.error, dupId: r.duplicateId });
