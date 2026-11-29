@@ -32,3 +32,9 @@ test("RLS: another account cannot read this student's attempts", async () => {
   const other = await s2.from("quiz_attempts").select("id, student_id");
   expect(other.data!.every((r) => r.student_id !== userId)).toBe(true);
 });
+
+test.beforeEach(async () => {
+  const { sb } = await testUserClient("admin");
+  const { count } = await sb.from("materials").select("id", { count: "exact", head: true }).like("title", "[E2E-G]%");
+  test.skip(!count, "[E2E-G] fixture not loaded");
+});

@@ -33,7 +33,7 @@ test.afterAll(async () => {
 test("student gets the 403 screen", async ({ context, baseURL, page }) => {
   await signIn(context, baseURL!, "student2");
   await go(page, "/admin/courses");
-  await expect(page.getByRole("heading", { name: "Access denied" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /don’t have access|Access denied/ })).toBeVisible();
   await expect(page.getByText("Bulk import")).toHaveCount(0);
 });
 

@@ -68,3 +68,4 @@ test("quiz → unanswered warning → results with score and page links → coun
   const stat = page.locator("dt", { hasText: "Quizzes taken" }).locator("xpath=..");
   await expect(stat).not.toContainText(/^0/);
 });
+

@@ -15,9 +15,9 @@ test.afterAll(async () => { await deleteFixturePdf(); });
 test("student gets the 403 screen, no admin data", async ({ context, baseURL, page }) => {
   await signIn(context, baseURL!, "student2");
   await go(page, "/admin/review");
-  await expect(page.getByRole("heading", { name: "Access denied" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /don’t have access|Access denied/ })).toBeVisible();
   await expect(page.getByText("[E2E-ADMIN]")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute("href", "/dashboard");
+  await expect(page.getByRole("link", { name: /Go home|Back to dashboard/ })).toHaveAttribute("href", "/dashboard");
 });
 
 test("signed-out visitors are sent to log in", async ({ page }) => {

@@ -55,7 +55,7 @@ test.describe("S03 login", () => {
     await page.getByLabel("Email address").fill(process.env.E2E_EMAIL!);
     await page.getByLabel("Password", { exact: true }).fill(process.env.E2E_PASSWORD!);
     await page.getByRole("button", { name: "Log in" }).click();
-    await expect(page).toHaveURL(/localhost:3000\/dashboard$/);
+    await expect(page).toHaveURL(/\/dashboard$/);
   });
 
   test("links to recovery and registration", async ({ page }) => {

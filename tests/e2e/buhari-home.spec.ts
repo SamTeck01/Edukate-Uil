@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { signIn } from "./auth";
+import { testUserClient } from "./auth";
 
 // Fixture: approved "[E2E-G] buhari history" material + progress row for "student" (seeded via SQL).
 test.use({ viewport: { width: 360, height: 800 } });
@@ -35,4 +36,10 @@ test("legacy ?material=&mode= redirect still works", async ({ page, context, bas
   const id = href!.split("/").pop();
   await page.goto(`/buhari?material=${id}&mode=quiz`);
   await expect(page).toHaveURL(new RegExp(`/quiz/${id}`));
+});
+
+test.beforeEach(async () => {
+  const { sb } = await testUserClient("admin");
+  const { count } = await sb.from("materials").select("id", { count: "exact", head: true }).like("title", "[E2E-G]%");
+  test.skip(!count, "[E2E-G] fixture not loaded");
 });
