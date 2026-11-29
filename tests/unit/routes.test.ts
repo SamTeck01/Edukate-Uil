@@ -8,6 +8,7 @@ describe("decideRoute", () => {
   });
   it("lets signed-out users see public and auth pages", () => {
     expect(decideRoute("/", "", false, null)).toBeNull();
+    expect(decideRoute("/", "", true, null)).toEqual({ redirect: "/dashboard" });
     expect(decideRoute("/login", "", false, null)).toBeNull();
     expect(decideRoute("/dashboards-info", "", false, null)).toBeNull();
   });

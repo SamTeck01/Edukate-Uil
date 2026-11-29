@@ -25,6 +25,8 @@ export function decideRoute(pathname: string, search: string, signedIn: boolean,
   if (!signedIn && isProtected(pathname)) {
     return { redirect: `/login?next=${encodeURIComponent(pathname + search)}` };
   }
+  // Signed-in students skip the marketing page and land on their dashboard.
+  if (signedIn && pathname === "/") return { redirect: "/dashboard" };
   if (signedIn && isGuestOnly(pathname)) {
     return { redirect: safeNext(nextParam) };
   }
