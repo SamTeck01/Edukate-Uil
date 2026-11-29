@@ -55,7 +55,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Sprint 5 — Supporting features (Priority 5)
 - [ ] T5.1 S20 Notifications
 - [ ] T5.2 S21 Community
-- [ ] T5.3 S22 Feedback and reporting
+- [B] T5.3 S22 Feedback and reporting
 - [ ] T5.4 S23 Settings
 - [ ] T5.5 S24 Access denied + error pages
 - [ ] T5.6 A-01 Admin overview, A-05 Reports inbox, A-06 Students
@@ -96,3 +96,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T2.4 — 5-step upload: file goes straight to R2 (uploads/<uid>/<uuid>.pdf) via a 5-min signed PUT with live progress, cancel/replace; course picks fill dept/level/semester; exact duplicates (SHA-256) blocked via `material_by_hash()` (migration 0001f) + unique index; similar titles warn with % match and allow continue; server re-checks size, %PDF- signature and its own hash before inserting a `pending` row; offline/failed submit keeps all details. Not yet: orphaned R2 files from abandoned uploads (add a cleanup job), avatars still on Supabase Storage (move to R2 later), reviewers can't act until T2.7.
 - 2026-11-29: Founder asked to delete old Cloudflare resources — deleted Workers edukate-uil + physci-hub-api, D1 physci-db, R2 physci-materials (was empty). Kept: zone edukate-uil.com, R2 edukate-materials.
 - 2026-11-29: T2.5 — My uploads: own uploads only, status tabs, reviewer feedback/rejection reason, approved → material link, pending clearly marked not public, edit + resubmit (pending/needs_correction only, enforced by RLS).
+- 2026-11-29: T5.3 — /feedback: 6 categories (spec), details (5–2000 chars, Zod client+server), optional related material via ?material=<id> (prefilled card, removable), confirmation panel, 10/hour spam guard. Migration 0004a: `feedback`, `user_settings`, `deletion_requests` (RLS own-row; staff read feedback + deletion requests). Left out: screenshot attachment (spec says "if supported"; R2 upload not built for feedback), in-form material search picker, student edit/delete of feedback (immutable once sent). Existing material-page report dialog (material_reports) kept. E2E rows tagged "[E2E]"; students cannot delete feedback, so clean with SQL.
