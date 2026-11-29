@@ -1,12 +1,13 @@
-import { Upload04Icon } from "@hugeicons/core-free-icons";
-import { EmptyState } from "@/components/ui/empty-state";
+import { createClient } from "@/lib/supabase/server";
+import { UploadWizard } from "@/features/upload/upload-wizard";
 
-// Placeholder until T2.4 (S10).
-export default function UploadPage() {
-  return (
-    <>
-      <h1 className="mb-4 text-[28px] font-medium tracking-[-0.03em]">Upload</h1>
-      <EmptyState icon={Upload04Icon} title="Uploads open soon" description="Sharing materials arrives in the next release." action={{ label: "Back to Library", href: "/library" }} />
-    </>
-  );
+export const metadata = { title: "Upload — edukate" };
+
+export default async function UploadPage({ searchParams }: { searchParams: Promise<{ course?: string }> }) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("courses").select("id, code, title, level, semester, departments(name)").order("code");
+  if (error) throw new Error("Could not load courses");
+  const courses = data.map((c) => ({ id: c.id, code: c.code, title: c.title, level: c.level, semester: c.semester, department: c.departments?.name ?? null }));
+  const preset = (await searchParams).course;
+  return <UploadWizard courses={courses} presetCourse={courses.some((c) => c.id === preset) ? preset : undefined} />;
 }

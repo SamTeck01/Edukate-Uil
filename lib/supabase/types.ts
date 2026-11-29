@@ -391,6 +391,7 @@ export type Database = {
         }[]
       }
       is_staff: { Args: never; Returns: boolean }
+      material_by_hash: { Args: { p_hash: string }; Returns: { id: string | null; title: string | null; status: Database["public"]["Enums"]["material_status"]; visible: boolean }[] }
       material_contributor: { Args: { p_material: string }; Returns: string | null }
       library_sessions: { Args: never; Returns: { academic_session: string }[] }
       search_materials: {
