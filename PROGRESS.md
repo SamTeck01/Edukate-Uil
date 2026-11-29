@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** Sprint 3 — T3.0 ingestion (Sprint 0–2 + T5.1/T5.3/T5.4 built; awaiting QA + founder walkthrough)
+**Current ticket:** T3.1 Buhari home (Sprint 0–2, T3.0, T3.2–T3.5, T5.1/5.3/5.4 built; awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -46,6 +46,10 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [ ] T3.3 S14 Ask Buhari about a material
 - [B] T3.4 S15 Flashcards
 - [B] T3.5 S16 Quiz + results
+- [B] T3.2 S13 AI summary (+ simplified explanations)
+- [B] T3.3 S14 Ask Buhari about a material
+- [ ] T3.4 S15 Flashcards
+- [ ] T3.5 S16 Quiz + results
 - [ ] Sprint 3 founder walkthrough
 
 ## Sprint 4 — Learning system (Priority 4)
@@ -65,6 +69,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 ## Added features (spec: docs/spec/s25-added-features.md)
 - [B] A4 Spaced-repetition flashcards (with S15) — Sprint 3
 - [ ] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
+- [ ] A4 Spaced-repetition flashcards (with S15) — Sprint 3
+- [B] A1 Guide me mode + A3 quick-action chips (with S14) — Sprint 3
 - [ ] A2 Voice mode — Sprint 3
 - [ ] A5 Focus timer + A9 exam countdown (dashboard) — Sprint 4
 - [ ] A6 Study goals & reminders — Sprint 4/5
@@ -107,3 +113,6 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T3.0 — ingestion built. Migration 0002a: `material_chunks` (halfvec(2048) + HNSW; NVIDIA nemotron-3.5-embed-1b returns 2048 dims, over the 2000 limit of `vector` indexes), `materials.ingest_status/ingest_error/ingested_at`, staff-only SECURITY DEFINER `replace_material_chunks` / `set_ingest_status` (no service-role key in the app), invoker `match_chunks(material, query, k)` scoped to ONE material. `lib/ai/` = plain-fetch NVIDIA provider (embed 20 s, chat first-token 8 s, model fallback from AI_CHAT_MODELS: nemotron-3-ultra-550b-a55b → mistral-large-4-1t-a52b), chunker (~800 tok, page-tagged, no cross-page), ingest. Runs via `after()` on approve + staff upload; admin `reindexMaterial` / `reindexPending` actions + POST /api/admin/reindex backfill. Integration test `pnpm test:int` passed against real NVIDIA. Left: no OCR (scanned → unsupported), no Re-index button in admin UI yet, replace-file in /admin/library does not re-trigger ingestion, NVIDIA_API_KEY must be set in Vercel, chat streaming path not exercised until T3.1.
 - 2026-11-29: T3.4 + A4 — /flashcards/<materialId>. Deck generated once per material by Buhari from its chunks (Zod-validated JSON, page snapped to a real chunk page, 1 retry), stored in `flashcards` and shared; seeding via SECURITY DEFINER `save_flashcards` only when the deck is empty, replacing is staff-only. Per-student SM-2 in `flashcard_reviews` (Again = 10 min and requeued in the same session). Due = never reviewed or due_at <= now; dashboard shows "N flashcards due today". Migration 0009a (also quiz tables). Not yet live-tested against the real model.
 - 2026-11-29: T3.5 — /quiz/<materialId> (Short 5 / Standard 10, random from a 10-question pool) and /quiz/<materialId>/results/<attemptId>. Scored server-side from the stored key (key not sent to the browser before submit); each submit = a separate quiz_attempts row (own rows only). Dashboard Quizzes taken / Avg. score now real. Material page honours ?page=N. The /buhari?mode=flashcards|quiz links should redirect to /flashcards/<id> and /quiz/<id>.
+- 2026-11-29: T3.2 — /buhari/materials/[id]?tab=summary (/buhari?material=&mode= redirects there). Standard + Simpler summaries generated once per material from its own chunks, stored in `ai_summaries` (migration 0008a; written only via `save_ai_summary()` RPC, first writer wins, all read the row). Page chips link to /materials/<id>?page=N (viewer reads ?page=). Not-ready states: processing / unsupported / failed (staff-only Retry). Left: "Exam focus" variant; Flashcards/Quiz buttons link to /my-learning until those screens exist. Fix: pdf.js worker path for the production server (ingest.ts + outputFileTracingIncludes).
+- 2026-11-29: T3.3 + A1/A3 — Ask tab: POST /api/buhari/ask streams text (embed query, match_chunks for ONE material, prompt demands "(p. N)" and the exact refusal). `chat_sessions`/`chat_messages` (own rows, RLS); latest session reloads, "New chat" is explicit, material name always shown, Change goes to /library. Guide me (hint / Next hint / Show answer); chips Summarise, Simplify, Key points, Flashcards/Quiz links (Save note not built). 50 questions per rolling 24 h enforced server-side. All models fail: "Buhari is busy" + Retry. Left: Simplify/Key points ask a chat question rather than saving a result.
+- 2026-11-29: Merged Buhari summary/ask (0008a) and flashcards/quiz (0009a). Security fix 0009b: quiz answer keys hidden from students (column grants), grading + saving via submit_quiz(), answers revealed only for own submitted attempt via quiz_answer_key(). Flashcards/Quiz buttons now link to /flashcards/<id> and /quiz/<id>. Dev note: this sandbox needs NODE_USE_ENV_PROXY=1 for server→NVIDIA calls.
