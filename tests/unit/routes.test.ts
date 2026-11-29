@@ -11,6 +11,9 @@ describe("decideRoute", () => {
     expect(decideRoute("/login", "", false, null)).toBeNull();
     expect(decideRoute("/dashboards-info", "", false, null)).toBeNull();
   });
+  it("protects /admin", () => {
+    expect(decideRoute("/admin/review", "", false, null)?.redirect).toBe("/login?next=%2Fadmin%2Freview");
+  });
   it("bounces signed-in users away from login/register", () => {
     expect(decideRoute("/login", "", true, null)).toEqual({ redirect: "/dashboard" });
     expect(decideRoute("/register", "", true, "/library")).toEqual({ redirect: "/library" });

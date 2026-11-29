@@ -15,8 +15,8 @@ const ZOOMS = [0.75, 1, 1.25, 1.5, 2, 2.5];
  * Renders one page at a time (large PDFs never render all pages), so the UI stays responsive.
  * Saves the page you're on (debounced) so Continue Learning can bring you back.
  */
-export function PdfViewer({ materialId, fileUrl, startPage, onError, onPages }: {
-  materialId: string; fileUrl: string; startPage: number; onError: () => void; onPages?: (n: number) => void;
+export function PdfViewer({ materialId, fileUrl, startPage, onError, onPages, readOnly }: {
+  materialId: string; fileUrl: string; startPage: number; onError: () => void; onPages?: (n: number) => void; readOnly?: boolean;
 }) {
   const [pages, setPages] = useState(0);
   const [page, setPage] = useState(Math.max(1, startPage));
@@ -32,10 +32,10 @@ export function PdfViewer({ materialId, fileUrl, startPage, onError, onPages }: 
   }, []);
 
   useEffect(() => {
-    if (!pages) return;
+    if (!pages || readOnly) return;
     const t = setTimeout(() => recordProgress(materialId, page), 800);
     return () => clearTimeout(t);
-  }, [materialId, page, pages]);
+  }, [materialId, page, pages, readOnly]);
 
   const go = useCallback((n: number) => setPage((p) => Math.min(Math.max(1, p + n), pages || 1)), [pages]);
   const onKey = (e: React.KeyboardEvent) => {

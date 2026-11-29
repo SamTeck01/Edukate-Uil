@@ -9,8 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 // pdf.js only runs in the browser.
 const PdfViewer = dynamic(() => import("./pdf-viewer").then((m) => m.PdfViewer), { ssr: false, loading: () => <Skeleton className="h-[440px] rounded-[22px]" /> });
 
-export function ViewerSection({ materialId, startPage, canDownload, courseHref, isPdf }: {
-  materialId: string; startPage: number; canDownload: boolean; courseHref: string; isPdf: boolean;
+export function ViewerSection({ materialId, startPage, canDownload, courseHref, isPdf, readOnly }: {
+  materialId: string; startPage: number; canDownload: boolean; courseHref: string; isPdf: boolean; readOnly?: boolean;
 }) {
   const [failed, setFailed] = useState(!isPdf);
   const [attempt, setAttempt] = useState(0);
@@ -30,7 +30,7 @@ export function ViewerSection({ materialId, startPage, canDownload, courseHref, 
   }
   return (
     <PdfErrorBoundary key={attempt} onError={() => setFailed(true)}>
-      <PdfViewer materialId={materialId} fileUrl={`/api/materials/${materialId}/file?v=${attempt}`} startPage={startPage} onError={() => setFailed(true)} />
+      <PdfViewer materialId={materialId} fileUrl={`/api/materials/${materialId}/file?v=${attempt}`} startPage={startPage} readOnly={readOnly} onError={() => setFailed(true)} />
     </PdfErrorBoundary>
   );
 }
