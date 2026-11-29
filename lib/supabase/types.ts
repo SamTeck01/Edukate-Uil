@@ -293,6 +293,12 @@ export type Database = {
           },
         ]
       }
+      material_chunks: {
+        Row: { content: string; created_at: string; embedding: string; id: string; material_id: string; page: number; chunk_index: number; token_estimate: number }
+        Insert: { content: string; created_at?: string; embedding: string; id?: string; material_id: string; page: number; chunk_index: number; token_estimate: number }
+        Update: { content?: string; created_at?: string; embedding?: string; id?: string; material_id?: string; page?: number; chunk_index?: number; token_estimate?: number }
+        Relationships: []
+      }
       materials: {
         Row: {
           academic_session: string | null
@@ -307,6 +313,9 @@ export type Database = {
           file_path: string
           file_size: number
           id: string
+          ingest_error: string | null
+          ingest_status: string
+          ingested_at: string | null
           is_verified: boolean
           material_type: Database["public"]["Enums"]["material_type"]
           mime_type: string
@@ -334,6 +343,9 @@ export type Database = {
           file_path: string
           file_size: number
           id?: string
+          ingest_error?: string | null
+          ingest_status?: string
+          ingested_at?: string | null
           is_verified?: boolean
           material_type: Database["public"]["Enums"]["material_type"]
           mime_type: string
@@ -361,6 +373,9 @@ export type Database = {
           file_path?: string
           file_size?: number
           id?: string
+          ingest_error?: string | null
+          ingest_status?: string
+          ingested_at?: string | null
           is_verified?: boolean
           material_type?: Database["public"]["Enums"]["material_type"]
           mime_type?: string
@@ -528,6 +543,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      replace_material_chunks: {
+        Args: { p_append?: boolean; p_chunks: Json; p_material: string }
+        Returns: number
+      }
+      set_ingest_status: {
+        Args: { p_error?: string; p_material: string; p_status: string }
+        Returns: undefined
+      }
+      match_chunks: {
+        Args: { p_k?: number; p_material: string; p_query: string }
+        Returns: { content: string; page: number; similarity: number }[]
+      }
       find_similar_materials: {
         Args: {
           p_course: string

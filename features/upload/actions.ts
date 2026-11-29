@@ -1,9 +1,11 @@
 "use server";
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { deleteObject, signedPutUrl } from "@/lib/storage/r2";
+import { ingestMaterial } from "@/lib/ai/ingest";
 import { checkStoredPdf } from "./validate";
 import { metadataSchema, sha256Schema, uploadKeySchema, UPLOAD_MAX_BYTES, type Metadata } from "./schemas";
 
@@ -89,6 +91,7 @@ export async function submitMaterial(input: { key: string; fileName: string; met
   if (isStaff) {
     await supabase.from("audit_log").insert({ actor_id: user.id, action: "material.staff_upload", entity: "material", entity_id: data.id, details: { title: meta.title } });
     revalidatePath("/admin/library"); revalidatePath("/library");
+    after(() => ingestMaterial(supabase, data.id).then(() => undefined, () => undefined));
   }
   revalidatePath("/my-uploads");
   revalidatePath("/profile");

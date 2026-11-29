@@ -1,7 +1,9 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { getStaff } from "@/lib/supabase/staff";
+import { ingestMaterial } from "@/lib/ai/ingest";
 import { reviewSchema } from "./review-schema";
 
 export type ReviewResult = { ok: true } | { ok: false; error: string; field?: string };
@@ -27,6 +29,8 @@ export async function reviewMaterial(input: unknown): Promise<ReviewResult> {
   }
   revalidatePath("/admin/review");
   revalidatePath("/library");
+  // Index for Buhari after the response is sent, so the reviewer is never blocked.
+  if (v.decision === "approve") after(() => ingestMaterial(supabase, v.id).then(() => undefined, () => undefined));
   return { ok: true };
 }
 

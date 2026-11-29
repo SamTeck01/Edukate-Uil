@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:int": "vitest run -c vitest.int.config.mts",
     "e2e": "playwright test"
   },
   "dependencies": {
