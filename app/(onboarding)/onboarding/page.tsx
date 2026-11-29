@@ -17,7 +17,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
   const [{ data: profile }, { data: departments }] = await Promise.all([
     supabase.from("profiles").select("full_name, department_id, level, departments(name)").eq("id", user.id).single(),
-    supabase.from("departments").select("id, name").order("name"),
+    supabase.from("departments").select("id, name").is("archived_at", null).order("name"),
   ]);
   if (!profile || !departments) {
     return <Shell step={1} back={null}><p role="alert" className="mt-8 rounded-2xl bg-danger-soft p-4 text-sm">We couldn’t load your details. <Link href="/onboarding" className="font-semibold underline">Try again</Link></p></Shell>;
@@ -40,7 +40,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
   if (step === 2) {
     const [{ data: courses, error }, { data: mine }] = await Promise.all([
-      supabase.from("courses").select("id, code, title").eq("department_id", profile.department_id!).eq("level", profile.level!).order("code"),
+      supabase.from("courses").select("id, code, title").is("archived_at", null).eq("department_id", profile.department_id!).eq("level", profile.level!).order("code"),
       supabase.from("student_courses").select("course_id").eq("student_id", user.id),
     ]);
     return (

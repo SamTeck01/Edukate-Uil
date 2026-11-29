@@ -1,7 +1,7 @@
 # PROGRESS — Edukate-UIl
 
 Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed · `[x]` founder-approved
-**Current ticket:** T2.8 courses + CSV import (T0.1–T2.7, T5.3, T5.4 built; awaiting QA + founder walkthrough)
+**Current ticket:** T2.9 library management + staff upload (T0.1–T2.8, T5.1, T5.3, T5.4 built; awaiting QA + founder walkthrough)
 
 ## Design — DONE 2026-11-28
 - [x] Research (docs/DESIGN-STUDY.md) and visual direction
@@ -35,7 +35,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T2.5 S11 My Uploads
 - [B] T2.6 Admin shell: /admin layout + sidebar, server-side role guard, audit_log table (spec: docs/spec/s26-admin-panel.md)
 - [B] T2.7 A-02 Review queue (approve / request correction / reject + notifications) — must ship with T2.4 Upload
-- [ ] T2.8 A-04 Courses & departments + CSV/XLSX import + exam timetable
+- [B] T2.8 A-04 Courses & departments + CSV/XLSX import + exam timetable
 - [ ] T2.9 A-03 Library management + staff upload
 - [ ] Sprint 2 founder walkthrough
 
@@ -101,3 +101,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T5.3 — /feedback: 6 categories (spec), details (5–2000 chars, Zod client+server), optional related material via ?material=<id> (prefilled card, removable), confirmation panel, 10/hour spam guard. Migration 0004a: `feedback`, `user_settings`, `deletion_requests` (RLS own-row; staff read feedback + deletion requests). Left out: screenshot attachment (spec says "if supported"; R2 upload not built for feedback), in-form material search picker, student edit/delete of feedback (immutable once sent). Existing material-page report dialog (material_reports) kept. E2E rows tagged "[E2E]"; students cannot delete feedback, so clean with SQL.
 - 2026-11-29: T5.4 — /settings: notification toggles (upload updates, new materials, exam, flashcards, daily; saved per change to `user_settings`, optimistic with revert; not-yet-live ones tagged "Soon"), account info (read-only, links to edit profile), change password, privacy summary + /privacy, send feedback, log out with confirm, account deletion as a typed-confirm REQUEST (`deletion_requests`, cancellable; nothing deleted). Left out: study goals, focus length, Buhari default mode, read-aloud, daily reminder time (features A5/A6/A2 not built; columns weekly_goal/focus_minutes/buhari_mode exist in user_settings for later), dark mode (not in design). Notifications are preferences only; delivery comes with T5.1.
 - 2026-11-29: T5.1 — /notifications: newest first, Today/Earlier, unread styling + count, tap marks read (own rows only, RLS read_at-only update) and opens link, Mark all as read, loading/empty/error states (client-loaded, no loading.tsx), header bell shows an unread dot (count from student layout; sr-only via aria-label). Generic icon map per type (unknown -> bell); no tabs (not in design). Left out: reminder/exam/community/new-material sources (none exist yet, no fake rows), push/email, dedupe beyond one row per review decision. E2E fixtures are SQL-created "[E2E-N]" rows; spec skips when absent.
+- 2026-11-29: T2.8 — /admin/courses (admin-only, re-checked in every server action; moderators see a notice). Migration 0005a: courses/departments `archived_at` (archived hidden from onboarding, profile courses, upload + library pickers; materials stay reachable), normalised unique indexes (code ignoring case/spaces, dept name), admin-only write policies (replaced staff-wide), `is_admin()`, `exams` table (student_id null = official; RLS own-row + admin official). CSV import only (no XLSX — avoids a new dependency): preview with per-row errors, server re-validates, only valid rows saved. Exam dates entered as Africa/Lagos (UTC+1). Audit log on every write.

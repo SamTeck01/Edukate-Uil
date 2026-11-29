@@ -25,8 +25,15 @@ export type Database = {
         Update: { read_at?: string | null }
         Relationships: []
       }
+      exams: {
+        Row: { course_id: string; created_at: string; exam_at: string; id: string; student_id: string | null }
+        Insert: { course_id: string; created_at?: string; exam_at: string; id?: string; student_id?: string | null }
+        Update: { course_id?: string; created_at?: string; exam_at?: string; id?: string; student_id?: string | null }
+        Relationships: []
+      }
       courses: {
         Row: {
+          archived_at: string | null
           code: string
           created_at: string
           department_id: string
@@ -37,6 +44,7 @@ export type Database = {
           title: string
         }
         Insert: {
+          archived_at?: string | null
           code: string
           created_at?: string
           department_id: string
@@ -47,6 +55,7 @@ export type Database = {
           title: string
         }
         Update: {
+          archived_at?: string | null
           code?: string
           created_at?: string
           department_id?: string
@@ -94,16 +103,19 @@ export type Database = {
       }
       departments: {
         Row: {
+          archived_at: string | null
           created_at: string
           id: string
           name: string
         }
         Insert: {
+          archived_at?: string | null
           created_at?: string
           id?: string
           name: string
         }
         Update: {
+          archived_at?: string | null
           created_at?: string
           id?: string
           name?: string
