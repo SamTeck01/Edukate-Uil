@@ -64,7 +64,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - [B] T5.3 S22 Feedback and reporting
 - [B] T5.4 S23 Settings
 - [B] T5.5 S24 Access denied + error pages
-- [ ] T5.6 A-01 Admin overview, A-05 Reports inbox, A-06 Students
+- [B] T5.6 A-01 Admin overview, A-05 Reports inbox, A-06 Students
 - [ ] T5.7 A-07 Announcements, A-08 Buhari health
 - [ ] Final: full core-journey test on mobile + global acceptance criteria audit
 
@@ -124,3 +124,4 @@ Status key: `[ ]` todo · `[~]` in progress · `[B]` built · `[Q]` QA passed ·
 - 2026-11-29: T5.2 — /community: intro, focus areas + "two sessions per month", rules, "Join the community" -> NEXT_PUBLIC_COMMUNITY_URL (new tab, noopener). Env unset => honest "Community link coming soon" card, never a self-link. Left out of artboard: member counts/recent posts/session dates (no real data); "[WhatsApp/Telegram]" placeholder not shown. Needs the real URL set in env.
 - 2026-11-29: T5.5 — shared StatusPage/AccessDenied (features/errors) used by /admin for students; app/not-found, (student)/not-found (keeps nav), app/error + global-error with retry + home link; no technical details. No offline page (spec doesn't ask).
 - 2026-11-29: A5 + A6 + A9 — migration 0012a (focus_sessions own-row RLS, weekly_goal nullable = not set, activity type focus_completed, SECURITY DEFINER maybe_goal_reminder: once per Lagos day when behind pace floor(goal*isodow/7)). /exams (personal dates, Lagos 09:00), /focus (wall-clock timer in localStorage, 15/25/45, ?material=), goal card in /settings, dashboard exam + focus tiles, gauge = goal progress only when a goal is set. Gaps: no focus button inside the material viewer, no admin timetable UI, reminders not time-of-day configurable.
+- 2026-11-29: T5.6 — /admin Overview (admin_overview() staff-only aggregate: stat cards, 14-day opens bar chart + table, top materials, recent activity), /admin/reports (admin_reports/resolve_report: note required, audit_log + reporter notification), /admin/students (admin_students exposes email via SECURITY DEFINER; no private study data; suspend via profiles.suspended_at enforced in middleware; set_user_role admin-only + audit; resend verification via anon auth.resend). Migration 0013a. Gaps: no Buhari answer flag yet (needs a flag column/table; A-08), 'Buhari questions' card links to the unbuilt /admin/buhari, edit/hide material lives in Library.

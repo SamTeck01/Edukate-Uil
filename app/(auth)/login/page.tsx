@@ -11,7 +11,7 @@ const NOTICES: Record<string, string> = {
   link: "That link is invalid or has expired. Log in, or request a new one.",
 };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; reset?: string }> }) {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; reset?: string; suspended?: string }> }) {
   const sp = await searchParams;
   const next = sp.next ? safeNext(sp.next) : undefined;
   return (
@@ -27,6 +27,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           Welcome<br /><span className="font-normal text-grey-text">back</span>
         </h1>
       </div>
+      {sp.suspended && (
+        <p role="alert" className="mt-[22px] rounded-2xl bg-[#FDECEA] px-3.5 py-3 text-sm font-semibold text-[#B42318]">This account is suspended. Contact the Edukate team if you think this is a mistake.</p>
+      )}
       {sp.reset && (
         <p role="status" className="mt-[22px] rounded-2xl bg-lime-soft px-3.5 py-3 text-sm font-semibold text-success">Password updated. Log in with your new password.</p>
       )}
