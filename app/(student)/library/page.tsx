@@ -24,7 +24,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       p_sort: params.sort, p_limit: params.n, p_offset: 0,
     }),
     supabase.from("departments").select("id, name").order("name"),
-    supabase.from("courses").select("id, code, title, department_id, level, semester").order("code"),
+    supabase.from("courses").select("id, code, title, department_id, level, semester").is("archived_at", null).order("code"),
     supabase.rpc("library_sessions"),
   ]);
   if (results.error || departments.error || courses.error || sessions.error) throw new Error("Could not load the library");

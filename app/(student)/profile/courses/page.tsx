@@ -25,7 +25,7 @@ export default async function MyCoursesPage() {
     );
   }
   const [{ data: courses, error }, { data: mine }] = await Promise.all([
-    supabase.from("courses").select("id, code, title").eq("department_id", p.department_id).eq("level", p.level).order("code"),
+    supabase.from("courses").select("id, code, title").is("archived_at", null).eq("department_id", p.department_id).eq("level", p.level).order("code"),
     supabase.from("student_courses").select("course_id").eq("student_id", user.id),
   ]);
   if (error) throw new Error("Could not load courses");
