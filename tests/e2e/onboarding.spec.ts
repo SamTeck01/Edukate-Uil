@@ -32,16 +32,17 @@ test.describe("S05 onboarding", () => {
     await page.getByLabel("Level").selectOption("100");
     await page.getByRole("button", { name: "Continue" }).click();
 
-    await expect(page.getByText("Showing Chemistry, 100 level.")).toBeVisible();
+    await expect(page.getByText(/Suggested for Chemistry, 100 level/)).toBeVisible();
     const list = page.getByRole("group", { name: "Courses" });
     await expect(list.getByRole("checkbox")).toHaveCount(1); // only CHM 101 is Chemistry 100-level
     await expect(list).toContainText("CHM 101");
-    await expect(list).not.toContainText("PHY 101");
+    await expect(list).not.toContainText("PHY 101"); // other levels/departments are one tap away
+    await expect(page.getByRole("button", { name: /Show all \d+ courses/ })).toBeVisible();
 
-    await page.getByPlaceholder("Search course code or title").fill("xyz");
+    await page.getByLabel("Search courses").fill("xyz");
     await expect(page.getByText(/No course matches/)).toBeVisible();
     await page.getByRole("button", { name: "Clear search" }).click();
-    await page.getByPlaceholder("Search course code or title").fill("chm101");
+    await page.getByLabel("Search courses").fill("chm101");
     await list.getByText("CHM 101").click();
     await page.getByRole("button", { name: "Continue with 1 course" }).click();
 

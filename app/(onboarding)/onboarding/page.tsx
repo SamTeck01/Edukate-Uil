@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Steps } from "@/features/auth/steps";
 import { completeOnboarding } from "@/features/onboarding/actions";
 import { CoursesStep } from "@/features/onboarding/courses-step";
+import { loadCourseChoices } from "@/features/onboarding/course-choices";
 import { ProfileStep } from "@/features/onboarding/profile-step";
 
 export const metadata = { title: "Set up — edukate" };
@@ -39,20 +40,16 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   }
 
   if (step === 2) {
-    const [{ data: courses, error }, { data: mine }] = await Promise.all([
-      supabase.from("courses").select("id, code, title").is("archived_at", null).eq("department_id", profile.department_id!).eq("level", profile.level!).order("code"),
+    const [courses, { data: mine }] = await Promise.all([
+      loadCourseChoices(supabase, profile.department_id, profile.level),
       supabase.from("student_courses").select("course_id").eq("student_id", user.id),
     ]);
     return (
       <Shell step={2} back="/onboarding?step=1" backLabel="Back to your details">
         <Steps step={2} label="your courses" />
         <h1 className="mt-3.5 text-[32px] font-medium leading-[1.05] tracking-[-0.035em]">Pick your<br /><span className="font-normal text-grey-text">courses</span> this semester</h1>
-        <p className="mt-2 text-sm text-text-2">Showing {profile.departments?.name}, {profile.level} level. You can change these any time.</p>
-        {error ? (
-          <p role="alert" className="mt-6 rounded-2xl bg-danger-soft p-4 text-sm">We couldn’t load courses. <Link href="/onboarding?step=2" className="font-semibold underline">Try again</Link></p>
-        ) : (
-          <CoursesStep courses={courses ?? []} initial={(mine ?? []).map((m) => m.course_id)} />
-        )}
+        <p className="mt-2 text-sm text-text-2">Suggested for {profile.departments?.name}, {profile.level} level. Search to add carry-overs or electives from any level. You can change these any time.</p>
+        <CoursesStep courses={courses} initial={(mine ?? []).map((m) => m.course_id)} />
       </Shell>
     );
   }
