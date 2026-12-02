@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { BuhariPanel } from "@/features/buhari/buhari-panel";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { ArrowLeft01Icon, CheckmarkBadge02Icon, Timer02Icon } from "@hugeicons/core-free-icons";
@@ -38,7 +40,8 @@ export default async function MaterialPage({ params, searchParams }: { params: P
   const courseHref = `/courses/${courseSlug(c.code)}`;
 
   return (
-    <>
+    <div data-wide className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)] lg:items-start lg:gap-6">
+    <div className="min-w-0">
       <div className="flex items-center gap-2.5">
         <Link href={courseHref} aria-label={`Back to ${c.code}`} className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white shadow-card"><Icon icon={ArrowLeft01Icon} /></Link>
         <div className="min-w-0 flex-1">
@@ -80,7 +83,15 @@ export default async function MaterialPage({ params, searchParams }: { params: P
           <Detail label="Status">{m.is_verified ? "Verified by a moderator" : "Student upload, reviewed"}</Detail>
         </dl>
       </section>
-    </>
+    </div>
+      {/* Desktop: Buhari sits beside the reader, answering from this material */}
+      <aside aria-label="Buhari" className="hidden lg:sticky lg:top-6 lg:block lg:max-h-[calc(100dvh-48px)] lg:overflow-y-auto lg:rounded-[24px] lg:bg-white/60 lg:p-4 lg:shadow-card">
+        <p className="text-xs text-text-2">Buhari · answering from this material</p>
+        <Suspense fallback={<p className="mt-3 text-sm text-text-2">Loading Buhari…</p>}>
+          <BuhariPanel materialId={m.id} userId={user.id} tab="ask" />
+        </Suspense>
+      </aside>
+    </div>
   );
 }
 

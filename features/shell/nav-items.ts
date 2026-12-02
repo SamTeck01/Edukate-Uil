@@ -4,8 +4,8 @@ import { Analytics01Icon, Home01Icon, LibraryIcon, SparklesIcon, UserIcon } from
 export const NAV_ITEMS = [
   { href: "/dashboard", label: "Home", icon: Home01Icon },
   { href: "/library", label: "Library", icon: LibraryIcon },
-  { href: "/buhari", label: "Ask Buhari", icon: SparklesIcon, buhari: true },
-  { href: "/my-learning", label: "My Learning", icon: Analytics01Icon },
+  { href: "/buhari", label: "Ask Buhari", short: "Buhari", icon: SparklesIcon, buhari: true },
+  { href: "/my-learning", label: "My Learning", short: "Learning", icon: Analytics01Icon },
   { href: "/profile", label: "Profile", icon: UserIcon },
 ] as const;
 

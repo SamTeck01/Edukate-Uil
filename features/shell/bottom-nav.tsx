@@ -21,7 +21,7 @@ export function BottomNav() {
   const active = pending ?? activeSection(pathname);
   return (
     <nav aria-label="Main" className="fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 lg:hidden">
-      <ul className="flex max-w-full items-center gap-1.5 rounded-full border border-white bg-white/80 p-1.5 shadow-[0_16px_36px_-16px_rgba(29,33,26,0.35)] backdrop-blur-md">
+      <ul className="flex max-w-full items-center gap-1 rounded-full min-[380px]:gap-1.5 border border-white bg-white/80 p-1.5 shadow-[0_16px_36px_-16px_rgba(29,33,26,0.35)] backdrop-blur-md">
         {NAV_ITEMS.map((item) => {
           const isActive = item.href === active;
           return (
@@ -43,7 +43,7 @@ export function BottomNav() {
                 </motion.span>
                 {isActive && (
                   <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.08, duration: 0.18 }} className="relative whitespace-nowrap">
-                    {item.label}
+                    <span data-short={"short" in item ? item.short : undefined} className="nav-label">{item.label}</span>
                   </motion.span>
                 )}
               </Link>

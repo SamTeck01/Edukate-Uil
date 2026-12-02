@@ -21,7 +21,13 @@ export function partOfDay(now = new Date()): "morning" | "afternoon" | "evening"
   return "tonight";
 }
 
-export const firstName = (full: string) => full.trim().split(/\s+/)[0] || "there";
+// Compound given names ("Abd Samad", "Abdul Rahman", "Al Amin") read as one first name.
+const NAME_PREFIXES = new Set(["abd", "abdul", "abdel", "abu", "al", "el", "ibn", "bin", "mohammed", "muhammad"]);
+export const firstName = (full: string) => {
+  const parts = full.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "there";
+  return parts.length > 2 && NAME_PREFIXES.has(parts[0].toLowerCase()) ? `${parts[0]} ${parts[1]}` : parts[0];
+};
 
 /** URL segment for a course code: "CHM 101" → "CHM101". */
 export const courseSlug = (code: string) => code.replace(/\s+/g, "").toUpperCase();

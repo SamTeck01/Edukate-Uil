@@ -33,7 +33,7 @@ export default async function DashboardPage() {
   const overallLabel = d.overall.basis === "courses" ? `of your courses’ materials completed (${d.overall.done} of ${d.overall.total})` : "of started materials completed";
 
   return (
-    <>
+    <div data-wide>
       <h1 className="fade-in text-[36px] font-medium leading-[1.05] tracking-[-0.035em]">
         Ready to<br /><span className="font-normal text-grey-text">study</span> {when === "tonight" ? "tonight" : `this ${when}`}?
       </h1>
@@ -48,6 +48,8 @@ export default async function DashboardPage() {
         <Link href="/library" aria-label="Search library" className={`${card} flex size-12 items-center justify-center !rounded-full`}><Icon icon={Search01Icon} /></Link>
       </div>
 
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-x-6">
+      <div className="min-w-0">
       {/* Continue learning */}
       <Section title="Continue learning" more={d.continueLearning.length ? { href: "/my-learning", label: "View all" } : undefined}>
         {d.continueLearning.length === 0 ? (
@@ -129,6 +131,8 @@ export default async function DashboardPage() {
         </Link>
       )}
 
+      </div>
+      <div className="min-w-0">
       {/* Progress */}
       <Section title="Your progress">
         <div className={`${card} p-[18px]`}>
@@ -180,7 +184,9 @@ export default async function DashboardPage() {
         <span className="flex-1"><span className="block font-bold">Edukate community</span><span className="block text-xs text-[#3B5A2C]">Ask coursemates, get updates</span></span>
         <span aria-hidden="true" className="flex size-[34px] items-center justify-center rounded-full bg-white"><Icon icon={ArrowUpRight01Icon} size={16} className="nudge" /></span>
       </a>
-    </>
+      </div>
+      </div>
+    </div>
   );
 }
 

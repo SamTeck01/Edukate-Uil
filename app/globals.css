@@ -403,3 +403,11 @@ h1 .hero-in { animation: word-in 640ms var(--ease-out) both; }
 @keyframes focus-dot { 50% { opacity: 0.3; } }
 .focus-dot { animation: focus-dot 1s steps(2, jump-none) infinite; }
 @media (prefers-reduced-motion: reduce) { .focus-dot { animation: none; } }
+
+/* Desktop: pages that opt in with [data-wide] get a wider canvas */
+@media (min-width: 1024px) { .app-main:has([data-wide]) { max-width: 1180px; } }
+/* Bottom nav: shorter active label on very narrow phones (text stays the full label for screen readers) */
+@media (max-width: 379px) {
+  .nav-label[data-short] { font-size: 0; }
+  .nav-label[data-short]::after { content: attr(data-short); font-size: 0.875rem; }
+}
