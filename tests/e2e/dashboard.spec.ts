@@ -44,7 +44,7 @@ test.describe("S06 dashboard", () => {
     await page.goto("/dashboard");
 
     const courseCard = page.getByRole("link", { name: /CHM 101/ }).first();
-    await expect(courseCard).toContainText(/\d+ materials?/);
+    await expect(courseCard).toContainText(/\d+ of \d+ done|No materials yet/);
     await expect(courseCard).toHaveAttribute("href", "/courses/CHM101");
 
     const cont = page.locator("section", { has: page.getByRole("heading", { name: "Continue learning" }) });
@@ -57,7 +57,7 @@ test.describe("S06 dashboard", () => {
     await expect(fresh).toContainText(mat!.title);
 
     const stats = page.locator("section", { has: page.getByRole("heading", { name: "Your progress" }) });
-    await expect(stats.getByRole("img")).toHaveAccessibleName(/0% of the materials/);
+    await expect(stats.getByRole("img")).toHaveAccessibleName(/^0% of (the materials|your courses’ materials)/);
     await expect(stats).toContainText("Quizzes taken");
 
     await courseCard.click();

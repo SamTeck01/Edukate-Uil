@@ -29,7 +29,8 @@ export default async function DashboardPage() {
 
   const when = partOfDay();
   const p = d.profile;
-  const pct = d.goal ? goalPct(d.goal.done, d.goal.target) : d.stats.started ? Math.round((d.stats.completed / d.stats.started) * 100) : 0;
+  const pct = d.goal ? goalPct(d.goal.done, d.goal.target) : d.overall.pct;
+  const overallLabel = d.overall.basis === "courses" ? `of your courses’ materials completed (${d.overall.done} of ${d.overall.total})` : "of started materials completed";
 
   return (
     <>
@@ -56,7 +57,7 @@ export default async function DashboardPage() {
             {d.continueLearning.map((cl) => {
               const m = cl.materials!;
               const t = MATERIAL_TYPE[m.material_type];
-              const prog = m.page_count && cl.last_page ? Math.min(100, Math.round((cl.last_page / m.page_count) * 100)) : null;
+              const prog = cl.pct || null;
               return (
                 <div key={cl.material_id} className={`${card} p-4`}>
                   <div className="flex items-center gap-3">
@@ -96,7 +97,8 @@ export default async function DashboardPage() {
                   <span className={`flex size-10 items-center justify-center rounded-full ${TONES[i % TONES.length]}`}><Icon icon={Book02Icon} /></span>
                   <span className="mt-3 text-[15px] font-bold">{c.code}</span>
                   <span className="text-xs leading-[1.3] text-text-2">{c.title}</span>
-                  <span className="mt-auto pt-2.5 text-xs font-semibold text-mint-fg">{c.materialCount} material{c.materialCount === 1 ? "" : "s"}</span>
+                  <span className="mt-auto pt-2.5 text-xs font-semibold text-mint-fg">{c.total ? `${c.done} of ${c.total} done` : "No materials yet"}</span>
+                  {c.total > 0 && <span aria-hidden="true" className="mt-1.5 h-1 overflow-hidden rounded-full bg-mist"><span className="block h-full origin-left rounded-full bg-lime" style={{ transform: `scaleX(${c.pct / 100})` }} /></span>}
                 </Link>
               </li>
             ))}
@@ -130,15 +132,15 @@ export default async function DashboardPage() {
       {/* Progress */}
       <Section title="Your progress">
         <div className={`${card} p-[18px]`}>
-          {d.stats.started === 0 && !d.goal ? (
+          {d.stats.started === 0 && !d.goal && d.overall.total === 0 ? (
             <p className="flex items-center gap-3 text-sm text-text-2"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-mint text-mint-fg"><Icon icon={Analytics01Icon} /></span>Your progress starts when you open your first material.</p>
           ) : (
-            <div className="relative mx-auto h-[116px] w-[220px] overflow-hidden" role="img" aria-label={d.goal ? `${pct}% of your weekly goal: ${d.goal.done} of ${d.goal.target} materials` : `${pct}% of the materials you’ve started are completed`}>
+            <div className="relative mx-auto h-[116px] w-[220px] overflow-hidden" role="img" aria-label={d.goal ? `${pct}% of your weekly goal: ${d.goal.done} of ${d.goal.target} materials` : `${pct}% ${overallLabel}`}>
               <div className="gauge size-[220px] rounded-full" style={{ "--sweep": `${pct * 1.8}deg` } as React.CSSProperties} />
               <div className="absolute left-[18px] top-[18px] size-[184px] rounded-full bg-white" />
               <div className="absolute inset-x-0 bottom-1 text-center">
                 <p className="text-[38px] font-semibold leading-none tracking-[-0.03em]"><CountUp value={pct} suffix="%" /></p>
-                <p className="mt-0.5 text-xs text-text-2">{d.goal ? `of weekly goal: ${d.goal.target} material${d.goal.target === 1 ? "" : "s"}` : "of started materials completed"}</p>
+                <p className="mt-0.5 text-xs text-text-2">{d.goal ? `of weekly goal: ${d.goal.target} material${d.goal.target === 1 ? "" : "s"}` : d.overall.basis === "courses" ? `${d.overall.done} of ${d.overall.total} course materials` : "of started materials completed"}</p>
               </div>
             </div>
           )}

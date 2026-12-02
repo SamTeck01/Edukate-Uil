@@ -132,7 +132,7 @@ export default async function MyLearningPage() {
         ) : (
           <div className="flex flex-col gap-2" data-testid="courses">
             {d.courses.map((c, i) => {
-              const pct = c.total ? Math.min(100, Math.round((c.done / c.total) * 100)) : 0;
+              const pct = c.pct;
               return (
                 <Link key={c.id} href={`/courses/${c.code.replace(/\s+/g, "").toUpperCase()}`} data-course={c.code} className={`${card} block p-3.5`}>
                   <span className="flex items-baseline justify-between"><span className="font-bold">{c.code} <span className="text-[13px] font-medium text-grey-text">{c.title}</span></span><span className="text-[13px] font-semibold" data-count>{c.done}/{c.total}</span></span>

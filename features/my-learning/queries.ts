@@ -1,40 +1,32 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { loadStudyProgress } from "@/lib/study/progress-data";
 
 export type Revision = { key: string; kind: "flashcards" | "quiz" | "material"; title: string; sub: string; href: string; action: string };
 
 export async function getMyLearning(userId: string) {
   const supabase = await createClient();
-  const [coursesRes, progressRes, attemptsRes, dueRes, eventsRes] = await Promise.all([
-    supabase.from("student_courses").select("courses(id, code, title)").eq("student_id", userId).order("added_at"),
-    supabase.from("material_progress").select("material_id, status, last_page, last_accessed_at, materials(id, title, course_id, page_count, courses(code))").eq("student_id", userId).order("last_accessed_at", { ascending: false }),
+  const [sp, attemptsRes, dueRes, eventsRes] = await Promise.all([
+    loadStudyProgress(supabase, userId),
     supabase.from("quiz_attempts").select("id, material_id, score_pct, created_at, materials(title, courses(code))").eq("student_id", userId).order("created_at", { ascending: false }),
     supabase.from("flashcard_reviews").select("flashcards(material_id, materials(title, courses(code)))").eq("student_id", userId).lte("due_at", new Date().toISOString()),
     supabase.from("activity_events").select("id, type, ref_id, meta, created_at").eq("student_id", userId).order("created_at", { ascending: false }).limit(20),
   ]);
-  const err = coursesRes.error ?? progressRes.error ?? attemptsRes.error ?? dueRes.error ?? eventsRes.error;
+  const err = attemptsRes.error ?? dueRes.error ?? eventsRes.error;
   if (err) throw new Error("Could not load My Learning");
 
-  const courses = (coursesRes.data ?? []).flatMap((r) => (r.courses ? [r.courses] : []));
-  const progress = (progressRes.data ?? []).filter((p) => p.materials);
+  const courses = sp.courses;
+  const progress = sp.entries;
   const attempts = attemptsRes.data ?? [];
 
-  const courseIds = courses.map((c) => c.id);
-  const approved = new Map<string, number>();
-  if (courseIds.length) {
-    const { data, error } = await supabase.from("materials").select("course_id").eq("status", "approved").in("course_id", courseIds);
-    if (error) throw new Error("Could not load My Learning");
-    for (const r of data) approved.set(r.course_id, (approved.get(r.course_id) ?? 0) + 1);
-  }
   const lastQuiz = new Map<string, number>();
   for (const a of attempts) { // newest first
     const cid = progress.find((p) => p.material_id === a.material_id)?.materials?.course_id;
     if (cid && !lastQuiz.has(cid)) lastQuiz.set(cid, a.score_pct);
   }
   const courseRows = courses.map((c) => {
-    const mine = progress.filter((p) => p.materials!.course_id === c.id);
-    const done = mine.filter((p) => p.status === "completed").length;
-    return { ...c, total: approved.get(c.id) ?? 0, done, studied: mine.length, lastQuiz: lastQuiz.get(c.id) ?? null };
+    const pc = sp.perCourse.get(c.id)!;
+    return { ...c, total: pc.total, done: pc.done, studied: pc.studied, pct: pc.pct, lastQuiz: lastQuiz.get(c.id) ?? null };
   });
 
   // Wrong answers from recent attempts (answer keys stay hidden: is_correct + topic only).

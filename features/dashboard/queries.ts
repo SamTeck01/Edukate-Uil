@@ -1,35 +1,26 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { nextExam, weekStartLagos } from "@/lib/study/focus";
+import { loadStudyProgress } from "@/lib/study/progress-data";
+import { materialPct } from "@/lib/study/progress";
 
 export async function getDashboard(userId: string) {
   const supabase = await createClient();
 
-  const [profileRes, myCoursesRes, progressRes, completedRes] = await Promise.all([
+  const [profileRes, sp] = await Promise.all([
     supabase.from("profiles").select("full_name, level, onboarded, departments(name)").eq("id", userId).single(),
-    supabase.from("student_courses").select("course_id, courses(id, code, title)").eq("student_id", userId).order("added_at"),
-    supabase.from("material_progress")
-      .select("material_id, status, last_page, last_accessed_at, materials(id, title, material_type, page_count, courses(code))")
-      .eq("student_id", userId).neq("status", "completed").order("last_accessed_at", { ascending: false }).limit(3),
-    supabase.from("material_progress").select("status", { count: "exact", head: false }).eq("student_id", userId),
+    loadStudyProgress(supabase, userId),
   ]);
+  if (profileRes.error || !profileRes.data) throw new Error("Could not load your dashboard");
 
-  const error = profileRes.error ?? myCoursesRes.error ?? progressRes.error ?? completedRes.error;
-  if (error || !profileRes.data) throw new Error("Could not load your dashboard");
-
-  const courses = (myCoursesRes.data ?? []).flatMap((r) => (r.courses ? [r.courses] : []));
+  const courses = sp.courses;
   const courseIds = courses.map((c) => c.id);
 
-  let counts = new Map<string, number>();
   let newMaterials: { id: string; title: string; material_type: string; created_at: string; courses: { code: string } | null }[] = [];
   if (courseIds.length) {
-    const [approved, latest] = await Promise.all([
-      supabase.from("materials").select("course_id").eq("status", "approved").in("course_id", courseIds),
-      supabase.from("materials").select("id, title, material_type, created_at, courses(code)")
-        .eq("status", "approved").in("course_id", courseIds).order("created_at", { ascending: false }).limit(3),
-    ]);
-    if (approved.error || latest.error) throw new Error("Could not load your dashboard");
-    counts = approved.data.reduce((m, r) => m.set(r.course_id, (m.get(r.course_id) ?? 0) + 1), new Map<string, number>());
+    const latest = await supabase.from("materials").select("id, title, material_type, created_at, courses(code)")
+      .eq("status", "approved").is("deleted_at", null).in("course_id", courseIds).order("created_at", { ascending: false }).limit(3);
+    if (latest.error) throw new Error("Could not load your dashboard");
     newMaterials = latest.data;
   }
 
@@ -55,15 +46,13 @@ export async function getDashboard(userId: string) {
   const goal = settingsRes.data?.weekly_goal ?? null;
   if (goal) await supabase.rpc("maybe_goal_reminder"); // best effort; at most one row per day
 
-  const all = completedRes.data ?? [];
-  const completed = all.filter((p) => p.status === "completed").length;
-
   return {
     profile: profileRes.data,
-    courses: courses.map((c) => ({ ...c, materialCount: counts.get(c.id) ?? 0 })),
-    continueLearning: (progressRes.data ?? []).filter((p) => p.materials),
+    courses: courses.map((c) => ({ ...c, ...sp.perCourse.get(c.id)!, materialCount: sp.approvedByCourse.get(c.id) ?? 0 })),
+    continueLearning: sp.entries.filter((e) => e.status !== "completed").slice(0, 3).map((e) => ({ ...e, pct: materialPct({ status: e.status, last_page: e.last_page, page_count: e.materials.page_count }) })),
     newMaterials,
-    stats: { started: all.length, completed, quizzesTaken: attempts.length, averageScore },
+    overall: sp.overall,
+    stats: { started: sp.started, completed: sp.completed, quizzesTaken: attempts.length, averageScore },
     exam: exam && examCourse ? { days: exam.days, code: examCourse.code, title: examCourse.title } : null,
     focusMinutes: settingsRes.data?.focus_minutes ?? 25,
     goal: goal ? { target: goal, done: weekRes.count ?? 0 } : null,
