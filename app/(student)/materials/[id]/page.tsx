@@ -9,6 +9,7 @@ import { MATERIAL_TYPE } from "@/features/materials/labels";
 import { MaterialActions } from "@/features/materials/material-actions";
 import { ViewerSection } from "@/features/materials/viewer-section";
 
+export const maxDuration = 300; // scanned PDFs are read with OCR in the background after this response
 export const metadata = { title: "Material — edukate" };
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 

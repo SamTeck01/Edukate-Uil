@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { UploadWizard } from "@/features/upload/upload-wizard";
 
+export const maxDuration = 300; // scanned PDFs are read with OCR in the background after this response
 export const metadata = { title: "Upload — edukate" };
 
 export default async function UploadPage({ searchParams }: { searchParams: Promise<{ course?: string }> }) {

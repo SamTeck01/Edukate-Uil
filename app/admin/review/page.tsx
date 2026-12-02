@@ -1,6 +1,7 @@
 import { ReviewWorkspace, type QueueItem } from "@/features/admin/review-workspace";
 import { getStaff } from "@/lib/supabase/staff";
 
+export const maxDuration = 300; // scanned PDFs are read with OCR in the background after this response
 export const dynamic = "force-dynamic";
 
 export default async function ReviewPage() {

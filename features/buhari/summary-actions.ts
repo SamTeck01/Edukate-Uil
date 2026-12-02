@@ -34,7 +34,8 @@ export async function getOrCreateSummary(id: string, kind: "summary" | "simple")
     const { data, error } = await supabase.rpc("save_ai_summary", { p_material: p.data.id, p_kind: p.data.kind, p_content: text, p_model: model });
     if (error || !data) return { ok: false, error: "Couldn’t save the summary. Try again." };
     return { ok: true, content: data, generated: true };
-  } catch {
+  } catch (e) {
+    console.error("[summary] generation failed:", e instanceof Error ? e.message : e);
     return { ok: false, error: "Buhari is busy, try again in a moment.", busy: true };
   }
 }

@@ -6,6 +6,7 @@ import type { Database } from "@/lib/supabase/types";
 import { signedGetUrl } from "@/lib/storage/r2";
 import { embed } from "./provider";
 import { chunkPages, type PageText } from "./chunk";
+import { ocrPages } from "./ocr";
 
 type Db = SupabaseClient<Database>;
 export type IngestResult = { status: "ready" | "unsupported" | "failed"; chunks: number; message?: string };
@@ -41,10 +42,16 @@ export async function ingestMaterial(supabase: Db, materialId: string): Promise<
     await setStatus("processing");
     const res = await fetch(await signedGetUrl(m.file_path, { expiresIn: 300 }));
     if (!res.ok) throw new Error(`Could not read file (${res.status})`);
-    const pages = await extractPages(new Uint8Array(await res.arrayBuffer()));
-    const chunks = chunkPages(pages);
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    let pages = await extractPages(bytes.slice());
+    let chunks = chunkPages(pages);
     if (pages.reduce((n, p) => n + p.text.trim().length, 0) < MIN_TEXT_CHARS || !chunks.length) {
-      const msg = "This PDF has no selectable text (it looks scanned). Buhari can’t read it yet.";
+      // Scanned / photographed PDF: read the page images with a vision model instead.
+      pages = await ocrPages(bytes);
+      chunks = chunkPages(pages);
+    }
+    if (!chunks.length) {
+      const msg = "Buhari couldn’t find readable text in this PDF, even after scanning the pages.";
       await supabase.rpc("replace_material_chunks", { p_material: materialId, p_chunks: [] });
       await setStatus("unsupported", msg);
       return { status: "unsupported", chunks: 0, message: msg };

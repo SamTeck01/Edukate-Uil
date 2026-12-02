@@ -69,7 +69,7 @@ export async function streamChat(messages: ChatMessage[], opts: { temperature?: 
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), CHAT_FIRST_TOKEN_MS);
     try {
-      const res = await post("/chat/completions", { model, messages, stream: true, temperature: opts.temperature ?? 0.2, max_tokens: opts.maxTokens ?? 1024 }, ctl.signal);
+      const res = await post("/chat/completions", { model, messages, stream: true, temperature: opts.temperature ?? 0.2, max_tokens: opts.maxTokens ?? 1024, chat_template_kwargs: { enable_thinking: false } }, ctl.signal);
       const reader = res.body!.getReader();
       const dec = new TextDecoder();
       let buf = "";

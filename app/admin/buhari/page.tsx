@@ -4,6 +4,7 @@ import { ErrorState } from "@/components/ui/error-state";
 import { ReindexButton } from "@/features/admin/reindex-button";
 import { getStaff } from "@/lib/supabase/staff";
 
+export const maxDuration = 300; // scanned PDFs are read with OCR in the background after this response
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Buhari health · Admin · edukate" };
 
