@@ -7,11 +7,10 @@ test.use({ viewport: { width: 360, height: 800 } });
 
 test("S12 Buhari home: continue-with, search, tools enable on pick", async ({ page, context, baseURL }) => {
   await signIn(context, baseURL!);
-  await page.goto("/buhari");
+  await page.goto("/buhari?pick=1");
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("heading", { name: /studying/ })).toBeVisible();
   await expect(page.getByText(/not a general chatbot/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Quiz" })).toBeDisabled();
   await expect(page.getByRole("heading", { name: "Continue with" })).toBeVisible();
 
   await page.getByPlaceholder(/Search any approved/).fill("E2E-G");
@@ -28,7 +27,7 @@ test("S12 Buhari home: continue-with, search, tools enable on pick", async ({ pa
 
 test("legacy ?material=&mode= redirect still works", async ({ page, context, baseURL }) => {
   await signIn(context, baseURL!);
-  await page.goto("/buhari");
+  await page.goto("/buhari?pick=1");
   await page.waitForLoadState("networkidle");
   await page.getByPlaceholder(/Search any approved/).fill("E2E-G");
   await page.getByRole("list", { name: "Search results" }).getByRole("button").first().click();

@@ -39,7 +39,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
           <p className="text-xs text-text-2">Answering from · {m.courses?.code}</p>
           <h1 className="truncate text-base font-semibold" data-testid="buhari-material-title">{m.title}</h1>
         </div>
-        <Link href="/library" className="flex h-11 items-center rounded-full bg-white px-4 text-sm font-semibold shadow-card">Change</Link>
+        <Link href="/buhari?pick=1" className="flex h-11 items-center rounded-full bg-white px-4 text-sm font-semibold shadow-card">Change</Link>
       </div>
       <BuhariMaterial
         materialId={m.id} title={m.title} ingest={m.ingest_status} ingestError={m.ingest_error}

@@ -29,5 +29,14 @@ export async function getBuhariHome(userId: string) {
       return m && m.status === "approved" ? [{ id: m.id, title: m.title, code: m.courses?.code ?? "", updatedAt: c.updated_at }] : [];
     });
   }
-  return { recent, chats: chatRows };
+  // Something to start with even before the student has opened anything: newest materials in their courses, else newest overall.
+  let suggested: RecentMaterial[] = [];
+  if (!recent.length) {
+    const { data: mine } = await supabase.from("student_courses").select("course_id").eq("student_id", userId);
+    let q = supabase.from("materials").select("id, title, courses(code)").eq("status", "approved").is("deleted_at", null).eq("ingest_status", "ready");
+    if (mine?.length) q = q.in("course_id", mine.map((m) => m.course_id));
+    const { data } = await q.order("created_at", { ascending: false }).limit(4);
+    suggested = (data ?? []).map((m) => ({ id: m.id, title: m.title, code: m.courses?.code ?? "" }));
+  }
+  return { recent, chats: chatRows, suggested };
 }

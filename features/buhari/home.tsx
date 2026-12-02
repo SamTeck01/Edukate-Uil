@@ -12,8 +12,9 @@ import type { RecentChat, RecentMaterial } from "./home-queries";
 type Picked = { id: string; title: string; code: string };
 const card = "rounded-[22px] border border-white/90 bg-white shadow-card";
 
-export function BuhariHome({ recent, chats }: { recent: RecentMaterial[]; chats: RecentChat[] }) {
-  const [picked, setPicked] = useState<Picked | null>(null);
+export function BuhariHome({ recent, chats, suggested = [] }: { recent: RecentMaterial[]; chats: RecentChat[]; suggested?: RecentMaterial[] }) {
+  // Never start on a locked screen: preselect the last material opened, else a suggested one.
+  const [picked, setPicked] = useState<Picked | null>(recent[0] ?? suggested[0] ?? null);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Picked[] | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
@@ -56,7 +57,7 @@ export function BuhariHome({ recent, chats }: { recent: RecentMaterial[]; chats:
       <div className="flex flex-col items-center pt-2 text-center">
         <Orb size={72} />
         <h1 className="mt-4 text-[34px] font-medium leading-[1.05] tracking-[-0.035em]">What are we<br />studying today?</h1>
-        <p className="mt-2 max-w-sm text-sm text-text-2">Buhari answers from one material at a time, so pick a material first. It is not a general chatbot, and its answers are study help, not official course content.</p>
+        <p className="mt-2 max-w-sm text-sm text-text-2">Buhari answers from one material at a time. It is not a general chatbot, and its answers are study help, not official course content.</p>
       </div>
 
       <section className="mt-6" aria-label="Pick material">
@@ -78,20 +79,23 @@ export function BuhariHome({ recent, chats }: { recent: RecentMaterial[]; chats:
           {picked ? (
             <p className="text-sm"><span className="text-text-2">Buhari will use</span> <span className="font-semibold">{picked.title}</span>{picked.code && <span className="text-text-2"> · {picked.code}</span>}
               <button type="button" onClick={() => setPicked(null)} className="ml-2 font-semibold underline">Change</button></p>
-          ) : <p className="text-sm text-text-2">No material chosen yet. Choose one to turn on the tools.</p>}
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          ) : <p className="text-sm text-text-2">Search above or pick a material below, and Buhari can summarise it, answer questions and quiz you.</p>}
+          {picked && <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {tiles.map((t) => t.href ? (
               <Link key={t.label} href={t.href} className="flex h-14 items-center justify-center gap-2 rounded-full bg-lime text-sm font-semibold text-ink active:scale-[0.97]"><Icon icon={t.icon} size={18} />{t.label}</Link>
             ) : (
               <button key={t.label} type="button" disabled className="flex h-14 items-center justify-center gap-2 rounded-full bg-mist text-sm font-semibold text-text-2 opacity-70"><Icon icon={t.icon} size={18} />{t.label}</button>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
 
-      {recent.length === 0 && chats.length === 0 ? (
+      {recent.length === 0 && chats.length === 0 && suggested.length > 0 && (
+        <section className="mt-6"><h2 className="mb-2 px-1 text-lg font-semibold">Start with</h2><ul className="space-y-2">{suggested.map(row)}</ul></section>
+      )}
+      {recent.length === 0 && chats.length === 0 ? (suggested.length > 0 ? null : (
         <div className="mt-5"><EmptyState icon={SparklesIcon} title="Open a material to start" description="You haven't opened any materials yet. Find one in the library and Buhari can summarise it, answer questions and quiz you." action={{ label: "Find a material", href: "/library" }} /></div>
-      ) : (
+      )) : (
         <>
           {recent.length > 0 && (<section className="mt-6"><h2 className="mb-2 px-1 text-lg font-semibold">Continue with</h2><ul className="space-y-2">{recent.map(row)}</ul></section>)}
           {chats.length > 0 && (
