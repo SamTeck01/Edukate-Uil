@@ -29,7 +29,10 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
   ]);
   if (results.error || departments.error || courses.error || sessions.error) throw new Error("Could not load the library");
 
-  const rows = results.data ?? [];
+  // Automated-test materials ("[E2E…]") are only ever shown to the test accounts.
+  const { data: { user } } = await supabase.auth.getUser();
+  const isTestAccount = !!user?.email?.endsWith("@edukate.test");
+  const rows = (results.data ?? []).filter((r) => isTestAccount || !r.title.startsWith("[E2E"));
   const total = Number(rows[0]?.total_count ?? 0);
 
   // A query that looks like a course code also offers the course page itself.

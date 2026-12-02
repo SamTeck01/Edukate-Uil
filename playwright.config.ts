@@ -6,6 +6,7 @@ const PORT = process.env.E2E_PORT ?? "3000";
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalTeardown: "./tests/e2e/global-teardown.ts",
   // One shared test account → run serially so specs can't change each other's state.
   workers: 1,
   use: { baseURL: `http://localhost:${PORT}`, ...devices["Pixel 5"], trace: "off",
